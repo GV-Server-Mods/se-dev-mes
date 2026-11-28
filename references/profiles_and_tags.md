@@ -85,6 +85,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - **Chat/Audio**: `[UseChatBroadcast:true]` + `[ChatData:<SubtypeId>]`, `[PlayDialogueCue:true]` + `[DialogueCueId:<string>]` (dialogue banks, shared chat-profile state, chance rolls, tokens, range: `dialogue_and_chat.md`).
   - **Weapons**: `[SetWeaponsToMaxRange:true]` / `[SetWeaponsToMinRange:true]`. (Weapon randomization is a spawn-time `[MES Manipulation]` feature; no action re-rolls weapons.)
   - **Credits** *(fixed in MES 2.74.03)*: `[ChangePlayerCredits:true]` + `[ChangePlayerCreditsAmount:]` (or `[ChangePlayerCreditsAmountCounter:{CounterName}]`, 2.74.00), and `[ChangeNpcFactionCredits:true]` + `[ChangeNpcFactionCreditsAmount:]` (or the new `[ChangeNpcFactionCreditsAmountCounter:{CounterName}]`). A deduction now fails (→ `PaymentFailure`) only when it would take the balance below zero; before the fix, deductions always "succeeded", and the NPC-faction path read the *player* amount/counter tags.
+  - **Locations in variables** *(2.74.00)*: `[SetCustomVector3Ds:true]` + `[CustomVector3Ds:name,{X:0 Y:0 Z:0}]` stores a location in the NPC's own data (`[CustomVector3DsFromVariable:name,{other}]` copies another one or a sandbox Vector3D). `[ProcessStaticEncountersAtLocation:true]` + `[ProcessStaticEncountersLocationVariable:{name}]` and `[TeleportPlayers:true]` + `[TeleportPlayerCoordsVariable:]` then use it instead of fixed coords. **[HARD]** The NPC form is written with braces (`{name}`). From master `16226e1` the teleport first reads a sandbox Vector3D whose name is the tag text as written, so a global location (from `[SaveLocationToSandboxVariable:true]` + `[LocationSandboxVariableName:]`, or the Event Action `[SetSandboxVector3Ds:true]`) is named without braces. `[MinPlayerCreditBalanceCounter:{name}]`/`[MaxPlayerCreditBalanceCounter:{name}]` (Player Condition) read the balance limits from the NPC's custom counters the same way.
   - **Reputation**: `[ChangeReputationWithPlayers:true]` + `[ReputationChangeRadius:]`/`[ReputationChangeFactions:]`/`[ReputationChangeAmount:]` (players in radius), `[ChangeAttackerReputation:true]` + `[ChangeAttackerReputationFaction:]`/`[ChangeAttackerReputationAmount:]` (damage owner). `[ReputationChangesForAllAttackPlayerFactionMembers:true]` extends the attacker change to every member of the attacker's faction, offline members included. **[HARD]** Before MES 2.74.05 the members were collected but never applied (`FactionHelper.ChangePlayerReputationWithFactions` looped the original list), so the flag did nothing; same for the `[MES Event Action]` `[ReputationChangesForAllRadiusPlayerFactionMembers:true]`. **[HARD]** RivalAI Actions never parse `[ReputationChangesForAllRadiusPlayerFactionMembers:]` (the field exists but `ActionReferenceProfile.cs` has no parser entry), so the radius change cannot reach faction members from a RivalAI Action; use an MES Event Action.
   - **Autopilot**: `[ChangeAutopilotProfile:true]` + `[AutopilotProfile:Primary/Secondary/Tertiary]`, `[ChangeAutopilotSpeed:true]` + `[NewAutopilotSpeed:<float>]`, `[ChangeAutopilotMinAltitude:true]` + `[NewAutopilotMinAltitude:<float>]` (use `-1` to reset).
   - **Trigger Control**: `[EnableTriggers:true]` + `[EnableTriggerNames:...]`, `[DisableTriggers:true]` + `[DisableTriggerNames:...]`, `[ResetCooldownTimeOfTriggers:true]` + `[ResetTriggerCooldownNames:...]`.
@@ -162,8 +163,9 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - `[CheckCustomCounters:true]` -> `[CustomCounters:]`, `[CustomCountersTargets:]`, `[CounterCompareTypes:]`. **[HARD]** A counter that was never written to sandbox storage **always fails**, whatever the comparison: `EventConditions.IsConditionMet` requires `GetVariable` to succeed, so the `0` default does not count. Create counters (e.g. a one-shot `UniqueEvent` bootstrap) before any condition reads them.
   - `[CheckTrueBooleans:true]` -> `[TrueBooleans:]`.
   - `[CheckFalseBooleans:true]` -> `[FalseBooleans:]`.
-  - `[CheckPlayerNear:true]` -> `[PlayerNearCoords:]`, `[PlayerNearDistanceFromCoords:]`.
+  - `[CheckPlayerNear:true]` -> `[PlayerNearCoords:]` (or a sandbox Vector3D via `[PlayerNearCoordsVariable:]`, master after 2.76.00), `[PlayerNearDistanceFromCoords:]`.
   - `[CheckThreatScore:true]` -> `[ThreatScoreAmount:]`, `[ThreatScoreDistance:]`.
+  - `[CheckNpcGridInWorld:true]` -> `[CheckNpcGridInWorldByName:]` (master after 2.76.00): an NPC grid with that exact name exists. Full table: events_and_zones.md §2B.
 
 ### J. MES Event Template & Instance Event Group Profiles
 - **`[MES Event TemplateGroup]`** (`TemplateEventGroup`): lists `[MES Event Template]` ids with `[TemplateEventIds:<SubtypeId>]`, one per tag line. Instantiated by `[AddInstanceEventGroup:true]` + `[InstanceEventGroupId:]` (+ `[InstanceEventGroupReplaceKeys:]`/`[InstanceEventGroupReplaceValues:]`) on an Event or RivalAI Action, or by a `[MES Mission]`. **All** templates in the group become live event instances; there is no random pick and no `[TemplateGroupId:]`/`[Templates:]` tag.
@@ -173,8 +175,9 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   [ApplyContractProfiles:true]
   [ClearContractContentsFirst:true]
   [ContractBlocks:NPC Contracts]
-  [ContractBlockProfiles:GVK-EscortContracts-Board]
+  [ContractBlockProfiles:ModPrefix-ContractBoard-Escort]
   ```
+- **`[IssueMissions:true]`** *(master after 2.76.00; RivalAI and Event Actions)*: puts a mission's contract on a contract block (own grid, or another NPC grid by name with `[ContractBlockHostNpcGridNames:]`) and accepts it for the first player who passes the listed player conditions (events_and_zones.md §5G).
 - Full mechanics and example: [`references/events_and_zones.md`](references/events_and_zones.md) §5.
 
 ### K. Manipulation Profiles

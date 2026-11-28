@@ -70,9 +70,9 @@ Look at the grid (crosshair on it, within 10 km) for the `/MES.Info.*` grid comm
 | Where is it trying to go? | `/MES.Debug.DrawPaths` (toggle) | Green current waypoint, cyan offset (attack-run line-up, escort slot), magenta planet pathing, red/orange collision evasion. Singleplayer or the hosting machine. |
 | Zones, KPLs | `/MES.Debug.ShowAllZones`, `/MES.Debug.ShowZone.<PublicName>` | Sphere and GPS for each active zone. Only one KPL is drawn at a time. |
 | How was it spawned? | `/MES.IGGD` | The grid's NpcData: `SpawnType`, `SpawnGroupName`, `ConditionIndex` (which conditions profile was used, 0 = the spawn group's own Description), `BehaviorName`, `InitialFaction`, `DespawnAttempts` (from 2.75.03 one count per linked grid). |
-| Can it spawn here? | `/MES.GESAP` | Eligible spawn groups at this position; on MES `master` after 2.75.03 also each spawner's area count and time to its next spawn check (`diagnostics_and_troubleshooting.md` §2C). |
+| Can it spawn here? | `/MES.GESAP` | Eligible spawn groups at this position; from MES 2.76.00 also each spawner's area count and time to its next spawn check (`diagnostics_and_troubleshooting.md` §2C). |
 | Threat score here | `/MES.GTS` | Compare with the group's threat conditions. |
-| Which NPCs exist? | `/MES.Info.GetActiveNpcs` | Every NPC grid MES tracks, by ownership class (on `master` after 2.75.03 with each grid's linked grids). |
+| Which NPCs exist? | `/MES.Info.GetActiveNpcs` | Every NPC grid MES tracks, by ownership class (from MES 2.76.00 with each grid's linked grids). |
 
 To **change** state for a test, use `/MES.Debug.ChangeBool.<Name>.<true|false>` and `/MES.Debug.ChangeCounter.<Name>.<Amount>` (adds, does not set) for sandbox variables, and `/MES.Debug.CreateKPL.<Faction>.<Radius>.<Minutes>.<MaxEncounters>.<MinThreat>` for a KPL at your position. Natural spawns blocked by a spawn timeout from earlier runs: `/MES.Debug.ClearTimeoutsAtPosition` (or `ClearAllTimeouts`).
 

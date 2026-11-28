@@ -3,7 +3,7 @@
 Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawned through MES `[MES Bot Spawn]` profiles, Keen's own prefab crews, AiEnabled bots, and the despawn rules that apply to all of them.
 
 > [!IMPORTANT]
-> **Version.** MES support for Keen's bots is on upstream `master` after 2.75.03 (commits from 2026-11-13 on). The Workshop still runs 2.75.03 as of 2026-11-21. On 2.75.03 and older, `[MES Bot Spawn]` spawns AiEnabled bots only (§8) and `[UseAiEnabled:]` defaults to `true`. The tag cache follows the installed MES, so `query_mes_tags.py` and `audit_unknown_tags.py` know the tags in §3-§5 only once the installed MES has the bot code (then run `Update-MesSkill.ps1` and remove the `unreleased` fence markers, which make the audit list those tags as notes). MES line numbers are for `master` at `88ebcf0`; game references are SE 1.211.018 (the 2026-11-20 patch; the bot code is the same as in 1.211.017).
+> **Version.** MES support for Keen's bots shipped in MES 2.76.00 (Workshop update 2026-11-23; commits from 2026-11-13 on, including the fixes up to `2b1e88b`). On 2.75.03 and older, `[MES Bot Spawn]` spawns AiEnabled bots only (§8) and `[UseAiEnabled:]` defaults to `true`. The tag cache (built from upstream master `00835fb`) has the tags in §3-§5. MES line numbers are for `master` at `88ebcf0`; game references are SE 1.211.018 (the 2026-11-20 patch; the bot code is the same as in 1.211.017).
 
 ---
 
@@ -36,7 +36,7 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 
 ## 3. Bot Spawn Profile (`[MES Bot Spawn]`)
 
-```xml unreleased
+```xml
 <EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
   <Id>
     <TypeId>Inventory</TypeId>

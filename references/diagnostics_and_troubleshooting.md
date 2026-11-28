@@ -71,7 +71,7 @@ Controls verbose diagnostic logging for the encounter spawner. Set `<Type>` to a
 
 Also valid (`SpawnerDebugEnum`): `API`, `BlockLogic`, `Entity`, `Error`, `Settings`, `Startup`, `SpawnRecord`, `Dev`.
 
-**[HARD] `All`** (MES `master` after 2.75.03, `9c8e211`, not released): `/MES.SpawnDebug.All.true` turns on every spawner debug type at once, `GameLog` included, so everything also goes to the game log; `.false` turns them all off. Behavior debug has no `All`. Up to 2.75.03 turn types on one at a time.
+**[HARD] `All`** (MES 2.76.00+, `9c8e211`): `/MES.SpawnDebug.All.true` turns on every spawner debug type at once, `GameLog` included, so everything also goes to the game log; `.false` turns them all off. Behavior debug has no `All`. Up to 2.75.03 turn types on one at a time.
 
 - **Example**: Enable detailed spawn group condition logging and send output to `SpaceEngineers.log`:
   ```
@@ -121,8 +121,8 @@ MES can dump internal diagnostic logs directly to your Windows clipboard for fas
 | `/MES.Info.GetLogging.BehaviorDebug.<Type>` | `/MES.IGLBD.<Type>` | Copies one behavior log buffer, e.g. `/MES.IGLBD.Trigger`. |
 | `/MES.Info.GetGridBehavior` | `/MES.IGGB` | Dumps targeted grid's active behavior, autopilot, and trigger states. |
 | `/MES.Info.GetGridData` | `/MES.IGGD` | Dumps targeted grid's core MES entity parameters. |
-| `/MES.Info.GetEligibleSpawnsAtPosition` | `/MES.GESAP` | Lists all spawn groups eligible to spawn at the player's current location. On MES `master` after 2.75.03 (`b728e8d` to `88ebcf0`, not released) it adds a `Spawner Status` section: for each spawner, whether the area is eligible, the active NPCs in its area, `Area Current / Max`, the area radius and `Time To Next Spawn Check`. |
-| `/MES.Info.GetActiveNpcs` | | Every NPC grid MES tracks, by ownership class. On `master` after 2.75.03 (`7f05d02`) each grid also lists its `LinkedGrids`. |
+| `/MES.Info.GetEligibleSpawnsAtPosition` | `/MES.GESAP` | Lists all spawn groups eligible to spawn at the player's current location. From MES 2.76.00 (`b728e8d` to `88ebcf0`) it adds a `Spawner Status` section: for each spawner, whether the area is eligible, the active NPCs in its area, `Area Current / Max`, the area radius and `Time To Next Spawn Check`. |
+| `/MES.Info.GetActiveNpcs` | | Every NPC grid MES tracks, by ownership class. From MES 2.76.00 (`7f05d02`) each grid also lists its `LinkedGrids`. |
 | `/MES.Info.GetThreatScore` | `/MES.GTS` | Calculates and displays player combat threat score at current position. |
 | `/MES.Info.GetDiagnostics` | `/MES.IGD` | General diagnostic telemetry dump. |
 
