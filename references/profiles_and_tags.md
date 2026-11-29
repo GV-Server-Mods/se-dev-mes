@@ -177,7 +177,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   [ContractBlocks:NPC Contracts]
   [ContractBlockProfiles:ModPrefix-ContractBoard-Escort]
   ```
-- **`[IssueMissions:true]`** *(master after 2.76.00; RivalAI and Event Actions)*: puts a mission's contract on a contract block (own grid, or another NPC grid by name with `[ContractBlockHostNpcGridNames:]`) and accepts it for the first player who passes the listed player conditions (events_and_zones.md §5G).
+- **`[IssueMissions:true]`** *(master after 2.76.00; RivalAI and Event Actions)*: puts a mission's contract on a contract block (own grid, or another NPC grid by name with `[ContractBlockHostNpcGridNames:]`) and accepts a separate copy for each player who passes the listed player conditions (master b059657; before, only the first) (events_and_zones.md §5G).
 - Full mechanics and example: [`references/events_and_zones.md`](references/events_and_zones.md) §5.
 
 ### K. Manipulation Profiles

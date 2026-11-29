@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-11-29T10:15:12.324919+00:00",
-    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/9ea3c1235c193a14/d506e91b-ebd3-4216-bb7e-0bd9786f3210/scratchpad/mes_master\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "f62149d77a222c25",
+    "generated_at": "2026-11-29T17:16:36.229499+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/9ea3c1235c193a14/d506e91b-ebd3-4216-bb7e-0bd9786f3210/scratchpad/mes_master/Data/Scripts/ModularEncountersSystems",
+    "source_hash": "34c1838dc80fd1b9",
     "git_commit": {
-      "sha": "0cedbc967bc9d88ce98081f4a1f22ac929e13356",
+      "sha": "b0596578239be3b9edf1e0eca699eca721b028ca",
       "date": "2026-11-29",
-      "subject": "Speculative fix for mismatch of ContractBlocks and host npc grids causing exceptions"
+      "subject": "Fix issue of attempting to assign one mission / contract to multiple players"
     },
     "total_tags": 1907,
     "total_profiles": 41
