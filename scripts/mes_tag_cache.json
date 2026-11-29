@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-11-28T23:46:59.293762+00:00",
-    "mes_path": "MeridiusIX/Modular-Encounters-Systems master (clone)\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "ae0cc9e242495068",
+    "generated_at": "2026-11-29T10:15:12.324919+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/9ea3c1235c193a14/d506e91b-ebd3-4216-bb7e-0bd9786f3210/scratchpad/mes_master\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "f62149d77a222c25",
     "git_commit": {
-      "sha": "00835fb193364eeb92105ab9ba5e8e372632fc3c",
-      "date": "2026-11-28",
-      "subject": "Add Mission Profile PreventAbandon:bool"
+      "sha": "0cedbc967bc9d88ce98081f4a1f22ac929e13356",
+      "date": "2026-11-29",
+      "subject": "Speculative fix for mismatch of ContractBlocks and host npc grids causing exceptions"
     },
     "total_tags": 1907,
     "total_profiles": 41
