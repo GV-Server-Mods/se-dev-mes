@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-11-29T17:16:36.229499+00:00",
-    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/9ea3c1235c193a14/d506e91b-ebd3-4216-bb7e-0bd9786f3210/scratchpad/mes_master/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "34c1838dc80fd1b9",
+    "generated_at": "2026-11-29T20:06:53.387979+00:00",
+    "mes_path": "MeridiusIX/Modular-Encounters-Systems master (clone)/Data/Scripts/ModularEncountersSystems",
+    "source_hash": "42c93651561d0397",
     "git_commit": {
-      "sha": "b0596578239be3b9edf1e0eca699eca721b028ca",
+      "sha": "714302a8301e1f182dd0a6618a82e494ac5a2ba5",
       "date": "2026-11-29",
-      "subject": "Fix issue of attempting to assign one mission / contract to multiple players"
+      "subject": "Improvements to PreventAbandon"
     },
     "total_tags": 1907,
     "total_profiles": 41
