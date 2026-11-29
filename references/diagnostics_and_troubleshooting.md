@@ -123,6 +123,7 @@ MES can dump internal diagnostic logs directly to your Windows clipboard for fas
 | `/MES.Info.GetGridData` | `/MES.IGGD` | Dumps targeted grid's core MES entity parameters. |
 | `/MES.Info.GetEligibleSpawnsAtPosition` | `/MES.GESAP` | Lists all spawn groups eligible to spawn at the player's current location. From MES 2.76.00 (`b728e8d` to `88ebcf0`) it adds a `Spawner Status` section: for each spawner, whether the area is eligible, the active NPCs in its area, `Area Current / Max`, the area radius and `Time To Next Spawn Check`. |
 | `/MES.Info.GetActiveNpcs` | | Every NPC grid MES tracks, by ownership class. From MES 2.76.00 (`7f05d02`) each grid also lists its `LinkedGrids`. |
+| `/MES.Info.GetActiveContracts` | | Counts the game's active and inactive contracts and the ones MES runs. From MES master `994fac1` (not in a Workshop release yet) it also lists each online player's MES contracts: mission title, profile and contract ids, type, contract block and grid, faction, tags, time left, SoloMission, Exclusive and PreventAbandon. Contracts accepted before that build carry no player id and are not listed. |
 | `/MES.Info.GetThreatScore` | `/MES.GTS` | Calculates and displays player combat threat score at current position. |
 | `/MES.Info.GetDiagnostics` | `/MES.IGD` | General diagnostic telemetry dump. |
 
