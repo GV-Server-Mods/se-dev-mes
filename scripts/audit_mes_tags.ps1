@@ -314,8 +314,10 @@ foreach ($file in $files) {
         if ($block -match '\[(RivalAI|MES AI) Trigger\]' -and $block -match '\[Type\s*:\s*DespawnMES\s*\]') {
             $dtm = [regex]::Match($block, '\[DespawnTypeFromSpawner\s*:\s*([^\]]*)\]')
             $dtValue = if ($dtm.Success) { $dtm.Groups[1].Value.Trim() } else { "" }
-            if ($dtValue.Length -eq 0) {
-                Write-Host "[WARN] $($file.Name) - [Type:DespawnMES] trigger has no [DespawnTypeFromSpawner:]. An empty type only matches an empty despawn source (set only by /MES.Debug.RemoveAllNpcs), so it never fires in normal play. Add [DespawnTypeFromSpawner:Any]." -ForegroundColor Yellow
+            # An explicit empty tag ([DespawnTypeFromSpawner:]) is allowed: it is how a trigger matches the
+            # no-source despawns (/MES.Debug.RemoveAllNpcs, DeleteGrid on a subgrid) on purpose.
+            if (-not $dtm.Success) {
+                Write-Host "[WARN] $($file.Name) - [Type:DespawnMES] trigger has no [DespawnTypeFromSpawner:]. An empty type only matches an empty despawn source (/MES.Debug.RemoveAllNpcs), so it never fires in normal play. Add [DespawnTypeFromSpawner:Any], or write [DespawnTypeFromSpawner:] if matching only that source is intended." -ForegroundColor Yellow
                 $issuesFound++
             } elseif ($dtValue -ceq 'CleanUp' -or $dtValue -ceq 'PathEnd') {
                 Write-Host "[WARN] $($file.Name) - [DespawnTypeFromSpawner:$dtValue] never matches up to MES 2.75.01 (fixed in 2.75.02, PR #411). For every build use Any, or the exact source string (for example CleanUp-Distance, CleanUp-Timer, CleanUp-BlockCount, Despawn-Behavior)." -ForegroundColor Yellow
