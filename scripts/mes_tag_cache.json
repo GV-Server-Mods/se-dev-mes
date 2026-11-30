@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-11-29T20:06:53.387979+00:00",
-    "mes_path": "MeridiusIX/Modular-Encounters-Systems master (clone)/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "42c93651561d0397",
+    "generated_at": "2026-11-30T00:38:03.189268+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/9ea3c1235c193a14/d506e91b-ebd3-4216-bb7e-0bd9786f3210/scratchpad/mes_master\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "8825b289c7199666",
     "git_commit": {
-      "sha": "714302a8301e1f182dd0a6618a82e494ac5a2ba5",
+      "sha": "994fac184c6c8ecc91f11cd1bfb65c6ebe929bbe",
       "date": "2026-11-29",
-      "subject": "Improvements to PreventAbandon"
+      "subject": "Added /MES.Info.GetActiveContracts"
     },
     "total_tags": 1907,
     "total_profiles": 41
