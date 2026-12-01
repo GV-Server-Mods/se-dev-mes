@@ -64,6 +64,7 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 | `[ChatMessageSetId:]` | the definition's set | `NpcChatMessageSetDefinition` subtype. |
 | `[SpawnBlocks:]` | none | Block IDs **with the `MyObjectBuilder_` prefix**, e.g. `MyObjectBuilder_Cockpit/LargeBlockCockpitSeat`. MES compares the text with the block's full ID string (`ActionSystem.cs:2074`), so `Cockpit/LargeBlockCockpitSeat` never matches. |
 | `[SpawnSeated:]` | `true` | See §4. |
+| `[SpawnInMainCockpit:]` | `false` | Master after 2.76.00 (`a0395d1`): with `[SpawnSeated:true]`, only a free cockpit set as Main Cockpit counts as a seat (`BotSpawner.cs:223`), so one bot per main cockpit. |
 | `[Color:]` | unset | Suit RGB, 0-255: `[Color:{X:200 Y:30 Z:30}]`. |
 | `[AssetOverrideSets:]` | faction skin | Skin set names from `SkinSetEnum` (`Soldier`, `Hazmat`, `Scavenger`, ...). One name per tag line; repeat the tag for more, and MES picks one at random. A comma list in one tag parses as a combined enum value and gives the wrong skin or none. `FactionDefault` adds nothing. |
 | `[Tags:]` | none | Labels for the §5 filters, merged with the action's `[BotTags:]`. |
@@ -96,6 +97,7 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 **[HARD]** (`ActionSystem.cs`, `ConditionProfile.cs`, `NpcData.cs:1209`):
 - `[RemoveBotsFromGrid:true]` deletes the grid's MES bots; `[EjectBotsFromSeats:true]` makes the seated ones stand up. With `[BotTags:]`, only bots carrying one of those tags. The same `[BotTags:]` also labels bots that `[AddBotsToGrid:]` spawns, and in one action the add runs first, so keep adding and removing in separate actions.
 - `[CheckBotsRemaining:true]` with `[MaxRemainingBots:]` and/or `[MinRemainingBots:]` (either one satisfied passes) counts the grid's MES bots that still exist. **Always set `[CheckBotTags:]`**: the count includes only bots with one of those tags, so without it the count is always 0. `[MaxRemainingBots:0]` is then true at once, and `[MinRemainingBots:1]` is never true. On master from `2b1e88b` (2026-11-21, not in a Workshop release yet) an empty `[CheckBotTags:]` counts every MES bot on the grid; set the tags anyway until that release.
+- `[CheckMainCockpitOccupied:true]` (master `a0395d1`, after 2.76.00) passes when the grid has a cockpit set as Main Cockpit, occupied or not: it never checks the seat. `[MainCockpitOccupied:]` is parsed but never read (`ConditionProfile.cs:2122`).
 - `[IsTargetBot:true]` is true when the current target is a bot. On `master`, `[IsTargetGrid:true]` matches only grids and blocks; it used to match anything that was not a player.
 - `[Target:]` in `[RivalAI Target]` gains `Bot`, `PlayerAndBot`, `PlayerAndBotAndGrid` and `PlayerAndBotAndBlock`. A bot target candidate is any bot MES tracks within `[MaxDistance:]`, Keen crews and other mods' bots included (`TargetingSystem.cs:525`).
 - WeaponCore homing weapons whose threats include Characters accept a bot target (`CoreWeapon.cs`).

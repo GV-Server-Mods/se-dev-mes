@@ -56,15 +56,15 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-11-30T00:38:03.189268+00:00",
+    "generated_at": "2026-12-01T02:04:11.862937+00:00",
     "mes_path": "MeridiusIX/Modular-Encounters-Systems master (clone)/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "8825b289c7199666",
+    "source_hash": "b4c61182ba748c36",
     "git_commit": {
-      "sha": "994fac184c6c8ecc91f11cd1bfb65c6ebe929bbe",
-      "date": "2026-11-29",
-      "subject": "Added /MES.Info.GetActiveContracts"
+      "sha": "cb8a7abd18ddd0b114828a42349124e3d495189a",
+      "date": "2026-11-30",
+      "subject": "Initial progress for wiki on missions / contracts"
     },
-    "total_tags": 1907,
+    "total_tags": 1911,
     "total_profiles": 41
   },
   "tags": [
@@ -100,7 +100,7 @@
       "tag": "BotType",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 115,
+      "line": 117,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotType"
@@ -110,7 +110,7 @@
       "tag": "UseAiEnabled",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 122,
+      "line": 124,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAiEnabled"
@@ -120,7 +120,7 @@
       "tag": "BotBehavior",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 129,
+      "line": 131,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotBehavior"
@@ -130,7 +130,7 @@
       "tag": "BotDisplayName",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 136,
+      "line": 138,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotDisplayName"
@@ -140,7 +140,7 @@
       "tag": "Tags",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 143,
+      "line": 145,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -149,7 +149,7 @@
       "tag": "WeaponsContainerId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 150,
+      "line": 152,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "WeaponsContainerId"
@@ -159,7 +159,7 @@
       "tag": "LootContainerId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 157,
+      "line": 159,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LootContainerId"
@@ -169,7 +169,7 @@
       "tag": "ChatMessageSetId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 164,
+      "line": 166,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ChatMessageSetId"
@@ -179,7 +179,7 @@
       "tag": "BotFactionTag",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 171,
+      "line": 173,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotFactionTag"
@@ -189,7 +189,7 @@
       "tag": "SpawnBlocks",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 178,
+      "line": 180,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -198,7 +198,7 @@
       "tag": "AssetOverrideSets",
       "type": "TagSkinSetEnumCheck",
       "file": "BotSpawnProfile.cs",
-      "line": 185,
+      "line": 187,
       "parser": "TagSkinSetEnumCheck",
       "repeatable": true
     },
@@ -207,17 +207,27 @@
       "tag": "SpawnSeated",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 192,
+      "line": 194,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SpawnSeated"
     },
     {
       "profile": "MES Bot Spawn",
+      "tag": "SpawnInMainCockpit",
+      "type": "bool (true/false)",
+      "file": "BotSpawnProfile.cs",
+      "line": 201,
+      "parser": "TagBoolCheck",
+      "repeatable": false,
+      "field": "SpawnInMainCockpit"
+    },
+    {
+      "profile": "MES Bot Spawn",
       "tag": "Color",
       "type": "TagVector3ICheck",
       "file": "BotSpawnProfile.cs",
-      "line": 199,
+      "line": 208,
       "parser": "TagVector3ICheck",
       "repeatable": false,
       "field": "Color"
@@ -227,7 +237,7 @@
       "tag": "CanUseAirNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 206,
+      "line": 215,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseAirNodes"
@@ -237,7 +247,7 @@
       "tag": "CanUseSpaceNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 213,
+      "line": 222,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseSpaceNodes"
@@ -247,7 +257,7 @@
       "tag": "UseGroundNodesFirst",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 220,
+      "line": 229,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseGroundNodesFirst"
@@ -257,7 +267,7 @@
       "tag": "CanUseWaterNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 227,
+      "line": 236,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseWaterNodes"
@@ -267,7 +277,7 @@
       "tag": "WaterNodesOnly",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 234,
+      "line": 243,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "WaterNodesOnly"
@@ -277,7 +287,7 @@
       "tag": "CanUseLadders",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 241,
+      "line": 250,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseLadders"
@@ -287,7 +297,7 @@
       "tag": "CanUseSeats",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 248,
+      "line": 257,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseSeats"
@@ -297,7 +307,7 @@
       "tag": "CanDamageGrids",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 255,
+      "line": 264,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanDamageGrids"
@@ -307,7 +317,7 @@
       "tag": "DespawnTicks",
       "type": "TagUintCheck",
       "file": "BotSpawnProfile.cs",
-      "line": 262,
+      "line": 271,
       "parser": "TagUintCheck",
       "repeatable": false,
       "field": "DespawnTicks"
@@ -317,7 +327,7 @@
       "tag": "DeathSound",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 269,
+      "line": 278,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DeathSound"
@@ -327,7 +337,7 @@
       "tag": "AttackSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 276,
+      "line": 285,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -336,7 +346,7 @@
       "tag": "PainSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 283,
+      "line": 292,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -345,7 +355,7 @@
       "tag": "IdleSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 290,
+      "line": 299,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -354,7 +364,7 @@
       "tag": "TauntSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 297,
+      "line": 306,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -363,7 +373,7 @@
       "tag": "Taunts",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 297,
+      "line": 306,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -372,7 +382,7 @@
       "tag": "EmoteActions",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 304,
+      "line": 313,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -381,7 +391,7 @@
       "tag": "ShotDeviationAngle",
       "type": "float",
       "file": "BotSpawnProfile.cs",
-      "line": 311,
+      "line": 320,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "ShotDeviationAngle"
@@ -391,7 +401,7 @@
       "tag": "LeadTargets",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 318,
+      "line": 327,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LeadTargets"
@@ -401,7 +411,7 @@
       "tag": "ToolSubtypeId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 325,
+      "line": 334,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ToolSubtypeId"
@@ -411,7 +421,7 @@
       "tag": "LootContainerSubtypeId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 333,
+      "line": 342,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LootContainerSubtypeId"
@@ -421,7 +431,7 @@
       "tag": "TargetPriorities",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 341,
+      "line": 350,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -430,7 +440,7 @@
       "tag": "RepairPriorities",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 349,
+      "line": 358,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2032,7 +2042,7 @@
       "tag": "CheckTrueBooleans",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 147,
+      "line": 148,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTrueBooleans"
@@ -2042,7 +2052,7 @@
       "tag": "UseFailCondition",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 148,
+      "line": 149,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseFailCondition"
@@ -2052,7 +2062,7 @@
       "tag": "TrueBooleans",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 149,
+      "line": 150,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2061,7 +2071,7 @@
       "tag": "AllowAnyTrueBoolean",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 150,
+      "line": 151,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyTrueBoolean"
@@ -2071,7 +2081,7 @@
       "tag": "CheckFalseBooleans",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 151,
+      "line": 152,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckFalseBooleans"
@@ -2081,7 +2091,7 @@
       "tag": "FalseBooleans",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 152,
+      "line": 153,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2090,7 +2100,7 @@
       "tag": "CheckMainEventDaysPassed",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 153,
+      "line": 154,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckMainEventDaysPassed"
@@ -2100,7 +2110,7 @@
       "tag": "AllowAnyFalseBoolean",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 154,
+      "line": 155,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyFalseBoolean"
@@ -2110,7 +2120,7 @@
       "tag": "DaysPassed",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 155,
+      "line": 156,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "DaysPassed"
@@ -2120,7 +2130,7 @@
       "tag": "UseAnyPassingCondition",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 156,
+      "line": 157,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAnyPassingCondition"
@@ -2130,7 +2140,7 @@
       "tag": "CheckCustomCounters",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 157,
+      "line": 158,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckCustomCounters"
@@ -2140,7 +2150,7 @@
       "tag": "CustomCounters",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 158,
+      "line": 159,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2149,7 +2159,7 @@
       "tag": "CustomCountersTargets",
       "type": "List<int> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 159,
+      "line": 160,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -2158,7 +2168,7 @@
       "tag": "CounterCompareTypes",
       "type": "TagCounterCompareEnumCheck",
       "file": "EventConditions.cs",
-      "line": 160,
+      "line": 161,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": true
     },
@@ -2167,7 +2177,7 @@
       "tag": "OverridePlayerConditionPosition",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 161,
+      "line": 162,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "OverridePlayerConditionPosition"
@@ -2177,7 +2187,7 @@
       "tag": "OverridePosition",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "EventConditions.cs",
-      "line": 162,
+      "line": 163,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "OverridePosition"
@@ -2187,7 +2197,7 @@
       "tag": "AddPlayerConditionPlayerTags",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 163,
+      "line": 164,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddPlayerConditionPlayerTags"
@@ -2197,7 +2207,7 @@
       "tag": "AddIncludedPlayerTags",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 164,
+      "line": 165,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2206,7 +2216,7 @@
       "tag": "AddExcludedPlayerTag",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 165,
+      "line": 166,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2215,7 +2225,7 @@
       "tag": "CheckPlayerNear",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 166,
+      "line": 167,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckPlayerNear"
@@ -2225,7 +2235,7 @@
       "tag": "PlayerNearCoords",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "EventConditions.cs",
-      "line": 167,
+      "line": 168,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "PlayerNearCoords"
@@ -2235,7 +2245,7 @@
       "tag": "PlayerNearCoordsVariable",
       "type": "string",
       "file": "EventConditions.cs",
-      "line": 168,
+      "line": 169,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlayerNearCoordsVariable"
@@ -2245,7 +2255,7 @@
       "tag": "PlayerNearDistanceFromCoords",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 169,
+      "line": 170,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "PlayerNearDistanceFromCoords"
@@ -2255,7 +2265,7 @@
       "tag": "PlayerNearMinDistanceFromCoords",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 170,
+      "line": 171,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "PlayerNearMinDistanceFromCoords"
@@ -2265,7 +2275,7 @@
       "tag": "PlayerNearDistanceFromCoordsCounter",
       "type": "string",
       "file": "EventConditions.cs",
-      "line": 171,
+      "line": 172,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlayerNearDistanceFromCoordsCounter"
@@ -2275,7 +2285,7 @@
       "tag": "PlayerNearMinDistanceFromCoordsCounter",
       "type": "string",
       "file": "EventConditions.cs",
-      "line": 172,
+      "line": 173,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlayerNearMinDistanceFromCoordsCounter"
@@ -2285,7 +2295,7 @@
       "tag": "CheckPlayerCondition",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 173,
+      "line": 174,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckPlayerCondition"
@@ -2295,7 +2305,7 @@
       "tag": "PlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "EventConditions.cs",
-      "line": 174,
+      "line": 175,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -2304,7 +2314,7 @@
       "tag": "CheckThreatScore",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 175,
+      "line": 176,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckThreatScore"
@@ -2314,7 +2324,7 @@
       "tag": "ThreatScoreAmount",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 176,
+      "line": 177,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ThreatScoreAmount"
@@ -2324,7 +2334,7 @@
       "tag": "ThreatScoreDistance",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 177,
+      "line": 178,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ThreatScoreDistance"
@@ -2334,7 +2344,7 @@
       "tag": "ThreatScoreCoords",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "EventConditions.cs",
-      "line": 178,
+      "line": 179,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ThreatScoreVector3"
@@ -2344,7 +2354,7 @@
       "tag": "ThreatScoreDistanceFromCoords",
       "type": "int",
       "file": "EventConditions.cs",
-      "line": 179,
+      "line": 180,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ThreatScoreDistanceFromVector3"
@@ -2354,7 +2364,7 @@
       "tag": "ThreatScoreType",
       "type": "TagThreatScoreTypeEnumCheck",
       "file": "EventConditions.cs",
-      "line": 180,
+      "line": 181,
       "parser": "TagThreatScoreTypeEnumCheck",
       "repeatable": false,
       "field": "ThreatScoreType"
@@ -2364,7 +2374,7 @@
       "tag": "ThreatScoreGridConfiguration",
       "type": "TagGridConfigurationCheck",
       "file": "EventConditions.cs",
-      "line": 181,
+      "line": 182,
       "parser": "TagGridConfigurationCheck",
       "repeatable": false,
       "field": "ThreatScoreGridConfiguration"
@@ -2374,7 +2384,7 @@
       "tag": "CheckOnSession",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 182,
+      "line": 183,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckOnSession"
@@ -2384,7 +2394,7 @@
       "tag": "CheckNpcGridInWorld",
       "type": "bool (true/false)",
       "file": "EventConditions.cs",
-      "line": 183,
+      "line": 184,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckNpcGridInWorld"
@@ -2394,7 +2404,7 @@
       "tag": "CheckNpcGridInWorldByName",
       "type": "string",
       "file": "EventConditions.cs",
-      "line": 184,
+      "line": 185,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "CheckNpcGridInWorldByName"
@@ -4210,10 +4220,19 @@
     },
     {
       "profile": "MES Mission",
+      "tag": "PersistentEventConditionIds",
+      "type": "List<string> (comma-separated)",
+      "file": "MissionProfile.cs",
+      "line": 115,
+      "parser": "TagStringListCheck",
+      "repeatable": true
+    },
+    {
+      "profile": "MES Mission",
       "tag": "UseAnyPassingEventCondition",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 115,
+      "line": 117,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAnyPassingEventCondition"
@@ -4223,7 +4242,7 @@
       "tag": "EventConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 116,
+      "line": 118,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4232,7 +4251,7 @@
       "tag": "OverrideFaction",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 118,
+      "line": 120,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "OverrideFaction"
@@ -4242,7 +4261,7 @@
       "tag": "StoreProfileId",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 120,
+      "line": 122,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "StoreProfileId"
@@ -4252,7 +4271,7 @@
       "tag": "MissionType",
       "type": "TagMissionTypeCheck",
       "file": "MissionProfile.cs",
-      "line": 122,
+      "line": 124,
       "parser": "TagMissionTypeCheck",
       "repeatable": false,
       "field": "MissionType"
@@ -4262,7 +4281,7 @@
       "tag": "LeadPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 124,
+      "line": 126,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4271,7 +4290,7 @@
       "tag": "PlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 126,
+      "line": 128,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4280,7 +4299,7 @@
       "tag": "SoloMission",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 128,
+      "line": 130,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SoloMission"
@@ -4290,7 +4309,7 @@
       "tag": "InstanceEventGroupId",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 130,
+      "line": 132,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "InstanceEventGroupId"
@@ -4300,7 +4319,7 @@
       "tag": "Exclusive",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 131,
+      "line": 133,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "Exclusive"
@@ -4310,7 +4329,7 @@
       "tag": "PreventAbandon",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 132,
+      "line": 134,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PreventAbandon"
@@ -4320,7 +4339,7 @@
       "tag": "CustomApiMapping",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 133,
+      "line": 135,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4329,7 +4348,7 @@
       "tag": "ActivateBooleanNameOnSucces",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 134,
+      "line": 136,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ActivateBooleanNameOnSucces"
@@ -15352,7 +15371,7 @@
       "tag": "UseConditions",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 548,
+      "line": 552,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseConditions"
@@ -15362,7 +15381,7 @@
       "tag": "MatchAnyCondition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 549,
+      "line": 553,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "MatchAnyCondition"
@@ -15372,7 +15391,7 @@
       "tag": "CheckAllLoadedModIDs",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 550,
+      "line": 554,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckAllLoadedModIDs"
@@ -15382,7 +15401,7 @@
       "tag": "AllModIDsToCheck",
       "type": "TagLongCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 551,
+      "line": 555,
       "parser": "TagLongCheck",
       "repeatable": true
     },
@@ -15391,7 +15410,7 @@
       "tag": "CheckAnyLoadedModIDs",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 552,
+      "line": 556,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckAnyLoadedModIDs"
@@ -15401,7 +15420,7 @@
       "tag": "AnyModIDsToCheck",
       "type": "TagLongCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 553,
+      "line": 557,
       "parser": "TagLongCheck",
       "repeatable": true
     },
@@ -15410,7 +15429,7 @@
       "tag": "CheckTrueBooleans",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 554,
+      "line": 558,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTrueBooleans"
@@ -15420,7 +15439,7 @@
       "tag": "TrueBooleans",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 555,
+      "line": 559,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15429,7 +15448,7 @@
       "tag": "AllowAnyTrueBoolean",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 556,
+      "line": 560,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyTrueBoolean"
@@ -15439,7 +15458,7 @@
       "tag": "CheckFalseBooleans",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 557,
+      "line": 561,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckFalseBooleans"
@@ -15449,7 +15468,7 @@
       "tag": "FalseBooleans",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 558,
+      "line": 562,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15458,7 +15477,7 @@
       "tag": "AllowAnyFalseBoolean",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 559,
+      "line": 563,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyFalseBoolean"
@@ -15468,7 +15487,7 @@
       "tag": "CheckCustomCounters",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 562,
+      "line": 566,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckCustomCounters"
@@ -15478,7 +15497,7 @@
       "tag": "CustomCounters",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 563,
+      "line": 567,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15487,7 +15506,7 @@
       "tag": "CustomCountersTargets",
       "type": "List<int> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 564,
+      "line": 568,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -15496,7 +15515,7 @@
       "tag": "CustomCountersVariables",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 565,
+      "line": 569,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15505,7 +15524,7 @@
       "tag": "CustomCountersTargetOverrideCommandScore",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 566,
+      "line": 570,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CustomCountersTargetOverrideCommandScore"
@@ -15515,7 +15534,7 @@
       "tag": "CustomCountersTargetOverrideSelfScore",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 567,
+      "line": 571,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CustomCountersTargetOverrideSelfScore"
@@ -15525,7 +15544,7 @@
       "tag": "AllowAnyValidCounter",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 568,
+      "line": 572,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyValidCounter"
@@ -15535,7 +15554,7 @@
       "tag": "CheckGridSize",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 569,
+      "line": 573,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckGridSize"
@@ -15545,7 +15564,7 @@
       "tag": "GridSizeLarge",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 570,
+      "line": 574,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "GridSizeLarge"
@@ -15555,7 +15574,7 @@
       "tag": "CheckGridStatic",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 571,
+      "line": 575,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckGridStatic"
@@ -15565,7 +15584,7 @@
       "tag": "GridStatic",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 572,
+      "line": 576,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "GridStatic"
@@ -15575,7 +15594,7 @@
       "tag": "CheckGridSpeed",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 573,
+      "line": 577,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckGridSpeed"
@@ -15585,7 +15604,7 @@
       "tag": "MinGridSpeed",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 574,
+      "line": 578,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MinGridSpeed"
@@ -15595,7 +15614,7 @@
       "tag": "MaxGridSpeed",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 575,
+      "line": 579,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MaxGridSpeed"
@@ -15605,7 +15624,7 @@
       "tag": "CheckGridVerticalSpeed",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 577,
+      "line": 581,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckGridVerticalSpeed"
@@ -15615,7 +15634,7 @@
       "tag": "MinGridVerticalSpeed",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 578,
+      "line": 582,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MinGridVerticalSpeed"
@@ -15625,7 +15644,7 @@
       "tag": "MaxGridVerticalSpeed",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 579,
+      "line": 583,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MaxGridVerticalSpeed"
@@ -15635,7 +15654,7 @@
       "tag": "CheckMESBlacklistedSpawnGroups",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 582,
+      "line": 586,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckMESBlacklistedSpawnGroups"
@@ -15645,7 +15664,7 @@
       "tag": "SpawnGroupBlacklistContainsAll",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 583,
+      "line": 587,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15654,7 +15673,7 @@
       "tag": "SpawnGroupBlacklistContainsAny",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 584,
+      "line": 588,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15663,7 +15682,7 @@
       "tag": "UseRequiredFunctionalBlocks",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 585,
+      "line": 589,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseRequiredFunctionalBlocks"
@@ -15673,7 +15692,7 @@
       "tag": "RequiredAllFunctionalBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 586,
+      "line": 590,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15682,7 +15701,7 @@
       "tag": "RequiredAnyFunctionalBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 587,
+      "line": 591,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15691,7 +15710,7 @@
       "tag": "RequiredNoneFunctionalBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 588,
+      "line": 592,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15700,7 +15719,7 @@
       "tag": "UseAccumulatedDamageWatcher",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 589,
+      "line": 593,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAccumulatedDamageWatcher"
@@ -15710,7 +15729,7 @@
       "tag": "MinAccumulatedDamage",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 590,
+      "line": 594,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MinAccumulatedDamage"
@@ -15720,7 +15739,7 @@
       "tag": "MaxAccumulatedDamage",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 591,
+      "line": 595,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MaxAccumulatedDamage"
@@ -15730,7 +15749,7 @@
       "tag": "CheckTrueSandboxBooleans",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 592,
+      "line": 596,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTrueSandboxBooleans"
@@ -15740,7 +15759,7 @@
       "tag": "TrueSandboxBooleans",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 593,
+      "line": 597,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15749,7 +15768,7 @@
       "tag": "AllowAnyTrueSandboxBoolean",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 594,
+      "line": 598,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyTrueSandboxBoolean"
@@ -15759,7 +15778,7 @@
       "tag": "CheckFalseSandboxBooleans",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 595,
+      "line": 599,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckFalseSandboxBooleans"
@@ -15769,7 +15788,7 @@
       "tag": "FalseSandboxBooleans",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 596,
+      "line": 600,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15778,7 +15797,7 @@
       "tag": "AllowAnyFalseSandboxBoolean",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 597,
+      "line": 601,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyFalseSandboxBoolean"
@@ -15788,7 +15807,7 @@
       "tag": "CheckCustomSandboxCounters",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 598,
+      "line": 602,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckCustomSandboxCounters"
@@ -15798,7 +15817,7 @@
       "tag": "CustomSandboxCounters",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 599,
+      "line": 603,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -15807,7 +15826,7 @@
       "tag": "CustomSandboxCountersTargets",
       "type": "List<int> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 600,
+      "line": 604,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -15816,7 +15835,7 @@
       "tag": "AllowAnyValidSandboxCounter",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 601,
+      "line": 605,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowAnyValidSandboxCounter"
@@ -15826,7 +15845,7 @@
       "tag": "CheckTargetAltitudeDifference",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 602,
+      "line": 606,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTargetAltitudeDifference"
@@ -15836,7 +15855,7 @@
       "tag": "MinTargetAltitudeDifference",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 603,
+      "line": 607,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetAltitudeDifference"
@@ -15846,7 +15865,7 @@
       "tag": "MaxTargetAltitudeDifference",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 604,
+      "line": 608,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetAltitudeDifference"
@@ -15856,7 +15875,7 @@
       "tag": "CheckTargetDistance",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 605,
+      "line": 609,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTargetDistance"
@@ -15866,7 +15885,7 @@
       "tag": "MinTargetDistance",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 606,
+      "line": 610,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetDistance"
@@ -15876,7 +15895,7 @@
       "tag": "MaxTargetDistance",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 607,
+      "line": 611,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetDistance"
@@ -15886,7 +15905,7 @@
       "tag": "CheckTargetSpeed",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 608,
+      "line": 612,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTargetSpeed"
@@ -15896,7 +15915,7 @@
       "tag": "MinTargetSpeed",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 609,
+      "line": 613,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetSpeed"
@@ -15906,7 +15925,7 @@
       "tag": "MaxTargetSpeed",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 610,
+      "line": 614,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetSpeed"
@@ -15916,7 +15935,7 @@
       "tag": "CheckTargetChaseSpeed",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 611,
+      "line": 615,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTargetChaseSpeed"
@@ -15926,7 +15945,7 @@
       "tag": "MinTargetChaseSpeed",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 612,
+      "line": 616,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetChaseSpeed"
@@ -15936,7 +15955,7 @@
       "tag": "MaxTargetChaseSpeed",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 613,
+      "line": 617,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetChaseSpeed"
@@ -15946,7 +15965,7 @@
       "tag": "CheckTargetAngleFromForward",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 614,
+      "line": 618,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckTargetAngleFromForward"
@@ -15956,7 +15975,7 @@
       "tag": "MinTargetAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 615,
+      "line": 619,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetAngle"
@@ -15966,7 +15985,7 @@
       "tag": "MaxTargetAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 616,
+      "line": 620,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetAngle"
@@ -15976,7 +15995,7 @@
       "tag": "CheckWaypointAngleFromForward",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 617,
+      "line": 621,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckWaypointAngleFromForward"
@@ -15986,7 +16005,7 @@
       "tag": "MinWaypointAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 618,
+      "line": 622,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinWaypointAngle"
@@ -15996,7 +16015,7 @@
       "tag": "MaxWaypointAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 619,
+      "line": 623,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxWaypointAngle"
@@ -16006,7 +16025,7 @@
       "tag": "HasAntennaForBroadcast",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 621,
+      "line": 625,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HasAntennaForBroadcast"
@@ -16016,7 +16035,7 @@
       "tag": "CheckIfTargetIsChasing",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 622,
+      "line": 626,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfTargetIsChasing"
@@ -16026,7 +16045,7 @@
       "tag": "MinTargetChaseAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 623,
+      "line": 627,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetChaseAngle"
@@ -16036,7 +16055,7 @@
       "tag": "MaxTargetChaseAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 624,
+      "line": 628,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetChaseAngle"
@@ -16046,7 +16065,7 @@
       "tag": "CounterCompareTypes",
       "type": "TagCounterCompareEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 625,
+      "line": 629,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": true
     },
@@ -16055,7 +16074,7 @@
       "tag": "SandboxCounterCompareTypes",
       "type": "TagCounterCompareEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 626,
+      "line": 630,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": true
     },
@@ -16064,7 +16083,7 @@
       "tag": "CheckIfGridNameMatches",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 627,
+      "line": 631,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfGridNameMatches"
@@ -16074,7 +16093,7 @@
       "tag": "AllowPartialGridNameMatches",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 628,
+      "line": 632,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllowPartialGridNameMatches"
@@ -16084,7 +16103,7 @@
       "tag": "GridNamesToCheck",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 629,
+      "line": 633,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16093,7 +16112,7 @@
       "tag": "UnderwaterCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 630,
+      "line": 634,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UnderwaterCheck"
@@ -16103,7 +16122,7 @@
       "tag": "IsUnderwater",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 631,
+      "line": 635,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsUnderwater"
@@ -16113,7 +16132,7 @@
       "tag": "MinDistanceUnderwater",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 632,
+      "line": 636,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinDistanceUnderwater"
@@ -16123,7 +16142,7 @@
       "tag": "MaxDistanceUnderwater",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 633,
+      "line": 637,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxDistanceUnderwater"
@@ -16133,7 +16152,7 @@
       "tag": "TargetUnderwaterCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 634,
+      "line": 638,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TargetUnderwaterCheck"
@@ -16143,7 +16162,7 @@
       "tag": "TargetIsUnderwater",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 635,
+      "line": 639,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TargetIsUnderwater"
@@ -16153,7 +16172,7 @@
       "tag": "MinTargetDistanceUnderwater",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 636,
+      "line": 640,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetDistanceUnderwater"
@@ -16163,7 +16182,7 @@
       "tag": "MaxTargetDistanceUnderwater",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 637,
+      "line": 641,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetDistanceUnderwater"
@@ -16173,7 +16192,7 @@
       "tag": "BehaviorSubclassCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 638,
+      "line": 642,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BehaviorSubclassCheck"
@@ -16183,7 +16202,7 @@
       "tag": "BehaviorSubclass",
       "type": "TagBehaviorSubclassEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 639,
+      "line": 643,
       "parser": "TagBehaviorSubclassEnumCheck",
       "repeatable": true
     },
@@ -16192,7 +16211,7 @@
       "tag": "BehaviorModeCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 640,
+      "line": 644,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BehaviorModeCheck"
@@ -16202,7 +16221,7 @@
       "tag": "CurrentBehaviorMode",
       "type": "TagBehaviorModeEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 641,
+      "line": 645,
       "parser": "TagBehaviorModeEnumCheck",
       "repeatable": true
     },
@@ -16211,7 +16230,7 @@
       "tag": "GravityCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 642,
+      "line": 646,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "GravityCheck"
@@ -16221,7 +16240,7 @@
       "tag": "MinGravity",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 643,
+      "line": 647,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MinGravity"
@@ -16231,7 +16250,7 @@
       "tag": "MaxGravity",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 644,
+      "line": 648,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "MaxGravity"
@@ -16241,7 +16260,7 @@
       "tag": "AltitudeCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 645,
+      "line": 649,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AltitudeCheck"
@@ -16251,7 +16270,7 @@
       "tag": "AltitudeCheckIgnoreWater",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 646,
+      "line": 650,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AltitudeCheckIgnoreWater"
@@ -16261,7 +16280,7 @@
       "tag": "MinAltitude",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 647,
+      "line": 651,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinAltitude"
@@ -16271,7 +16290,7 @@
       "tag": "MaxAltitude",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 648,
+      "line": 652,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxAltitude"
@@ -16281,7 +16300,7 @@
       "tag": "IsOnDarkSide",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 649,
+      "line": 653,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsOnDarkSide"
@@ -16291,7 +16310,7 @@
       "tag": "MatchTerrainType",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 650,
+      "line": 654,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "MatchTerrainType"
@@ -16301,7 +16320,7 @@
       "tag": "TerrainTypeWhitelistNames",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 651,
+      "line": 655,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16310,7 +16329,7 @@
       "tag": "TerrainTypeBlacklistNames",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 652,
+      "line": 656,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16319,7 +16338,7 @@
       "tag": "TargetAltitudeCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 653,
+      "line": 657,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TargetAltitudeCheck"
@@ -16329,7 +16348,7 @@
       "tag": "MinTargetAltitude",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 654,
+      "line": 658,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinTargetAltitude"
@@ -16339,7 +16358,7 @@
       "tag": "MaxTargetAltitude",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 655,
+      "line": 659,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxTargetAltitude"
@@ -16349,7 +16368,7 @@
       "tag": "CheckHorizonAngle",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 656,
+      "line": 660,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckHorizonAngle"
@@ -16359,7 +16378,7 @@
       "tag": "MinHorizonAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 657,
+      "line": 661,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinHorizonAngle"
@@ -16369,7 +16388,7 @@
       "tag": "MaxHorizonAngle",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 658,
+      "line": 662,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxHorizonAngle"
@@ -16379,7 +16398,7 @@
       "tag": "CheckIfDamagerIsPlayer",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 659,
+      "line": 663,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfDamagerIsPlayer"
@@ -16389,7 +16408,7 @@
       "tag": "CheckIfDamagerIsNpc",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 660,
+      "line": 664,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfDamagerIsNpc"
@@ -16399,7 +16418,7 @@
       "tag": "CheckIfTargetIsPlayerOwned",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 661,
+      "line": 665,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfTargetIsPlayerOwned"
@@ -16409,7 +16428,7 @@
       "tag": "CheckIfTargetIsNpcOwned",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 662,
+      "line": 666,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfTargetIsNpcOwned"
@@ -16419,7 +16438,7 @@
       "tag": "IsTargetGrid",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 663,
+      "line": 667,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsTargetGrid"
@@ -16429,7 +16448,7 @@
       "tag": "IsTargetPlayer",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 664,
+      "line": 668,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsTargetPlayer"
@@ -16439,7 +16458,7 @@
       "tag": "IsTargetBot",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 665,
+      "line": 669,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsTargetBot"
@@ -16449,7 +16468,7 @@
       "tag": "IsTargetStatic",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 666,
+      "line": 670,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsTargetStatic"
@@ -16459,7 +16478,7 @@
       "tag": "HasTarget",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 667,
+      "line": 671,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HasTarget"
@@ -16469,7 +16488,7 @@
       "tag": "NoTarget",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 668,
+      "line": 672,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "NoTarget"
@@ -16479,7 +16498,7 @@
       "tag": "NoActiveContracts",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 669,
+      "line": 673,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "NoActiveContracts"
@@ -16489,7 +16508,7 @@
       "tag": "IsAttackerHostile",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 670,
+      "line": 674,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsAttackerHostile"
@@ -16499,7 +16518,7 @@
       "tag": "IsAttackerNeutral",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 671,
+      "line": 675,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsAttackerNeutral"
@@ -16509,7 +16528,7 @@
       "tag": "IsAttackerFriendly",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 672,
+      "line": 676,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IsAttackerFriendly"
@@ -16519,7 +16538,7 @@
       "tag": "CheckCommandGridValue",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 673,
+      "line": 677,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckCommandGridValue"
@@ -16529,7 +16548,7 @@
       "tag": "CommandGridValue",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 674,
+      "line": 678,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "CommandGridValue"
@@ -16539,7 +16558,7 @@
       "tag": "CheckCommandGridValueCompare",
       "type": "TagCounterCompareEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 675,
+      "line": 679,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": false,
       "field": "CheckCommandGridValueCompare"
@@ -16549,7 +16568,7 @@
       "tag": "CompareCommandGridValue",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 676,
+      "line": 680,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CompareCommandGridValue"
@@ -16559,7 +16578,7 @@
       "tag": "CompareCommandGridValueMode",
       "type": "TagCounterCompareEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 677,
+      "line": 681,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": false,
       "field": "CompareCommandGridValueMode"
@@ -16569,7 +16588,7 @@
       "tag": "CompareCommandGridValueSelfMultiplier",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 678,
+      "line": 682,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "CompareCommandGridValueSelfMultiplier"
@@ -16579,7 +16598,7 @@
       "tag": "CheckThreatScore",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 679,
+      "line": 683,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckThreatScore"
@@ -16589,7 +16608,7 @@
       "tag": "CheckThreatScoreMinimum",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 680,
+      "line": 684,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "CheckThreatScoreMinimum"
@@ -16599,7 +16618,7 @@
       "tag": "CheckThreatScoreMaximum",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 681,
+      "line": 685,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "CheckThreatScoreMaximum"
@@ -16609,7 +16628,7 @@
       "tag": "CheckThreatScoreRadius",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 682,
+      "line": 686,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "CheckThreatScoreRadius"
@@ -16619,7 +16638,7 @@
       "tag": "CheckThreatScoreIncludeOtherNpcOwners",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 683,
+      "line": 687,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckThreatScoreIncludeOtherNpcOwners"
@@ -16629,7 +16648,7 @@
       "tag": "CheckThreatScoreGridConfiguration",
       "type": "TagGridConfigurationCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 684,
+      "line": 688,
       "parser": "TagGridConfigurationCheck",
       "repeatable": false,
       "field": "CheckThreatScoreGridConfiguration"
@@ -16639,7 +16658,7 @@
       "tag": "CheckThreatScoreFromTargetPosition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 685,
+      "line": 689,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckThreatScoreFromTargetPosition"
@@ -16649,7 +16668,7 @@
       "tag": "CheckThreatScoreFromClosestPlayerPosition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 686,
+      "line": 690,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckThreatScoreFromClosestPlayerPosition"
@@ -16659,7 +16678,7 @@
       "tag": "CompareThreatScore",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 687,
+      "line": 691,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CompareThreatScore"
@@ -16669,7 +16688,7 @@
       "tag": "CompareThreatScoreValue",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 688,
+      "line": 692,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "CompareThreatScoreValue"
@@ -16679,7 +16698,7 @@
       "tag": "CompareThreatScoreUseSelfValue",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 689,
+      "line": 693,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CompareThreatScoreUseSelfValue"
@@ -16689,7 +16708,7 @@
       "tag": "CompareThreatScoreSelfValueMultiplier",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 690,
+      "line": 694,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "CompareThreatScoreSelfValueMultiplier"
@@ -16699,7 +16718,7 @@
       "tag": "CompareThreatScoreMode",
       "type": "TagCounterCompareEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 691,
+      "line": 695,
       "parser": "TagCounterCompareEnumCheck",
       "repeatable": false,
       "field": "CompareThreatScoreMode"
@@ -16709,7 +16728,7 @@
       "tag": "CompareThreatScoreRadius",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 692,
+      "line": 696,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "CompareThreatScoreRadius"
@@ -16719,7 +16738,7 @@
       "tag": "CompareThreatScoreIncludeOtherNpcOwners",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 693,
+      "line": 697,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CompareThreatScoreIncludeOtherNpcOwners"
@@ -16729,7 +16748,7 @@
       "tag": "CompareThreatScoreGridConfiguration",
       "type": "TagGridConfigurationCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 694,
+      "line": 698,
       "parser": "TagGridConfigurationCheck",
       "repeatable": false,
       "field": "CompareThreatScoreGridConfiguration"
@@ -16739,7 +16758,7 @@
       "tag": "CompareThreatScoreFromTargetPosition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 695,
+      "line": 699,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CompareThreatScoreFromTargetPosition"
@@ -16749,7 +16768,7 @@
       "tag": "CommandGravityCheck",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 697,
+      "line": 701,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CommandGravityCheck"
@@ -16759,7 +16778,7 @@
       "tag": "CommandGravityMatches",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 698,
+      "line": 702,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CommandGravityMatches"
@@ -16769,7 +16788,7 @@
       "tag": "CommandCheckRelationSenderReceiver",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 699,
+      "line": 703,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CommandCheckRelationSenderReceiver"
@@ -16779,7 +16798,7 @@
       "tag": "CommandRelation",
       "type": "TagTargetRelationEnumCheck",
       "file": "ConditionReferenceProfile.cs",
-      "line": 700,
+      "line": 704,
       "parser": "TagTargetRelationEnumCheck",
       "repeatable": true
     },
@@ -16788,7 +16807,7 @@
       "tag": "CommandCheckFromParent",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 701,
+      "line": 705,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CommandCheckFromParent"
@@ -16798,7 +16817,7 @@
       "tag": "CommandFromParent",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 702,
+      "line": 706,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CommandFromParent"
@@ -16808,7 +16827,7 @@
       "tag": "UseFailCondition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 703,
+      "line": 707,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseFailCondition"
@@ -16818,7 +16837,7 @@
       "tag": "CheckForBlocksOfType",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 704,
+      "line": 708,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckForBlocksOfType"
@@ -16828,7 +16847,7 @@
       "tag": "BlocksOfType",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 705,
+      "line": 709,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16837,7 +16856,7 @@
       "tag": "CheckForSpawnConditions",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 706,
+      "line": 710,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckForSpawnConditions"
@@ -16847,7 +16866,7 @@
       "tag": "RequiredSpawnConditions",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 707,
+      "line": 711,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16856,7 +16875,7 @@
       "tag": "CheckIfSpawnGroupExist",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 709,
+      "line": 713,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckIfSpawnGroupExist"
@@ -16866,7 +16885,7 @@
       "tag": "ExistingSpawnGroupName",
       "type": "string",
       "file": "ConditionReferenceProfile.cs",
-      "line": 710,
+      "line": 714,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ExistingSpawnGroupName"
@@ -16876,7 +16895,7 @@
       "tag": "CheckForPlanetaryLane",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 714,
+      "line": 718,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckForPlanetaryLane"
@@ -16886,7 +16905,7 @@
       "tag": "PlanetaryLanePassValue",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 715,
+      "line": 719,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlanetaryLanePassValue"
@@ -16896,7 +16915,7 @@
       "tag": "CheckPlayerReputation",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 716,
+      "line": 720,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckPlayerReputation"
@@ -16906,7 +16925,7 @@
       "tag": "CheckReputationwithFaction",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 717,
+      "line": 721,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -16915,7 +16934,7 @@
       "tag": "MinPlayerReputation",
       "type": "List<int> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 718,
+      "line": 722,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -16924,7 +16943,7 @@
       "tag": "MaxPlayerReputation",
       "type": "List<int> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 719,
+      "line": 723,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -16933,7 +16952,7 @@
       "tag": "MaxPlayerReputationDistanceCheck",
       "type": "double",
       "file": "ConditionReferenceProfile.cs",
-      "line": 720,
+      "line": 724,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxPlayerReputationDistanceCheck"
@@ -16943,7 +16962,7 @@
       "tag": "AllPlayersReputationMustMatch",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 721,
+      "line": 725,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AllPlayersReputationMustMatch"
@@ -16953,7 +16972,7 @@
       "tag": "PlayerIdentityMatches",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 722,
+      "line": 726,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayerIdentityMatches"
@@ -16963,7 +16982,7 @@
       "tag": "CheckPlayerIdentitySandboxList",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 723,
+      "line": 727,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckPlayerIdentitySandboxList"
@@ -16973,7 +16992,7 @@
       "tag": "PlayerIdentityInSandboxList",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 724,
+      "line": 728,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayerIdentityInSandboxList"
@@ -16983,7 +17002,7 @@
       "tag": "PlayerIdentitySandboxListId",
       "type": "string",
       "file": "ConditionReferenceProfile.cs",
-      "line": 725,
+      "line": 729,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlayerIdentitySandboxListId"
@@ -16993,7 +17012,7 @@
       "tag": "CheckPlayerCondition",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 726,
+      "line": 730,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckPlayerCondition"
@@ -17003,7 +17022,7 @@
       "tag": "PlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 727,
+      "line": 731,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -17012,7 +17031,7 @@
       "tag": "CheckSufficientUpwardThrust",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 728,
+      "line": 732,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckSufficientUpwardThrust"
@@ -17022,7 +17041,7 @@
       "tag": "SufficientUpwardThrustTolerance",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 729,
+      "line": 733,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "SufficientUpwardThrustTolerance"
@@ -17032,7 +17051,7 @@
       "tag": "SufficientUpwardThrustDirection",
       "type": "Direction enum",
       "file": "ConditionReferenceProfile.cs",
-      "line": 730,
+      "line": 734,
       "parser": "TagDirectionEnumCheck",
       "repeatable": false,
       "field": "SufficientUpwardThrustDirection"
@@ -17042,7 +17061,7 @@
       "tag": "CheckInSufficientUpwardThrust",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 732,
+      "line": 736,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckInSufficientUpwardThrust"
@@ -17052,7 +17071,7 @@
       "tag": "InSufficientUpwardThrustTolerance",
       "type": "float",
       "file": "ConditionReferenceProfile.cs",
-      "line": 733,
+      "line": 737,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "InSufficientUpwardThrustTolerance"
@@ -17062,7 +17081,7 @@
       "tag": "InSufficientUpwardThrustDirection",
       "type": "Direction enum",
       "file": "ConditionReferenceProfile.cs",
-      "line": 734,
+      "line": 738,
       "parser": "TagDirectionEnumCheck",
       "repeatable": false,
       "field": "InSufficientUpwardThrustDirection"
@@ -17072,7 +17091,7 @@
       "tag": "CheckHealthPercentage",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 736,
+      "line": 740,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckHealthPercentage"
@@ -17082,7 +17101,7 @@
       "tag": "MinPercentageOfHealthRemaining",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 737,
+      "line": 741,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MinPercentageOfHealthRemaining"
@@ -17092,7 +17111,7 @@
       "tag": "MaxPercentageOfHealthRemaining",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 738,
+      "line": 742,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxPercentageOfHealthRemaining"
@@ -17102,7 +17121,7 @@
       "tag": "CheckWeaponsPercentage",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 739,
+      "line": 743,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckWeaponsPercentage"
@@ -17112,7 +17131,7 @@
       "tag": "MinPercentageOfWeaponsRemaining",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 740,
+      "line": 744,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MinPercentageOfWeaponsRemaining"
@@ -17122,7 +17141,7 @@
       "tag": "MaxPercentageOfWeaponsRemaining",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 741,
+      "line": 745,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxPercentageOfWeaponsRemaining"
@@ -17132,7 +17151,7 @@
       "tag": "HasWeapons",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 743,
+      "line": 747,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HasWeapons"
@@ -17142,7 +17161,7 @@
       "tag": "HasNoWeapons",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 744,
+      "line": 748,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HasNoWeapons"
@@ -17152,7 +17171,7 @@
       "tag": "CheckBotsRemaining",
       "type": "bool (true/false)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 746,
+      "line": 750,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckBotsRemaining"
@@ -17162,7 +17181,7 @@
       "tag": "MaxRemainingBots",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 747,
+      "line": 751,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxRemainingBots"
@@ -17172,7 +17191,7 @@
       "tag": "MinRemainingBots",
       "type": "int",
       "file": "ConditionReferenceProfile.cs",
-      "line": 748,
+      "line": 752,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MinRemainingBots"
@@ -17182,9 +17201,29 @@
       "tag": "CheckBotTags",
       "type": "List<string> (comma-separated)",
       "file": "ConditionReferenceProfile.cs",
-      "line": 749,
+      "line": 753,
       "parser": "TagStringListCheck",
       "repeatable": true
+    },
+    {
+      "profile": "RivalAI Condition",
+      "tag": "CheckMainCockpitOccupied",
+      "type": "bool (true/false)",
+      "file": "ConditionReferenceProfile.cs",
+      "line": 755,
+      "parser": "TagBoolCheck",
+      "repeatable": false,
+      "field": "CheckMainCockpitOccupied"
+    },
+    {
+      "profile": "RivalAI Condition",
+      "tag": "MainCockpitOccupied",
+      "type": "bool (true/false)",
+      "file": "ConditionReferenceProfile.cs",
+      "line": 756,
+      "parser": "TagBoolCheck",
+      "repeatable": false,
+      "field": "MainCockpitOccupied"
     },
     {
       "profile": "RivalAI Spawn",
