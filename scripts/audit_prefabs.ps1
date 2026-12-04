@@ -7,6 +7,7 @@
     2. Stale .sbcB5 binary cache files (causes Keen to load outdated grid definitions).
     3. Remote Control Block Verification (ensures spawned NPC grids can run RivalAI).
     4. Empty or missing SubtypeId definitions.
+    5. Saved RivalAI settings in a block's mod storage (overrides the behavior profile on every spawn).
 .PARAMETER Path
     Path to search for prefab .sbc files. Defaults to "Data/Prefabs" or ".".
 .PARAMETER CleanStaleB5
@@ -122,6 +123,15 @@ foreach ($file in $prefabFiles) {
     if (-not $hasRemote) {
         Write-Host "[INFO] $($file.Name) - No Remote Control block detected." -ForegroundColor Cyan
         Write-Host "       If this grid is intended to run RivalAI behaviors or autopilot, it will spawn inert." -ForegroundColor DarkGray
+    }
+
+    # Check 2C: Saved RivalAI settings baked into a block's mod storage (grid exported from a world
+    # where the AI already ran). CoreBehavior loads them over the behavior profile on every spawn:
+    # old triggers, autopilot and targeting replace the current ones.
+    if ($raw -match '(?i)<Key>ff814a67-aec3-4df0-adc4-a9b239fa954f</Key>\s*<Value>[^<]+</Value>') {
+        Write-Host "[ERROR] $($file.Name) - Saved RivalAI behavior settings in mod storage (key ff814a67-...)." -ForegroundColor Red
+        Write-Host "       Every spawn runs that old state instead of its behavior profile. Delete that <item> from the Remote Control's Storage." -ForegroundColor DarkGray
+        $errorsFound++
     }
 }
 

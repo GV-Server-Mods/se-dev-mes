@@ -407,6 +407,11 @@ Applies to any mod (an encounter pack, a prefab mod) whose Workshop item another
 - **[HARD] Cause** (`Spawning/Manipulation/StorageTools.cs` `ApplyCustomBlockStorage` and `ApplyCustomEntityStorage`, unchanged since 2021): MES looks for an existing storage component with TypeId `MyModStorageComponentBase`. Storage that has been through a save and load is written as `MyModStorageComponent`, which is how it appears in a prefab made from a saved grid. MES misses it and adds a second component, and on spawn the second replaces the first.
 - **Fix pending**: MeridiusIX/Modular-Encounters-Systems#469 (open as of 2026-11-21) makes MES add its keys to the existing component. No workaround in the prefab is known.
 
+### 24. Spawned NPC ignores its behavior profile (wrong triggers, autopilot or targeting; heads for an old far-off waypoint)
+- **Symptom**: `/MES.IGGB` shows the right `Behavior Name`, but the trigger list, `Primary Autopilot` and target data belong to some other or older profile set, possibly profiles no longer in any mod, and the behavior's custom bools never appear. The grid may fly to an `Initial Waypoint` from the world the prefab was saved in.
+- **[HARD] Cause** (`Behavior/CoreBehavior.cs`, stored settings retrieval): MES saves its behavior state (`StoredSettings`: subclass, mode, waypoints, whole trigger objects) in the Remote Control's mod storage under key `ff814a67-aec3-4df0-adc4-a9b239fa954f`. If a prefab is exported from a world where the AI already ran, that entry rides along, and on every spawn MES loads it in place of the profile's triggers.
+- **Fix**: delete that `<item>` from the Remote Control's `<Storage>` in the prefab. `scripts/audit_prefabs.ps1` reports it as an error.
+
 ---
 
 ## 5. Sim-Speed Health & Anti-Clang Physics Mitigations
