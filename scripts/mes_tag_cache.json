@@ -56,15 +56,15 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-04T21:30:13.523558+00:00",
+    "generated_at": "2026-12-04T22:21:50.329445+00:00",
     "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/6779b66876133cb6/90d85a57-d527-47c4-8942-7fc723b63285/scratchpad/mes-master/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "747e6f009f2338ee",
+    "source_hash": "75574124aea49278",
     "git_commit": {
-      "sha": "e630fe056a3a827e6d8611d048072ce45be2c855",
+      "sha": "afd07fb022f426e779b4ac8074598fa3de555d50",
       "date": "2026-12-04",
-      "subject": "Fix issue where CreatureSpawner no longer spawned AiEnabled bots"
+      "subject": "SharedMissionPlayerRange support -1"
     },
-    "total_tags": 1911,
+    "total_tags": 1912,
     "total_profiles": 41
   },
   "tags": [
@@ -4098,7 +4098,7 @@
       "tag": "ContractSubtypeId",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 99,
+      "line": 101,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ContractSubtypeId"
@@ -4108,7 +4108,7 @@
       "tag": "Tags",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 100,
+      "line": 102,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4117,7 +4117,7 @@
       "tag": "Title",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 101,
+      "line": 103,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Title"
@@ -4127,7 +4127,7 @@
       "tag": "Description",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 102,
+      "line": 104,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Description"
@@ -4137,7 +4137,7 @@
       "tag": "Reward",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 104,
+      "line": 106,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Reward"
@@ -4147,7 +4147,7 @@
       "tag": "Collateral",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 105,
+      "line": 107,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Collateral"
@@ -4157,7 +4157,7 @@
       "tag": "ReputationReward",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 106,
+      "line": 108,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ReputationReward"
@@ -4167,7 +4167,7 @@
       "tag": "FailReputationPrice",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 107,
+      "line": 109,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "FailReputationPrice"
@@ -4177,7 +4177,7 @@
       "tag": "Duration",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 108,
+      "line": 110,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Duration"
@@ -4187,7 +4187,7 @@
       "tag": "ReplaceKeys",
       "type": "List<string> (one per tag line, commas kept)",
       "file": "MissionProfile.cs",
-      "line": 110,
+      "line": 112,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4196,7 +4196,7 @@
       "tag": "ReplaceValues",
       "type": "List<string> (one per tag line, commas kept)",
       "file": "MissionProfile.cs",
-      "line": 111,
+      "line": 113,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4205,7 +4205,7 @@
       "tag": "ReplacePairs",
       "type": "TagStringDictCheck",
       "file": "MissionProfile.cs",
-      "line": 112,
+      "line": 114,
       "parser": "TagStringDictCheck",
       "repeatable": true
     },
@@ -4214,7 +4214,7 @@
       "tag": "PersistantEventConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 114,
+      "line": 116,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4223,7 +4223,7 @@
       "tag": "PersistentEventConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 115,
+      "line": 117,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4232,7 +4232,7 @@
       "tag": "UseAnyPassingEventCondition",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 117,
+      "line": 119,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAnyPassingEventCondition"
@@ -4242,7 +4242,7 @@
       "tag": "EventConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 118,
+      "line": 120,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4251,7 +4251,7 @@
       "tag": "OverrideFaction",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 120,
+      "line": 122,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "OverrideFaction"
@@ -4261,7 +4261,7 @@
       "tag": "StoreProfileId",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 122,
+      "line": 124,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "StoreProfileId"
@@ -4271,7 +4271,7 @@
       "tag": "MissionType",
       "type": "TagMissionTypeCheck",
       "file": "MissionProfile.cs",
-      "line": 124,
+      "line": 126,
       "parser": "TagMissionTypeCheck",
       "repeatable": false,
       "field": "MissionType"
@@ -4281,7 +4281,7 @@
       "tag": "LeadPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 126,
+      "line": 128,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4290,7 +4290,7 @@
       "tag": "PlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 128,
+      "line": 130,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4299,17 +4299,27 @@
       "tag": "SoloMission",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 130,
+      "line": 132,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SoloMission"
     },
     {
       "profile": "MES Mission",
+      "tag": "SharedMissionPlayerRange",
+      "type": "double",
+      "file": "MissionProfile.cs",
+      "line": 133,
+      "parser": "TagDoubleCheck",
+      "repeatable": false,
+      "field": "SharedMissionPlayerRange"
+    },
+    {
+      "profile": "MES Mission",
       "tag": "InstanceEventGroupId",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 132,
+      "line": 135,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "InstanceEventGroupId"
@@ -4319,7 +4329,7 @@
       "tag": "Exclusive",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 133,
+      "line": 136,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "Exclusive"
@@ -4329,7 +4339,7 @@
       "tag": "PreventAbandon",
       "type": "bool (true/false)",
       "file": "MissionProfile.cs",
-      "line": 134,
+      "line": 137,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PreventAbandon"
@@ -4339,7 +4349,7 @@
       "tag": "CustomApiMapping",
       "type": "List<string> (comma-separated)",
       "file": "MissionProfile.cs",
-      "line": 135,
+      "line": 138,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -4348,7 +4358,7 @@
       "tag": "ActivateBooleanNameOnSucces",
       "type": "string",
       "file": "MissionProfile.cs",
-      "line": 136,
+      "line": 139,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ActivateBooleanNameOnSucces"
