@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-01T02:04:11.862937+00:00",
-    "mes_path": "MeridiusIX/Modular-Encounters-Systems master (clone)/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "b4c61182ba748c36",
+    "generated_at": "2026-12-04T02:16:25.193035+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/s/004769729366/scratchpad/mes-master\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "0463e820de6bcafc",
     "git_commit": {
-      "sha": "cb8a7abd18ddd0b114828a42349124e3d495189a",
-      "date": "2026-11-30",
-      "subject": "Initial progress for wiki on missions / contracts"
+      "sha": "e193a144627c1ab049a7b64e895c807ec9aa5914",
+      "date": "2026-12-03",
+      "subject": "Update Mission-Profile.md"
     },
     "total_tags": 1911,
     "total_profiles": 41
@@ -2414,7 +2414,7 @@
       "tag": "TemplateEventIds",
       "type": "string",
       "file": "TemplateEventGroup.cs",
-      "line": 37,
+      "line": 33,
       "parser": "TagStringCheck",
       "repeatable": true
     },
