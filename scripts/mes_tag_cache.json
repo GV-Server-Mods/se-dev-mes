@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-04T02:16:25.193035+00:00",
-    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/s/004769729366/scratchpad/mes-master\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "0463e820de6bcafc",
+    "generated_at": "2026-12-04T21:30:13.523558+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/6779b66876133cb6/90d85a57-d527-47c4-8942-7fc723b63285/scratchpad/mes-master/Data/Scripts/ModularEncountersSystems",
+    "source_hash": "747e6f009f2338ee",
     "git_commit": {
-      "sha": "e193a144627c1ab049a7b64e895c807ec9aa5914",
-      "date": "2026-12-03",
-      "subject": "Update Mission-Profile.md"
+      "sha": "e630fe056a3a827e6d8611d048072ce45be2c855",
+      "date": "2026-12-04",
+      "subject": "Fix issue where CreatureSpawner no longer spawned AiEnabled bots"
     },
     "total_tags": 1911,
     "total_profiles": 41
