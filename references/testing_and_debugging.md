@@ -66,7 +66,7 @@ Look at the grid (crosshair on it, within 10 km) for the `/MES.Info.*` grid comm
 | Question | Command | What to look for |
 | :--- | :--- | :--- |
 | Did the AI attach at all? | `/MES.IGGB` | `Grid Does Not Have Registered Behavior` means no behavior: check the Remote Control (`diagnostics_and_troubleshooting.md` §4.8), then the `BehaviorSetup` log. Otherwise read the behavior, subclass, mode and autopilot profile. |
-| Which trigger state, which autopilot mode? | `/MES.IGGB` | Trigger list with cooldowns and use state; AutoPilot section with `Forward Thrust Mode` (`Brake To Desired Speed`, `Current Dist / Stop Dist`). |
+| Which trigger state, which autopilot mode? | `/MES.IGGB` | Trigger list with cooldowns and use state (`Name :: Enabled/Disabled :: uses / MaxActions`). **[HARD]** A trigger that reached `[MaxActions:]` reads `Disabled :: 1 / 1`: its next check sets `UseTrigger` false (`TriggerProfile.ValidateTrigger`), so expect Disabled, not Enabled, for a spent one-shot. AutoPilot section with `Forward Thrust Mode` (`Brake To Desired Speed`, `Current Dist / Stop Dist`). |
 | Where is it trying to go? | `/MES.Debug.DrawPaths` (toggle) | Green current waypoint, cyan offset (attack-run line-up, escort slot), magenta planet pathing, red/orange collision evasion. Singleplayer or the hosting machine. |
 | Zones, KPLs | `/MES.Debug.ShowAllZones`, `/MES.Debug.ShowZone.<PublicName>` | Sphere and GPS for each active zone. Only one KPL is drawn at a time. |
 | How was it spawned? | `/MES.IGGD` | The grid's NpcData: `SpawnType`, `SpawnGroupName`, `ConditionIndex` (which conditions profile was used, 0 = the spawn group's own Description), `BehaviorName`, `InitialFaction`, `DespawnAttempts` (from 2.75.03 one count per linked grid). |
