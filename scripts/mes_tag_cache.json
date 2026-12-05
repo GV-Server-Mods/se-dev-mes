@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-04T22:21:50.329445+00:00",
-    "mes_path": "C:/Users/blayl/AppData/Local/Temp/claude/6779b66876133cb6/90d85a57-d527-47c4-8942-7fc723b63285/scratchpad/mes-master/Data/Scripts/ModularEncountersSystems",
-    "source_hash": "75574124aea49278",
+    "generated_at": "2026-12-05T13:25:20.161029+00:00",
+    "mes_path": "C:/Users/blayl/AppData/Roaming/SpaceEngineers/Mods/Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "11ced9caeb49d430",
     "git_commit": {
-      "sha": "afd07fb022f426e779b4ac8074598fa3de555d50",
-      "date": "2026-12-04",
-      "subject": "SharedMissionPlayerRange support -1"
+      "sha": "a4d5c999d4e1846b4c45107645c511edb49ad09c",
+      "date": "2026-12-05",
+      "subject": "Update Mission-Profile.md"
     },
     "total_tags": 1912,
     "total_profiles": 41
