@@ -65,7 +65,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
     - `CommandReceived`: Fires on receiving a broadcast code (`CommandReceiveCode`).
     - `BehaviorTriggerA`–`G`: Triggered internally by AI behaviors (e.g. waypoint arrival, strike breakaway).
     - `Session`: Fires once per game session/load.
-    - `ButtonPress`: Fires from a button panel on **this** grid (`[ButtonPanelName:]` supports variables since MES 2.74.00; buttons on other grids no longer fire it since MES 2.74.03).
+    - `ButtonPress`: Fires from a button panel on **this** grid (`[ButtonPanelName:]` supports variables since MES 2.74.00; buttons on other grids no longer fire it since MES 2.74.03). **[HARD] A button with an empty toolbar slot never fires it**: the game's `MyButtonPanel.ActivateButton` returns before it raises `ButtonPressedTerminalName` when the slot has no item, and again when the item is disabled. A prefab's panel must ship with every used slot bound to some action (for example On/Off on a pipe or light), or players have to set the toolbar by hand.
     - `HealthPercentage`: **[HARD]** fires while grid integrity is **at or above** `[PercentageOfHealthRemaining:]` (`TriggerChecks.cs:386` uses `>=`), not when it drops below. For "below X%", use a `Damage` trigger with a Condition `[CheckHealthPercentage:true]` + `[MaxPercentageOfHealthRemaining:X]`.
     - `Despawn` / `DespawnMES`: fire when this grid is removed. `Despawn` is the behavior's own despawn; `DespawnMES` covers every MES removal but only runs when `[DespawnTypeFromSpawner:]` is `Any` or an exact source string (`behaviors_and_autopilot.md` §9).
     - `PaymentSuccess` / `PaymentFailure`: Fire after a `[ChangePlayerCredits:true]` / `[ChangeNpcFactionCredits:true]` action.
