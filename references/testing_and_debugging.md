@@ -74,7 +74,7 @@ Look at the grid (crosshair on it, within 10 km) for the `/MES.Info.*` grid comm
 | Threat score here | `/MES.GTS` | Compare with the group's threat conditions. |
 | Which NPCs exist? | `/MES.Info.GetActiveNpcs` | Every NPC grid MES tracks, by ownership class (from MES 2.76.00 with each grid's linked grids). |
 
-To **change** state for a test, use `/MES.Debug.ChangeBool.<Name>.<true|false>` and `/MES.Debug.ChangeCounter.<Name>.<Amount>` (adds, does not set) for sandbox variables, and `/MES.Debug.CreateKPL.<Faction>.<Radius>.<Minutes>.<MaxEncounters>.<MinThreat>` for a KPL at your position. Natural spawns blocked by a spawn timeout from earlier runs: `/MES.Debug.ClearTimeoutsAtPosition` (or `ClearAllTimeouts`).
+To **change** state for a test, use `/MES.Debug.ChangeBool.<Name>.<true|false>` and `/MES.Debug.ChangeCounter.<Name>.<Amount>` (adds, does not set) for sandbox variables, and `/MES.Debug.CreateKPL.<Faction>.<Radius>.<Minutes>.<MaxEncounters>.<MinThreat>` for a KPL at your position. Natural spawns blocked by a spawn timeout from earlier runs: `/MES.Debug.ClearTimeoutsAtPosition` (or `ClearAllTimeouts`). A world config field (a timer, a weapon setting) changes with `/MES.Settings.<Config>.<Field>.<Value>`, saved at once with no reload, whole numbers and booleans only; reputation has no working set command (`diagnostics_and_troubleshooting.md` §2F).
 
 ---
 
