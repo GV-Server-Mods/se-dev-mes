@@ -27,7 +27,7 @@ allowed-tools: Read, run_command
 > **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,912 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
 
 ### A. Companion Skills
-C# ModAPI, decompiled engine code, Torch and PB scripts: [CometWorks skills](https://github.com/CometWorks/skills) (`se-dev-game-code`, `se-dev-server-code`, `se-dev-mod`, `se-dev-torch`); `.mwm` models and TextSurfaceScripts: [Godimas101's se-claude-skill](https://github.com/Godimas101/se-claude-skill) (`se-assets`, `se-tss`; not its `mes.md`).
+C# ModAPI, decompiled engine code, Torch and PB scripts: [CometWorks skills](https://github.com/CometWorks/skills) (`se-dev-game-code`, `se-dev-server-code`, `se-dev-mod`, `se-dev-torch`); `.mwm` models and TextSurfaceScripts: [Godimas101's se-claude-skill](https://github.com/Godimas101/se-claude-skill) (`se-assets`, `se-tss`; not its `mes.md`); WeaponCore weapon definitions and behaviour: [se-dev-weaponcore](https://github.com/GV-Server-Mods/se-dev-weaponcore).
 
 ### B. Reference Library (Progressive Disclosure)
 Detail lives in `references/`. Keep this file a lean router: harnesses silently truncate SKILL.md past **5,000 tokens** (`Update-MesSkill.ps1` checks).

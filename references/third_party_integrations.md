@@ -8,6 +8,8 @@ Engineering guidelines for integrating Modular Encounters Systems (MES) with maj
 
 MES contains built-in hooks for WeaponCore grids, but deep architectural mismatches require strict engineering workarounds:
 
+> WeaponCore itself (CoreParts definition fields, targeting, point defence, turret parts, damage, the API) is covered by the [se-dev-weaponcore](https://github.com/GV-Server-Mods/se-dev-weaponcore) skill and its `audit_coreparts.py`. This section keeps only how MES drives WeaponCore weapons.
+
 ### A. The 800m Turret Range Clamp
 - **[HARD] Default Clamp**: On grid spawn and weapon randomization, MES executes `SetAutomatedWeaponRanges(useMax: false)` (`GridEntity.cs:1736`), clamping all automated weapon ranges to **800m**.
 - **The Fix**: Any combat encounter with long-range or capital weapons must execute `[SetWeaponsToMaxRange:true]` in an early trigger action (e.g. on spawn, on player proximity, or on damage) to allow WC turrets to engage past 800m.
