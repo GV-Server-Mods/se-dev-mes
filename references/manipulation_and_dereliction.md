@@ -53,6 +53,7 @@ MES includes an automated weapon replacement pipeline that dynamically upgrades 
 - `[WeaponRandomizerTargetWhitelist:<SubtypeId or TypeId/SubtypeId>]` / `[WeaponRandomizerTargetBlacklist:...]`: Which weapon blocks on the prefab may be replaced (`WeaponRandomizer.cs:969` matches either form).
 - `[WeaponRandomizerWhitelist:...]` / `[WeaponRandomizerBlacklist:...]`: Which weapons may be installed as replacements.
 - `[RandomWeaponChance:<int>]`, `[RandomWeaponSizeVariance:<int>]`, `[NonRandomWeaponNames:]` / `[NonRandomWeaponIds:]`.
+- **[HARD] What it replaces**: only prefab blocks whose builder is a `MyObjectBuilder_UserControllableGun` (vanilla turrets and fixed guns, `WeaponRandomizer.cs:363`), and only when their exact TypeId/SubtypeId has a definition (322-335). A WeaponCore weapon built on `ConveyorSorter` stays as placed: it can be installed as a replacement but is never replaced, so it needs no `[NonRandomWeaponNames:]` entry.
 
 ### The `<Public>true</Public>` Requirement & Block Restrictions:
 > [!CAUTION]
@@ -99,6 +100,12 @@ Dereliction transforms clean prefabs into battle-damaged, smoking, sparking ruin
 > `build = value; integrity = value;`
 > In the Space Engineers engine, when `BuildPercentage == IntegrityPercentage`, a block renders as an **unfinished construction skeleton** rather than a damaged/smoking block!
 > Furthermore, `MinIntegrityPercentage`, `MaxIntegrityPercentage`, `MinBuildPercentage`, and `MaxBuildPercentage` are completely ignored unless `[UseSeparatePercentages:true]` is explicitly declared.
+
+### Prefab blocks saved under the wrong TypeId
+> [!WARNING]
+> **[HARD] Manipulation sees the prefab's TypeId; the spawned grid gets the defined one.** A prefab block whose TypeId/SubtypeId pair has no definition (typically a weapon mod that moved a turret from `LargeMissileTurret` to `ConveyorSorter` for WeaponCore, while old prefabs keep the old type) passes through every MES manipulation unchanged: the weapon randomizer skips it, and a dereliction or replacer profile listing the defined type never matches it. Then, as the grid is built, the game's `MyCubeGrid.UpgradeCubeBlock` → `FindDefinitionUpgrade` swaps in the definition with the same subtype through `MyObjectBuilder_CubeBlock.Upgrade`, which keeps integrity, build, owner, position and color but drops every terminal field: `CustomName`, enabled state and settings.
+>
+> Symptoms: a weapon that spawns at full health although a dereliction profile lists it, a block missing its prefab name (behavior conditions that watch the name never find it, and an on/off state set by `[DisableBlocksWithName:]` resets to the default), and a weapon the randomizer never changes. Fix the prefab: set the block's `xsi:type` to the defined type (`MyObjectBuilder_ConveyorSorter`). Elements that only the old type has are ignored on load.
 
 ---
 
