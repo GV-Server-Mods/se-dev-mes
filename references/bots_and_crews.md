@@ -64,7 +64,7 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 | `[ChatMessageSetId:]` | the definition's set | `NpcChatMessageSetDefinition` subtype. |
 | `[SpawnBlocks:]` | none | Block IDs **with the `MyObjectBuilder_` prefix**, e.g. `MyObjectBuilder_Cockpit/LargeBlockCockpitSeat`. MES compares the text with the block's full ID string (`ActionSystem.cs:2074`), so `Cockpit/LargeBlockCockpitSeat` never matches. |
 | `[SpawnSeated:]` | `true` | See §4. |
-| `[SpawnInMainCockpit:]` | `false` | Master after 2.76.00 (`a0395d1`): with `[SpawnSeated:true]`, only a free cockpit set as Main Cockpit counts as a seat (`BotSpawner.cs:223`), so one bot per main cockpit. |
+| `[SpawnInMainCockpit:]` | `false` | 2.77.00+: with `[SpawnSeated:true]`, only a free cockpit set as Main Cockpit counts as a seat (`BotSpawner.cs:223`), so one bot per main cockpit. |
 | `[Color:]` | unset | Suit RGB, 0-255: `[Color:{X:200 Y:30 Z:30}]`. |
 | `[AssetOverrideSets:]` | faction skin | Skin set names from `SkinSetEnum` (`Soldier`, `Hazmat`, `Scavenger`, ...). One name per tag line; repeat the tag for more, and MES picks one at random. A comma list in one tag parses as a combined enum value and gives the wrong skin or none. `FactionDefault` adds nothing. |
 | `[Tags:]` | none | Labels for the §5 filters, merged with the action's `[BotTags:]`. |
@@ -73,7 +73,7 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 
 ## 4. Spawning a Crew (`[AddBotsToGrid:true]`)
 
-A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie the squad to), and spawn-group bots are broken on `master` (§7).
+A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie the squad to), and spawn-group bots are AiEnabled only (§7).
 
 ```
 [AddBotsToGrid:true]
@@ -96,9 +96,9 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 
 **[HARD]** (`ActionSystem.cs`, `ConditionProfile.cs`, `NpcData.cs:1209`):
 - `[RemoveBotsFromGrid:true]` deletes the grid's MES bots; `[EjectBotsFromSeats:true]` makes the seated ones stand up. With `[BotTags:]`, only bots carrying one of those tags. The same `[BotTags:]` also labels bots that `[AddBotsToGrid:]` spawns, and in one action the add runs first, so keep adding and removing in separate actions.
-- `[CheckBotsRemaining:true]` with `[MaxRemainingBots:]` and/or `[MinRemainingBots:]` (either one satisfied passes) counts the grid's MES bots that still exist. **Always set `[CheckBotTags:]`**: the count includes only bots with one of those tags, so without it the count is always 0. `[MaxRemainingBots:0]` is then true at once, and `[MinRemainingBots:1]` is never true. On master from `2b1e88b` (2026-11-21, not in a Workshop release yet) an empty `[CheckBotTags:]` counts every MES bot on the grid; set the tags anyway until that release.
-- `[CheckMainCockpitOccupied:true]` (master `a0395d1`, after 2.76.00) passes when the grid has a cockpit set as Main Cockpit, occupied or not: it never checks the seat. `[MainCockpitOccupied:]` is parsed but never read (`ConditionProfile.cs:2122`).
-- `[IsTargetBot:true]` is true when the current target is a bot. On `master`, `[IsTargetGrid:true]` matches only grids and blocks; it used to match anything that was not a player.
+- `[CheckBotsRemaining:true]` with `[MaxRemainingBots:]` and/or `[MinRemainingBots:]` (either one satisfied passes) counts the grid's MES bots that still exist. **Always set `[CheckBotTags:]`**: the count includes only bots with one of those tags, so without it the count is always 0. `[MaxRemainingBots:0]` is then true at once, and `[MinRemainingBots:1]` is never true. From 2.76.00 an empty `[CheckBotTags:]` counts every MES bot on the grid.
+- `[CheckMainCockpitOccupied:true]` (2.77.00+) passes when the grid has a cockpit set as Main Cockpit, occupied or not: it never checks the seat. `[MainCockpitOccupied:]` is parsed but never read (`ConditionProfile.cs:2122`).
+- `[IsTargetBot:true]` is true when the current target is a bot. From 2.76.00, `[IsTargetGrid:true]` matches only grids and blocks; it used to match anything that was not a player.
 - `[Target:]` in `[RivalAI Target]` gains `Bot`, `PlayerAndBot`, `PlayerAndBotAndGrid` and `PlayerAndBotAndBlock`. A bot target candidate is any bot MES tracks within `[MaxDistance:]`, Keen crews and other mods' bots included (`TargetingSystem.cs:525`).
 - WeaponCore homing weapons whose threats include Characters accept a bot target (`CoreWeapon.cs`).
 - MES bots are saved with the grid's NPC data (`NpcData.cs:447`) and relinked on load.
@@ -114,9 +114,9 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 
 ---
 
-## 7. Known Issues (`master` at `88ebcf0`, re-checked at `6d12572`)
+## 7. Known Issues (re-checked on 2.77.00, `c2e5df0`)
 
-- **Spawn-group bots never spawn.** `[CreatureSpawn:true]` + `[BotProfiles:]` calls `SpawnBotRequest` without `useBuiltIn` (`BotSpawner.cs:92`), so it takes the built-in path whatever `[UseAiEnabled:]` says; only the RivalAI action reads that tag. With no spawn blocks or points it logs `No SpawnBlocks nor SpawnPoints defined` and spawns nothing, AiEnabled profiles included (they worked on 2.75.03). Spawn groups using `[CreatureIds:]` are unaffected.
+- **Spawn-group bots are AiEnabled only.** `[CreatureSpawn:true]` + `[BotProfiles:]` always takes the AiEnabled path whatever `[UseAiEnabled:]` says (`BotSpawner.cs:77`, 2.77.00 `e630fe0`); only the RivalAI action reads that tag. Without the AiEnabled mod nothing spawns, and Keen bots can come only from `[AddBotsToGrid:true]`. On 2.76.00 the path was built-in instead, logged `No SpawnBlocks nor SpawnPoints defined` and spawned nothing. Spawn groups using `[CreatureIds:]` are unaffected.
 - **The distance sweep** (§2) deletes MES crews away from players. This is game code, not MES; the MES maintainer is waiting on Keen (2026-11-21).
 
 ---
@@ -138,7 +138,7 @@ With the **AiEnabled** mod loaded, `[UseAiEnabled:true]` profiles spawn AiEnable
 ```
 
 1. **Crew inside a live grid (RivalAI Action)**: `[AddBotsToGrid:true]` + `[BotSpawnProfileNames:]` + `[BotCount:]`, optionally `[OnlySpawnBotsInPressurizedRooms:true]`. AiEnabled picks free spots on the grid itself; `[SpawnBlocks:]` and `[SpawnSeated:]` do not apply.
-2. **Standalone ground spawns (Spawn Conditions)**: `[CreatureSpawn:true]` + `[BotProfiles:]` + `[MinCreatureCount:]`/`[MaxCreatureCount:]` + `[MinCreatureDistance:]`/`[MaxCreatureDistance:]`. On 2.75.03 MES picks one listed profile at random per bot (`BotSpawner.cs:65`); broken on `master` (§7).
+2. **Standalone ground spawns (Spawn Conditions)**: `[CreatureSpawn:true]` + `[BotProfiles:]` + `[MinCreatureCount:]`/`[MaxCreatureCount:]` + `[MinCreatureDistance:]`/`[MaxCreatureDistance:]`. MES picks one listed profile at random per bot (`BotSpawner.cs:74`); 2.76.00 spawned nothing here (§7).
 
 - AiEnabled bots need navigable corridors or walkable surfaces on the grid.
 - Up to 2.75.03 `[UseAiEnabled:]` defaults to `true`; without the AiEnabled mod loaded, only vanilla creature types spawn.

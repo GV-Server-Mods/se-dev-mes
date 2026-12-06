@@ -163,9 +163,9 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - `[CheckCustomCounters:true]` -> `[CustomCounters:]`, `[CustomCountersTargets:]`, `[CounterCompareTypes:]`. **[HARD]** A counter that was never written to sandbox storage **always fails**, whatever the comparison: `EventConditions.IsConditionMet` requires `GetVariable` to succeed, so the `0` default does not count. Create counters (e.g. a one-shot `UniqueEvent` bootstrap) before any condition reads them.
   - `[CheckTrueBooleans:true]` -> `[TrueBooleans:]`.
   - `[CheckFalseBooleans:true]` -> `[FalseBooleans:]`.
-  - `[CheckPlayerNear:true]` -> `[PlayerNearCoords:]` (or a sandbox Vector3D via `[PlayerNearCoordsVariable:]`, master after 2.76.00), `[PlayerNearDistanceFromCoords:]`.
+  - `[CheckPlayerNear:true]` -> `[PlayerNearCoords:]` (or a sandbox Vector3D via `[PlayerNearCoordsVariable:]`, 2.77.00+), `[PlayerNearDistanceFromCoords:]`.
   - `[CheckThreatScore:true]` -> `[ThreatScoreAmount:]`, `[ThreatScoreDistance:]`.
-  - `[CheckNpcGridInWorld:true]` -> `[CheckNpcGridInWorldByName:]` (master after 2.76.00): an NPC grid with that exact name exists. Full table: events_and_zones.md §2B.
+  - `[CheckNpcGridInWorld:true]` -> `[CheckNpcGridInWorldByName:]` (2.77.00+): an NPC grid with that exact name exists. Full table: events_and_zones.md §2B.
 
 ### J. MES Event Template & Instance Event Group Profiles
 - **`[MES Event TemplateGroup]`** (`TemplateEventGroup`): lists `[MES Event Template]` ids with `[TemplateEventIds:<SubtypeId>]`, one per tag line. Instantiated by `[AddInstanceEventGroup:true]` + `[InstanceEventGroupId:]` (+ `[InstanceEventGroupReplaceKeys:]`/`[InstanceEventGroupReplaceValues:]`) on an Event or RivalAI Action, or by a `[MES Mission]`. **All** templates in the group become live event instances; there is no random pick and no `[TemplateGroupId:]`/`[Templates:]` tag.
@@ -177,7 +177,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   [ContractBlocks:NPC Contracts]
   [ContractBlockProfiles:ModPrefix-ContractBoard-Escort]
   ```
-- **`[IssueMissions:true]`** *(master after 2.76.00; RivalAI and Event Actions)*: puts a mission's contract on a contract block (own grid, or another NPC grid by name with `[ContractBlockHostNpcGridNames:]`) and accepts a separate copy for each player who passes the listed player conditions (master b059657; before, only the first) (events_and_zones.md §5G).
+- **`[IssueMissions:true]`** *(2.77.00+; RivalAI and Event Actions)*: puts a mission's contract on a contract block (own grid, or another NPC grid by name with `[ContractBlockHostNpcGridNames:]`) and accepts a separate copy for each player who passes the listed player conditions (events_and_zones.md §5G).
 - Full mechanics and example: [`references/events_and_zones.md`](references/events_and_zones.md) §5.
 
 ### K. Manipulation Profiles

@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-05T13:25:20.161029+00:00",
-    "mes_path": "C:/Users/blayl/AppData/Roaming/SpaceEngineers/Mods/Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "11ced9caeb49d430",
+    "generated_at": "2026-12-06T15:44:12.458833+00:00",
+    "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "e58ca3a172da8bf2",
     "git_commit": {
-      "sha": "a4d5c999d4e1846b4c45107645c511edb49ad09c",
-      "date": "2026-12-05",
-      "subject": "Update Mission-Profile.md"
+      "sha": "c2e5df09f0cb07d03de065bfab1bdf3ad538e08e",
+      "date": "2026-12-06",
+      "subject": "Update patch_notes.md"
     },
     "total_tags": 1912,
     "total_profiles": 41

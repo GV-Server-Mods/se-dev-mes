@@ -17,7 +17,7 @@ MES contains built-in hooks for WeaponCore grids, but deep architectural mismatc
 ### B. SetWeaponsToMaxRange Bugs: 0 m Weapons and Skipped Subgrid Turrets (MES #332)
 Checked against MES upstream master `20d6092` and WeaponCore workshop `3154371364` (`Api/ApiBackend.cs`).
 
-- **[HARD] The Bug (MES issue #332; fixed on master from `761943b`, 2026-12-04, PR #475, not in a Workshop release yet)**: `SetWeaponsToMaxRange` / `SetWeaponsToMinRange` can set every WeaponCore weapon of one block type to **0 m** until the server restarts. Most likely on blocks a weapon randomizer or block replacer has just swapped in.
+- **[HARD] The Bug (MES issue #332; fixed in MES 2.77.00, PR #475)**: `SetWeaponsToMaxRange` / `SetWeaponsToMinRange` can set every WeaponCore weapon of one block type to **0 m** until the server restarts. Most likely on blocks a weapon randomizer or block replacer has just swapped in.
   - `SetWeaponCoreRandomRanges` reads `GetMaxWeaponRange(block, 0)` once per block **type** and keeps it in the static `DefaultRangeWC` (`WeaponRandomizer.cs:50, 1319-1322`); every later weapon of that type reuses it.
   - WeaponCore's `GetMaxWeaponRange` returns `0` until the weapon's platform is `Ready` (`ApiBackend.cs:1177-1183`). An early first read stores 0 for that type.
   - When ready it returns the weapon's current `MaxTargetDistance`, not the definition's max, so a weapon already clamped to 800 m reports 800.
@@ -25,7 +25,7 @@ Checked against MES upstream master `20d6092` and WeaponCore workshop `315437136
   - `SetWeaponCoreRandomRanges` loops over `grid.LinkedGrids` and collects the whole grid's weapons each pass (`GetBlocksOfType` already walks linked grids), so each weapon is set once per subgrid. A closed subgrid `return`s out of the loop early (`WeaponRandomizer.cs:1298-1303`).
   - `SetAutomatedWeaponRanges` loops over the linked grids but reads `this.Turrets` each time (`GridEntity.cs:1736`), so **vanilla turrets on subgrids never get a range set**: neither the 800 m clamp nor `SetWeaponsToMaxRange` reaches them.
 - **[HARD] WeaponCore caps the requested range itself**: `SetBlockTrackingRange` sets the smaller of the request and `min(hardpoint MaxTargetDistance, ammo MaxTrajectory)` (`ApiBackend.cs:1258-1279`). It does nothing while the platform is not `Ready` or a weapon has no active ammo, so an early call is skipped, not stored.
-- **The fix** (PR #475, merged 2026-12-04 as master `761943b`, not in a Workshop release yet): `DefaultRangeWC` is gone and 800 or `float.MaxValue` goes straight to `SetBlockTrackingRange`; WeaponCore blocks are collected once per grid from each linked grid's `AllTerminalBlocks`; `SetAutomatedWeaponRanges` reads `grid.Turrets` per linked grid. Once released, a weapon reached before WeaponCore is ready keeps its default range instead of 0 m.
+- **The fix** (PR #475, MES 2.77.00): `DefaultRangeWC` is gone and 800 or `float.MaxValue` goes straight to `SetBlockTrackingRange`; WeaponCore blocks are collected once per grid from each linked grid's `AllTerminalBlocks`; `SetAutomatedWeaponRanges` reads `grid.Turrets` per linked grid. From 2.77.00 a weapon reached before WeaponCore is ready keeps its default range instead of 0 m.
 - Dynamically replaced blocks also lose any WeaponCore terminal settings saved in the original prefab blueprint.
 - **Production Rule** (until the #332 fix is in a Workshop release): **do not dynamically replace primary WeaponCore weapons**. Bake the exact WeaponCore blocks into the prefab with their ranges, targeting modes and fire rates set. Put long-range vanilla turrets on the main grid, not a subgrid.
 
@@ -166,7 +166,7 @@ MES interfaces with DarkStar's Defense Shields API:
 
 The AiEnabled mod adds walking bots that path through grids and over terrain. MES spawns them from `[MES Bot Spawn]` profiles; profile tags, spawn paths and despawn rules: [`bots_and_crews.md`](bots_and_crews.md) §8.
 
-- **Profile**: `[MES Bot Spawn]` with `[UseAiEnabled:true]` (the default up to 2.75.03; `false` on MES `master` after it)
+- **Profile**: `[MES Bot Spawn]` with `[UseAiEnabled:true]` (the default up to 2.75.03; `false` from 2.76.00)
 - **[HARD] The role** (MES `BotSpawnProfile.cs`, AiEnabled `Bots/BotFactory.cs`, Workshop copy of 2026-05-22): MES sends the profile's `[BotBehavior:]` as the AiEnabled role (`[CreatureIds:]` spawn groups send the conditions tag `[AiEnabledRole:]` instead). AiEnabled's roles:
 
   | Side | Roles |
