@@ -1,3 +1,5 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png"><img src=".github/assets/banner-light.png" width="100%" alt="se-dev-mes: Build and debug NPC encounters for Modular Encounters Systems."></picture></p>
+
 # se-dev-mes: Space Engineers MES & RivalAI Developer Skill & Tooling Suite
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
