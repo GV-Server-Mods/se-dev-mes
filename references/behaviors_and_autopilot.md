@@ -19,8 +19,8 @@ Every RivalAI behavior profile (`[RivalAI Behavior]`) assigns a `[BehaviorName:<
 | **`Horsefly`** | Standoff skirmisher; maintains distance, orbits target, and fires turreted weaponry. | Space / Planet | `RAI-Generic-Autopilot-Horsefly` |
 | **`HorseNautical`**| Hybrid naval vessel; standoff aquatic skirmisher adhering to water line. | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
 | **`Hunter`** | Relentless tracker; seeks out high-threat player grids across long distances. | Space / Planet | `RAI-Generic-Autopilot-Hunter-A` (primary) and `RAI-Generic-Autopilot-Hunter-B` (secondary) |
-| **`Nautical`** | Water Mod naval vessel; adheres to buoyancy surface lines and aquatic pathing. | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
-| **`NauticalRoutes`**| Water Mod vessel following predefined aquatic shipping routes. | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
+| **`Nautical`** | Water Mod naval vessel; water pathing on deep water only, holds position with no target ([`third_party_integrations.md`](third_party_integrations.md) §4). | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
+| **`NauticalRoutes`**| Water Mod vessel looping route files (`[Routes:]` in the remote's CustomData; [`third_party_integrations.md`](third_party_integrations.md) §4). | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
 | **`Patrol`** | Loops through a series of patrol waypoints; breaks off to engage on threat. | Space / Planet | `RAI-Generic-Autopilot-Patrol` |
 | **`Scout`** | Reconnaissance craft; patrols waypoints, performs radar scans, calls reinforcements. | Space / Planet | `RAI-Generic-Autopilot-Scout` |
 | **`Sniper`** | Extreme long-range artillery; maintains 2km–5km standoff distance with fixed weapons. | Space / Planet | `RAI-Generic-Autopilot-Sniper` |
