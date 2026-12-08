@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-06T15:44:12.458833+00:00",
+    "generated_at": "2026-12-08T01:42:18.725104+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "e58ca3a172da8bf2",
+    "source_hash": "3f01536b1db7cea5",
     "git_commit": {
-      "sha": "c2e5df09f0cb07d03de065bfab1bdf3ad538e08e",
-      "date": "2026-12-06",
-      "subject": "Update patch_notes.md"
+      "sha": "3fffb4652b8e87b4386e1ef218a0f58092b627de",
+      "date": "2026-12-07",
+      "subject": "Fix for PreventAbandon not clearing the previous contract properly"
     },
     "total_tags": 1912,
     "total_profiles": 41
@@ -14310,7 +14310,7 @@
       "tag": "RemoteControlCode",
       "type": "List<string> (comma-separated)",
       "file": "CoreBehavior.cs",
-      "line": 1200,
+      "line": 1203,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
