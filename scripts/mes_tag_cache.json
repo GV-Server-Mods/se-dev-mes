@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-08T16:04:46.849976+00:00",
+    "generated_at": "2026-12-08T19:05:33.420307+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "03fabd446af49a13",
+    "source_hash": "e8652329e080ac94",
     "git_commit": {
-      "sha": "5f312fcf087100826fbd1b4cc7f4d6bb649a77c3",
+      "sha": "8be6d64cf4f20385d94bffede011766a9e8e541c",
       "date": "2026-12-08",
-      "subject": "Merge pull request #482 from GV-Server-Mods/Blaylock1988/hub-765-attackrun-maxtime"
+      "subject": "Merge branch 'master' of https://github.com/MeridiusIX/Modular-Encounters-Systems"
     },
     "total_tags": 1913,
     "total_profiles": 41
@@ -7992,7 +7992,7 @@
       "tag": "CheckSpawnConditions",
       "type": "bool (true/false)",
       "file": "StaticEncounter.cs",
-      "line": 459,
+      "line": 419,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CheckSpawnConditions"
@@ -8002,7 +8002,7 @@
       "tag": "SpawnGroupName",
       "type": "string",
       "file": "StaticEncounter.cs",
-      "line": 466,
+      "line": 425,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "SpawnGroupName"
@@ -8012,7 +8012,7 @@
       "tag": "Faction",
       "type": "string",
       "file": "StaticEncounter.cs",
-      "line": 473,
+      "line": 431,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "Faction"
@@ -8022,7 +8022,7 @@
       "tag": "TriggerCoords",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "StaticEncounter.cs",
-      "line": 480,
+      "line": 437,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "TriggerCoords"
@@ -8032,7 +8032,7 @@
       "tag": "TriggerRadius",
       "type": "double",
       "file": "StaticEncounter.cs",
-      "line": 487,
+      "line": 443,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "TriggerRadius"
@@ -8042,7 +8042,7 @@
       "tag": "UseTimeLimit",
       "type": "bool (true/false)",
       "file": "StaticEncounter.cs",
-      "line": 494,
+      "line": 449,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseTimeLimit"
@@ -8052,7 +8052,7 @@
       "tag": "TimeLimit",
       "type": "int",
       "file": "StaticEncounter.cs",
-      "line": 501,
+      "line": 455,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "TimeLimit"
@@ -8062,7 +8062,7 @@
       "tag": "UseExactSpawnLocation",
       "type": "bool (true/false)",
       "file": "StaticEncounter.cs",
-      "line": 508,
+      "line": 461,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseExactSpawnLocation"
@@ -8072,7 +8072,7 @@
       "tag": "ExactLocationCoords",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "StaticEncounter.cs",
-      "line": 515,
+      "line": 467,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ExactLocationCoords"
@@ -8082,7 +8082,7 @@
       "tag": "ExactLocationForward",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "StaticEncounter.cs",
-      "line": 522,
+      "line": 473,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ExactLocationForward"
@@ -8092,7 +8092,7 @@
       "tag": "ExactLocationUp",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "StaticEncounter.cs",
-      "line": 529,
+      "line": 479,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ExactLocationUp"
@@ -8102,7 +8102,7 @@
       "tag": "TimeBetweenSpawnAttempts",
       "type": "int",
       "file": "StaticEncounter.cs",
-      "line": 536,
+      "line": 485,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "TimeBetweenSpawnAttempts"
@@ -8112,7 +8112,7 @@
       "tag": "UseMaxSpawnAttempts",
       "type": "bool (true/false)",
       "file": "StaticEncounter.cs",
-      "line": 543,
+      "line": 491,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseMaxSpawnAttempts"
@@ -8122,7 +8122,7 @@
       "tag": "MaxSpawnAttempts",
       "type": "int",
       "file": "StaticEncounter.cs",
-      "line": 550,
+      "line": 497,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxSpawnAttempts"
