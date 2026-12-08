@@ -124,7 +124,8 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - `[AllowStrafing:bool]`, `[StrafeMinDurationMs:<int>]`, `[StrafeMaxDurationMs:<int>]`.
   - `[UseProjectileLeadPrediction:bool]`.
   - `[LimitPitchTurning:bool]` (2.75.03+; `behaviors_and_autopilot.md` §3).
-  - `[AttackRunDistancePlanet:<float>]`, `[AttackRunBreakawayDistance:<float>]`, `[OffsetPlanetMinDistFromTarget:<float>]` (the `Strike*` names are behavior-level tags that an attached autopilot profile overrides; `AttackRunMaxTimeTrigger` has no parser).
+  - `[AttackRunDistancePlanet:<float>]`, `[AttackRunBreakawayDistance:<float>]`, `[OffsetPlanetMinDistFromTarget:<float>]` (the `Strike*` names are behavior-level tags that an attached autopilot profile overrides).
+  - `[AttackRunMaxTimeTrigger:<int>]`: seconds before a `Strike`/`FighterPlane` run ends and the plane returns to approach; -1 (default) is off, the timer restarts each run. MES master since PR #482 (`201418b`), unreleased; 2.77.00 and earlier never parse it (`aircraft_behaviors_and_tuning.md` §1).
   - `[BarrelRollMinDurationMs:<int>]`, `[RamMinDurationMs:<int>]`.
   - **Aircraft Flight Model** (`[UseAircraftFlightModel:true]` master gate; ignored when false): `[MaxAngleFromVelocity:<double>]` (nose-to-velocity limit, 0–180°, default 180), `[RollIntoTurnsMultiplier:<float>]` (banks into turns in gravity, default 0), `[MaxBankAngle:<double>]` (bank angle cap, 0–89°, default 45), `[ReturnToLevelMultiplier:<float>]` (rolls wings level when idle, 0–1, default 0), `[ReturnToLevelSpeedCutOff:<double>]` (speed threshold for level return, default 10 m/s), `[MaxRotationStep:<double>]` (caps the gap between commanded and current angular velocity, default 0; suggested 0.5 on any gyro-steered NPC, ground vehicles included: §3G). Details: `behaviors_and_autopilot.md` §3F.
 

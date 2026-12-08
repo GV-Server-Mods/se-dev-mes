@@ -9,7 +9,7 @@ inside each profile against `scripts/mes_tag_cache.json` (built from the MES sou
 `query_mes_tags.py --rebuild-cache`) and reports tags the profile type does not parse.
 
 Typical hits: a tag copied from an older wiki page or another profile type (`[StrikeBeginPlanetAttackRunDistance]`
-in an autopilot profile), a tag that exists as a field but has no parser (`[AttackRunMaxTimeTrigger]`), or a typo.
+in an autopilot profile), a tag that exists as a field but has no parser in the cached MES build (`[AttackRunMaxTimeTrigger]` up to 2.77.00), or a typo.
 
 Every profile type in the cache is checked. `[MES AI X]` headers are checked as `[RivalAI X]`, and the three
 `[MES Event ... Template]` headers as their non-template profile. Use --profile to check only some types.

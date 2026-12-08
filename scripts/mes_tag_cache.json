@@ -56,15 +56,15 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-08T01:42:18.725104+00:00",
+    "generated_at": "2026-12-08T16:04:46.849976+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "3f01536b1db7cea5",
+    "source_hash": "03fabd446af49a13",
     "git_commit": {
-      "sha": "3fffb4652b8e87b4386e1ef218a0f58092b627de",
-      "date": "2026-12-07",
-      "subject": "Fix for PreventAbandon not clearing the previous contract properly"
+      "sha": "5f312fcf087100826fbd1b4cc7f4d6bb649a77c3",
+      "date": "2026-12-08",
+      "subject": "Merge pull request #482 from GV-Server-Mods/Blaylock1988/hub-765-attackrun-maxtime"
     },
-    "total_tags": 1912,
+    "total_tags": 1913,
     "total_profiles": 41
   },
   "tags": [
@@ -13941,10 +13941,20 @@
     },
     {
       "profile": "RivalAI Autopilot",
+      "tag": "AttackRunMaxTimeTrigger",
+      "type": "int",
+      "file": "AutoPilotProfile.cs",
+      "line": 1030,
+      "parser": "TagIntCheck",
+      "repeatable": false,
+      "field": "AttackRunMaxTimeTrigger"
+    },
+    {
+      "profile": "RivalAI Autopilot",
       "tag": "AttackRunOverrideDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1030,
+      "line": 1037,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "AttackRunOverrideDistance"
@@ -13954,7 +13964,7 @@
       "tag": "DespawnCoordsMinDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1037,
+      "line": 1044,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "DespawnCoordsMinDistance"
@@ -13964,7 +13974,7 @@
       "tag": "DespawnCoordsMaxDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1044,
+      "line": 1051,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "DespawnCoordsMaxDistance"
@@ -13974,7 +13984,7 @@
       "tag": "DespawnCoordsMinAltitude",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1051,
+      "line": 1058,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "DespawnCoordsMinAltitude"
@@ -13984,7 +13994,7 @@
       "tag": "DespawnCoordsMaxAltitude",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1058,
+      "line": 1065,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "DespawnCoordsMaxAltitude"
@@ -13994,7 +14004,7 @@
       "tag": "MinAngleForLeveledDescent",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1065,
+      "line": 1072,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinAngleForLeveledDescent"
@@ -14004,7 +14014,7 @@
       "tag": "MaxAngleForLeveledAscent",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1072,
+      "line": 1079,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxAngleForLeveledAscent"
@@ -14014,7 +14024,7 @@
       "tag": "LimitRotationSpeed",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1079,
+      "line": 1086,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LimitRotationSpeed"
@@ -14024,7 +14034,7 @@
       "tag": "MaxRotationMagnitude",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1086,
+      "line": 1093,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxRotationMagnitude"
@@ -14034,7 +14044,7 @@
       "tag": "LimitPitchTurning",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1093,
+      "line": 1100,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LimitPitchTurning"
@@ -14044,7 +14054,7 @@
       "tag": "UseAircraftFlightModel",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1100,
+      "line": 1107,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAircraftFlightModel"
@@ -14054,7 +14064,7 @@
       "tag": "MaxAngleFromVelocity",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1107,
+      "line": 1114,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxAngleFromVelocity"
@@ -14064,7 +14074,7 @@
       "tag": "RollIntoTurnsMultiplier",
       "type": "float",
       "file": "AutoPilotProfile.cs",
-      "line": 1114,
+      "line": 1121,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "RollIntoTurnsMultiplier"
@@ -14074,7 +14084,7 @@
       "tag": "MaxBankAngle",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1121,
+      "line": 1128,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxBankAngle"
@@ -14084,7 +14094,7 @@
       "tag": "ReturnToLevelMultiplier",
       "type": "float",
       "file": "AutoPilotProfile.cs",
-      "line": 1128,
+      "line": 1135,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "ReturnToLevelMultiplier"
@@ -14094,7 +14104,7 @@
       "tag": "ReturnToLevelSpeedCutOff",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1135,
+      "line": 1142,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "ReturnToLevelSpeedCutOff"
@@ -14104,7 +14114,7 @@
       "tag": "MaxRotationStep",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1142,
+      "line": 1149,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxRotationStep"
@@ -14114,7 +14124,7 @@
       "tag": "MinGravity",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1149,
+      "line": 1156,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MinGravity"
@@ -14124,7 +14134,7 @@
       "tag": "MaxGravity",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1156,
+      "line": 1163,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxGravity"
@@ -14134,7 +14144,7 @@
       "tag": "AvoidPlayerCollisions",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1163,
+      "line": 1170,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AvoidPlayerCollisions"
@@ -14144,7 +14154,7 @@
       "tag": "UseSurfaceHoverThrustMode",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1170,
+      "line": 1177,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseSurfaceHoverThrustMode"
@@ -14154,7 +14164,7 @@
       "tag": "MaxVerticalSpeed",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1177,
+      "line": 1184,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxVerticalSpeed"
@@ -14164,7 +14174,7 @@
       "tag": "HoverPathStepDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1184,
+      "line": 1191,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "HoverPathStepDistance"
@@ -14174,7 +14184,7 @@
       "tag": "HoverCliffAngle",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1190,
+      "line": 1197,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "HoverCliffAngle"
@@ -14184,7 +14194,7 @@
       "tag": "HoverUpAngle",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1197,
+      "line": 1204,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "HoverUpAngle"
@@ -14194,7 +14204,7 @@
       "tag": "UseVelocityCollisionEvasion",
       "type": "TagBoolEnumCheck",
       "file": "AutoPilotProfile.cs",
-      "line": 1205,
+      "line": 1212,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UseVelocityCollisionEvasion"
@@ -14204,7 +14214,7 @@
       "tag": "UseVerticalRetreat",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1212,
+      "line": 1219,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseVerticalRetreat"
@@ -14214,7 +14224,7 @@
       "tag": "UseWaterPatrolMode",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1219,
+      "line": 1226,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseWaterPatrolMode"
@@ -14224,7 +14234,7 @@
       "tag": "UseSubgridThrust",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1226,
+      "line": 1233,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseSubgridThrust"
@@ -14234,7 +14244,7 @@
       "tag": "MaxSubgridThrustAngle",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1233,
+      "line": 1240,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "MaxSubgridThrustAngle"
@@ -14244,7 +14254,7 @@
       "tag": "EscortUsesRelativeDampening",
       "type": "bool (true/false)",
       "file": "AutoPilotProfile.cs",
-      "line": 1239,
+      "line": 1246,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EscortUsesRelativeDampening"
@@ -14254,7 +14264,7 @@
       "tag": "EscortSpeedMatchMinDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1245,
+      "line": 1252,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "EscortSpeedMatchMinDistance"
@@ -14264,7 +14274,7 @@
       "tag": "EscortSpeedMatchMaxDistance",
       "type": "double",
       "file": "AutoPilotProfile.cs",
-      "line": 1251,
+      "line": 1258,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "EscortSpeedMatchMaxDistance"
