@@ -99,7 +99,7 @@ Gate tables: [`events_and_zones.md`](references/events_and_zones.md) §2; RivalA
 
 ## 6. Token Matrix & Scope (`IdsReplacer.cs`)
 
-**[HARD]** `{Faction}`, `{SpawnGroupName}`, `{Position}` and custom tokens resolve **only in RivalAI Triggers**; Event chat replaces only `{PlayerName}`/`{GPS}` (exception: an Event `[SpawnEncounter:true]` replaces `{Faction}` in the `[SpawnData:]` spawner's `[SpawnGroups:]`, from `[SpawnFactionTags:]`). Tokens in profile names (`[Actions:]`, `[Triggers:]`) **never resolve**. The separate string-**Tag** broadcast (`[Tags:]` + `[EnableTriggerTags:]`, `[ToggleEventTags:]`, ...) reaches every Trigger or Event with that tag; Trigger and Event tags are separate pools. → [`profiles_and_tags.md`](references/profiles_and_tags.md) §5-6
+**[HARD]** `{Faction}`, `{SpawnGroupName}`, `{Position}` and custom tokens resolve **only in RivalAI Triggers**; Event chat replaces only `{PlayerName}` (exception: an Event `[SpawnEncounter:true]` replaces `{Faction}` in the `[SpawnData:]` spawner's `[SpawnGroups:]`, from `[SpawnFactionTags:]`). Tokens in profile names (`[Actions:]`, `[Triggers:]`) **never resolve**. The separate string-**Tag** broadcast (`[Tags:]` + `[EnableTriggerTags:]`, `[ToggleEventTags:]`, ...) reaches every Trigger on the same NPC, or every Event, with that tag; Trigger and Event tags are separate pools. → [`profiles_and_tags.md`](references/profiles_and_tags.md) §5-6
 
 ---
 
