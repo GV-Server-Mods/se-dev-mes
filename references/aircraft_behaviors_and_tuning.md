@@ -145,7 +145,7 @@ The usual reason "MES aims at the target but the WeaponCore guns never fire".
 - WeaponCore only honors an "On" trigger when the weapon's shoot mode is **not** `AiShoot` (or the signal is `Manual`): `onConfirmed = Trigger == On && (ShootMode != AiShoot || Signal == Manual)` (`SessionUpdate.cs:576`).
 - `AiShoot` is the default (`ProtoWeapon.cs:616`), shown as "Auto (AI Controlled)". A fixed gun (`TrackTargets:false`, `TurretAttached:false`) cannot fire itself in that mode, so MES's command is dropped.
 - Setting the block to **Mouse Control** fixes it (confirmed in game). `KeyToggle` / `KeyFire` also pass the code check but were not tested. **[SOFT]**
-- MES has no code to set the mode and the WC API has no setter, so it has to be **saved in the prefab/blueprint**. WeaponCore stores it as protobuf in the block's `ModStorageComponent` (key `75bbb4f5-4fb9-4230-beef-bb79c9811501`).
+- MES has no code to set the mode and the WC API has no setter, so either **save it in the prefab/blueprint** (no code) or have a mod set it at spawn through WeaponCore's terminal property `WC_Shoot Mode` (`se-dev-weaponcore` `references/quirks/terminal-api-history.md`). WeaponCore stores it as protobuf in the block's `ModStorageComponent` (key `75bbb4f5-4fb9-4230-beef-bb79c9811501`).
   `scripts/wc_shootmode.py` lists and sets it in `.sbc` prefabs, and its `classify` command tells fixed guns from turrets (turrets track and fire themselves; leave them on Auto).
 - MES ignores WeaponCore's `AimLeadingPrediction`; it leads targets itself with the autopilot tags `UseProjectileLeadPrediction` (default true) / `UseCollisionLeadPrediction` (`AutoPilotSystem.cs:1275-1290`).
 
