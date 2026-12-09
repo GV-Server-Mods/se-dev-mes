@@ -40,7 +40,7 @@ Every procedure the agent writes must follow these rules:
 | Command (shortcut) | Conditions tag that must be `true` |
 | :--- | :--- |
 | `/MES.Spawn.SpaceCargoShip` (`/MES.SSCS`) | `[SpaceCargoShip:true]` (`[LunarCargoShip:true]` near moons) |
-| `/MES.Spawn.PlanetaryCargoShip` (`/MES.SPCS`) | `[AtmosphericCargoShip:true]` (`[GravityCargoShip:true]` for gravity without atmosphere). There is no `PlanetaryCargoShip` conditions tag. |
+| `/MES.Spawn.PlanetaryCargoShip` (`/MES.SPCS`) | `[AtmosphericCargoShip:true]` with the player at or below `PlayerSurfaceAltitude` (Planetary Cargo Ships config, default 6,000 m) above the surface; `[GravityCargoShip:true]` when the player is higher and still in gravity, atmosphere or not (`EnvironmentEvaluation.cs:325-326`). There is no `PlanetaryCargoShip` conditions tag. |
 | `/MES.Spawn.PlanetaryInstallation` (`/MES.SPI`) | `[PlanetaryInstallation:true]` |
 | `/MES.Spawn.RandomEncounter` (`/MES.SRE`) | `[SpaceRandomEncounter:true]` |
 | `/MES.Spawn.BossEncounter` (`/MES.SBE`) | `[BossEncounterSpace:true]`, `[BossEncounterAtmo:true]` or `[BossEncounterAny:true]`, for where the tester stands |
