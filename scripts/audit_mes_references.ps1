@@ -26,7 +26,8 @@
        - Event profiles & templates: [ConditionIds], [PersistantConditionIds], [ActionIds],
          [TemplateEventIds]
        - Contract/mission profiles: [MissionIds], [StoreProfileId], [PlayerConditionIds],
-         [LeadPlayerConditionIds], [PersistantEventConditionIds], [EventConditionIds]
+         [LeadPlayerConditionIds], [PersistantEventConditionIds] or
+         [PersistentEventConditionIds], [EventConditionIds]
        - Zone names (separate namespace): [ZoneName]/[ZoneNames] must match a [MES Zone]
          [PublicName] - MES never looks a zone up by its [Name]
        - Dialogue banks: [DialogueBanks:X] must resolve to a DialogueBanks/X file, whose
@@ -631,6 +632,8 @@ foreach ($file in $sbcFiles) {
         Register-Reference (Parse-CsvTags $block 'ConditionIds') $file 0 "EventCondition"
         Register-Reference (Parse-CsvTags $block 'PersistantConditionIds') $file 0 "EventCondition"
         Register-Reference (Parse-CsvTags $block 'PersistantEventConditionIds') $file 0 "EventCondition"
+        # [MES Mission] also parses the correct spelling from MES 2.77.00 (db1cc3f, MissionProfile.cs).
+        Register-Reference (Parse-CsvTags $block 'PersistentEventConditionIds') $file 0 "EventCondition"
         # [MES Mission] [EventConditionIds:] - only read since MES 2.74.04 (Mission.cs).
         Register-Reference (Parse-CsvTags $block 'EventConditionIds') $file 0 "EventCondition"
         Register-Reference (Parse-CsvTags $block 'ActionIds') $file 0 "EventAction"

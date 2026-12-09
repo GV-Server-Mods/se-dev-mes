@@ -21,6 +21,8 @@ MES Events and RivalAI Grid Triggers use **different tag names** for sub-profile
 | **Counter Changes** | `[IncreaseSandboxCounters:Name]` | `[ChangeCounters:true]` + `[IncreaseCounters:Name]` | MES Event Actions **require** `[ChangeCounters:true]` gating. |
 | **Zone Resizing** | `[ChangeZoneAtPosition:true]` (grid inside the zone) or `[ChangeZoneOnlyByName:true]` (any distance, 2.74.00) + `[ZoneName:]` + `[ZoneRadiusChangeType:]` + `[ZoneRadiusChangeAmount:]` | `[ChangeZoneByName:true]` + `[ZoneNames:]` + `[ZoneRadiusChangeTypes:]` + `[ZoneRadiusChangeAmounts:]` (2.74.00) | RivalAI actions use **singular** tag names and have no `ChangeZoneByName`; MES Event Actions use **plural lists**. `ActionSystem.cs:1916` runs the RivalAI zone block only when one of the two RivalAI gates is true. |
 
+**[HARD] Persistent conditions keep the old spelling on an Event**: an `[MES Event]` parses only `[PersistantConditionIds:]` (`EventProfile.cs:74`, master `8be6d64`). The correct spelling `[PersistentConditionIds:]` is ignored there, so the Event runs without those conditions (**[SOFT]** in a setk engine run an area Event with it fired for a player 1,000 m outside its 300 m radius); `audit_unknown_tags.py` reports it. A `[MES Mission]` takes either spelling of `[PersistentEventConditionIds:]` (§2A). Recheck after an MES update: MES #483 (open) adds the correct Event spelling.
+
 ---
 
 ## 2. Boolean Master-Gate Protocol (MES Events Only)
