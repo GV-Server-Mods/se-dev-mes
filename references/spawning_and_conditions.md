@@ -15,7 +15,8 @@ MES categorizes all spawns into distinct operational streams:
 | **Random Encounter** | Space | Player movement into unpopulated voxel/space sector | Static or slow-drifting wreckage/stations |
 | **Planetary Installation** | Planet Surface | Player movement into unpopulated terrain sector | Voxel-aligned static bases, outposts, and towers |
 | **Boss Encounter** | Space or Planet | Custom conditions, threat score, or MES Events | High-threat capital ships or fortified complexes |
-| **Drone Encounter** | Space or Planet | RivalAI Trigger (`[Type:Damage]`, `[Type:PlayerNear]`) | Custom spawn around parent grid via `[RivalAI Spawn]` |
+| **Drone Encounter** | Space or Planet | Per-player timer (`WatchedPlayer.DroneEncounterTimer`, `Config-ConfigDroneEncounters.xml`) | Placed `MinDroneDistance`–`MaxDroneDistance` from player (space) or along surface and `MinDroneAltitude`–`MaxDroneAltitude` up (planet) via `CalculateDroneEncounterPath` |
+| **RivalAI Spawn** | Space or Planet | RivalAI Trigger (`[Type:Damage]`, `[Type:PlayerNear]`) | Custom spawn around parent grid via `[RivalAI Spawn]` (`SpawningType.OtherNPC`, `CalculateOtherPath`) |
 | **Event Encounter** | Space or Planet | MES Event Action (`[SpawnEncounter:true]`) | Spawned at exact coordinates or player offset |
 
 ---
@@ -92,11 +93,15 @@ Declared in an `Inventory` EntityComponent definition.
 - `[PlanetaryCargoShip:bool]`: Enables spawning in planetary cargo pools.
 - `[SpaceRandomEncounter:bool]`: Enables static space encounters.
 - `[PlanetaryInstallation:bool]`: Enables planetary base/station spawns.
+- `[DroneEncounter:bool]`: Enables per-player timer drone encounter spawns (`Config-ConfigDroneEncounters.xml`).
 - `[RivalAiSpawn:bool]` / `[RivalAiAnySpawn:bool]` / `[RivalAiSpaceSpawn:bool]` / `[RivalAiAtmosphericSpawn:bool]`: Make the group eligible for RivalAI `[RivalAI Spawn]` / event spawns (`SpawnConditions.cs:174` accepts any of the four).
 
 ### B. Planetary Altitude & Placement
 - `[MinSpawnFromPlanetSurface:<double>]` & `[MaxSpawnFromPlanetSurface:<double>]`: Altitude window (meters above surface) at the spawn position; `-1` (default) disables each bound (`SpawnConditions.DistanceFromSurfaceCheck`). `[MinAltitude:]`/`[MaxAltitude:]` are `[RivalAI Spawn]` tags and are ignored here.
 - **Planetary vs. Gravity Cargo Ship altitude (`PlayerSurfaceAltitude`, `MinPathAltitude`) [HARD]**: players at or below `PlayerSurfaceAltitude` (Planetary Cargo Ships config, default 6,000 m) get `[AtmosphericCargoShip:true]` spawns; players above it (still in gravity) get `[GravityCargoShip:true]` (`EnvironmentEvaluation.cs:325-326`). Keep `PlayerSurfaceAltitude` well above `MaxSpawningAltitude`. Up to 2.77.00, `CalculateGravityPath` did not check `MinPathAltitude`, so with a low `PlayerSurfaceAltitude` Gravity Cargo Ships could spawn or end underground (MES #324). Fixed on master (`84f42c6`, PR #485, not released yet): `CalculateGravityPath` now rejects any path whose start or end (for any prefab) is below `MinPathAltitude`; intermediate points still rely on the ship's autopilot altitude floor.
+- **Drone Encounters: grid-distance check (`MinDistanceFromOtherEntities`) and planet `MyVoxelPhysics` chunk hits [HARD]** (master `21a4b61`):
+  - Drone Encounters use `Config-ConfigDroneEncounters.xml` (note the doubled `Config-Config` name, `ConfigDroneEncounters.cs:98`), where `MinDistanceFromOtherEntities` defaults to `800`. In `PathPlacements.CalculateDroneEncounterPath` (`PathPlacements.cs:955`), MES joins `IsGridWithinMinDistance(...) && IsVoxelIntersecting(...)` with `&&` instead of `||` (MES #380, PR #486 open), so a candidate spot is rejected only when it is BOTH within `MinDistanceFromOtherEntities` of a grid AND its diagonal voxel ray hits a voxel box. Until a fix ships, `MinDistanceFromOtherEntities` does not reliably keep drones off grids or bases (**[SOFT]** in a setk engine probe on a planet with low/close drones, 43 of 300 spots landed within 800 m of a base).
+  - `PathPlacements.IsVoxelIntersecting` (`PathPlacements.cs:1534-1565`) skips `MyPlanet` (`voxel as MyPlanet != null`), not the planet's `MyVoxelPhysics` chunks (1,024 m cubes the game loads near players and powered or moving grids; `RootVoxel` is the planet, decompiled `MyPlanet.cs` / `MyVoxelPhysics.cs`). On planets, any spawner calling `IsVoxelIntersecting` can therefore treat open air inside a loaded planet physics chunk as a voxel hit.
 - `[AlignToSurface:bool]` *(MES 2.74.02)*: Planetary installations align to the terrain surface instead of the default gravity-up orientation.
 - **Terrain checks [HARD]:** two tags read the same `[AllowedTerrainTypes:]` / `[DisallowedTerrainTypes:]` lists (voxel material `MaterialTypeName`, e.g. `Rock`, `Sand`, `Snow`), at different places:
   - `[InstallationTerrainValidation:true]` (planetary installations only): checks the terrain at each candidate spawn spot and skips spots that fail (`PathPlacements.IsPositionSurfaceValid`). Use this to keep installations off roads or rock. Only the centre point is checked, so a large prefab can still overhang the edge.
