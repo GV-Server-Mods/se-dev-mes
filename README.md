@@ -101,6 +101,7 @@ se-dev-mes/
     ├── audit_unknown_tags.py               # Finds tags MES silently ignores, invalid values and repeated single-value tags
     ├── test_tag_recipes.py                 # Builds and audits every recipe in tag_recipes.md
     ├── test_persistent_spelling.py         # Checks the audits follow both persistent-condition spellings
+    ├── test_ignore_global_replacer.py      # Checks Pass 4d warns on [IgnoreGlobalBlockReplacer:true] in referenced manipulations
     ├── wc_shootmode.py                     # Audits/sets WeaponCore shoot mode and Neutrals override in prefabs
     ├── save_relations.py                   # Prints faction/identity reputations from a world save
     ├── Format-MesSbc.ps1                   # Safe XML formatter protecting <Description> & comments

@@ -54,6 +54,9 @@
     3c. RivalAI setup (Pass 4c, WARN only): a RivalAI <Behaviour> without [UseRivalAi:true] +
        [RivalAiReplaceRemoteControl:true] in one manipulation profile, a prefab with no (named)
        Remote Control, and a behavior baked into a vanilla remote's CustomData.
+    3d. Global block replacer opt-out (Pass 4d, WARN only): [IgnoreGlobalBlockReplacer:true]
+       placed in a [MES Manipulation] profile referenced by a SpawnGroup whose own <Description>
+       does not also set it (silently ignored because ManipulationProfiles[0] runs first).
     4. Cross-reference definitions and references to flag:
        - Missing / Dangling references (referenced but never defined)
        - Case mismatches (e.g. 'GVK-Action-Foo' vs 'GVK-Action-foo')
@@ -1147,6 +1150,57 @@ foreach ($sgId in ($spawnGroupInfo.Keys | Sort-Object)) {
     }
 }
 Write-Host "RivalAI Setup: $rivalChecked spawn group prefab entries name a RivalAI behavior ($rivalWithPrefab with the prefab in the scanned files)." -ForegroundColor Gray
+
+# --- 4d. Global block replacer opt-out in referenced [MES Manipulation] profiles -------------
+# ImprovedSpawnGroup always runs the SpawnGroup's own <Description> as ManipulationProfiles[0]
+# (ImprovedSpawnGroup.cs:89-90, 129-130), after any PrefabData manipulation profiles.
+# ProcessManipulations checks IgnoreGlobalBlockReplacer on the first profile that passes
+# conditions and sets AppliedGlobalManipulations = true (PrefabManipulation.cs:390-431).
+# Setting [IgnoreGlobalBlockReplacer:true] only inside a referenced [MES Manipulation] profile
+# attached via [ManipulationProfiles:] or [ManipulationGroups:] is therefore silently ignored.
+$ignoredOptOutByProfile = @{}
+foreach ($sgId in ($spawnGroupInfo.Keys | Sort-Object)) {
+    $sg = $spawnGroupInfo[$sgId]
+    if ($sg.Block -match '\[IgnoreGlobalBlockReplacer\s*:\s*true\s*\]') { continue }
+
+    $prefabDataOptOut = $false
+    foreach ($pd in (Parse-CsvTags $sg.Block 'PrefabData')) {
+        if (-not $profileBlocks.ContainsKey($pd)) { continue }
+        foreach ($pdBlock in (Get-ManipulationBlocks $profileBlocks[$pd])) {
+            if ($pdBlock -match '\[IgnoreGlobalBlockReplacer\s*:\s*true\s*\]') {
+                $prefabDataOptOut = $true
+                break
+            }
+        }
+        if ($prefabDataOptOut) { break }
+    }
+    if ($prefabDataOptOut) { continue }
+
+    $attachedNames = [System.Collections.Generic.List[string]]::new()
+    foreach ($mp in (Parse-CsvTags $sg.Block 'ManipulationProfiles')) { $attachedNames.Add($mp) }
+    foreach ($mg in (Parse-CsvTags $sg.Block 'ManipulationGroups')) {
+        if (-not $profileBlocks.ContainsKey($mg)) { continue }
+        foreach ($mp in (Parse-CsvTags $profileBlocks[$mg] 'ManipulationProfiles')) { $attachedNames.Add($mp) }
+    }
+    foreach ($mpName in ($attachedNames | Sort-Object -Unique)) {
+        if ($profileBlocks.ContainsKey($mpName) -and $profileBlocks[$mpName] -match '\[IgnoreGlobalBlockReplacer\s*:\s*true\s*\]') {
+            if (-not $ignoredOptOutByProfile.ContainsKey($mpName)) {
+                $ignoredOptOutByProfile[$mpName] = [System.Collections.Generic.List[string]]::new()
+            }
+            $ignoredOptOutByProfile[$mpName].Add($sgId)
+        }
+    }
+}
+foreach ($mpName in ($ignoredOptOutByProfile.Keys | Sort-Object)) {
+    $affected = $ignoredOptOutByProfile[$mpName]
+    $sample = ($affected | Select-Object -First 3) -join ', '
+    $more = if ($affected.Count -gt 3) { " (+$($affected.Count - 3) more)" } else { "" }
+    Write-Host "[WARN] Ignored IgnoreGlobalBlockReplacer: manipulation profile '$mpName' sets [IgnoreGlobalBlockReplacer:true], but $($affected.Count) spawn group(s) ($sample$more) do not set it in their own <Description> (ManipulationProfiles[0] runs first and locks AppliedGlobalManipulations = true). Move [IgnoreGlobalBlockReplacer:true] to the SpawnGroup <Description> (or remove it if global replacers are wanted)." -ForegroundColor Yellow
+    $warnings++
+}
+if ($ignoredOptOutByProfile.Count -gt 0) {
+    Write-Host "Global Replacer Opt-Out: $($ignoredOptOutByProfile.Count) manipulation profile(s) set [IgnoreGlobalBlockReplacer:true] on spawn groups that do not set it inline." -ForegroundColor Gray
+}
 
 # Pass 3: Check for orphans (optional)
 if ($WarnOrphans) {
