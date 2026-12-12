@@ -68,7 +68,7 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 | `[Color:]` | unset | Suit RGB, 0-255: `[Color:{X:200 Y:30 Z:30}]`. |
 | `[AssetOverrideSets:]` | faction skin | Skin set names from `SkinSetEnum` (`Soldier`, `Hazmat`, `Scavenger`, ...). One name per tag line; repeat the tag for more, and MES picks one at random. A comma list in one tag parses as a combined enum value and gives the wrong skin or none. `FactionDefault` adds nothing. |
 | `[Tags:]` | none | Labels for the §5 filters, merged with the action's `[BotTags:]`. |
-| `[InteractionCommandId:]`, `[BlockInteractionType:]`, `[InteractionBlockId:]`, `[InteractionBlockName:]` | none, `Contract` | Master only (`a3a6ae4`): a player can use the bot. See §6A. |
+| `[InteractionCommandId:]`, `[BlockInteractionType:]`, `[InteractionBlockId:]`, `[InteractionBlockName:]` | none, `Contract` | Master only (`a3a6ae4`; `Services`, `ATM` types `68b89bf`): a player can use the bot. See §6A. |
 
 ---
 
@@ -118,7 +118,7 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 **[HARD]** (`Helpers/BotInteractions.cs`, `Watchers/BotInteractionWatcher.cs`, `BotSpawner.cs:287`) A Keen bot spawned by `[AddBotsToGrid:]` can carry interactions from its `[MES Bot Spawn]` profile:
 
 - `[InteractionCommandId:<RivalAI Command profile>]`: the bot's grid sends that command, as a `[SendCommand:]` action would.
-- `[BlockInteractionType:Contract|Store]` (default `Contract`) + `[InteractionBlockId:MyObjectBuilder_<Type>/<Subtype>]` + `[InteractionBlockName:<custom name>]`: opens that block's contract or store screen, as if the player pressed F on it. MES uses the first block within 50 m of the player on an NPC grid whose ID and name match exactly.
+- `[BlockInteractionType:Contract|Store|Services|ATM]` (default `Contract`; `Services` and `ATM` from master `68b89bf`) + `[InteractionBlockId:MyObjectBuilder_<Type>/<Subtype>]` + `[InteractionBlockName:<custom name>]`: opens that block's contract, store, services or ATM screen, as if the player pressed F on it. MES uses the first block within 50 m of the player on an NPC grid whose ID and name match exactly, and uses its model's use detector named `contract`, `store`, `services` or `ATM` (case-sensitive); a block without that detector shows the red HUD line.
 - Each is set up once, at spawn: the block must already be on the bot's grid with that exact name, and the command profile must exist. Otherwise the bot gets no interaction and MES logs nothing.
 - In game, looking at the bot within 2.5 m (or at the seat it sits in) highlights it. Use (F), or the primary action with no tool in hand, runs every interaction it has. A failure shows a red HUD line (`Failed to trigger bot ... interaction.`).
 - The watcher runs only on a client or a local game host (`IsDedicated` skips it), and so does the command it sends. Whether it works for a client of a dedicated server, where RivalAI behaviors run on the server, is not shown in the code: test it there before relying on it.
