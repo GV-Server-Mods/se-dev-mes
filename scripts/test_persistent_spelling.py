@@ -4,9 +4,10 @@ test_persistent_spelling.py - Checks that the audits follow both spellings of th
 persistent condition tags.
 
 - audit_mes_references.ps1 must check a [MES Mission]'s [PersistentEventConditionIds:]
-  (the correct spelling MES parses from 2.77.00) as well as the old spelling.
-- audit_unknown_tags.py must report [PersistentConditionIds:] on an [MES Event], which
-  MES ignores there (it reads only [PersistantConditionIds:]).
+  (the correct spelling MES parses from 2.77.00) and both spellings of an [MES Event]'s
+  [PersistentConditionIds:] (the correct one parsed on MES master from 49151fc).
+- audit_unknown_tags.py must accept both Event spellings, since the tag cache is built
+  from master.
 
 Usage:
   uv run scripts/test_persistent_spelling.py
@@ -29,10 +30,11 @@ PROFILES = {
     ],
     "TEST_Event": [
         "[MES Event]",
-        "[PersistentConditionIds:TEST_Condition]",
+        "[PersistentConditionIds:TEST_MissingCorrectSpelling]",
     ],
-    "TEST_Condition": [
-        "[MES Event Condition]",
+    "TEST_EventOldSpelling": [
+        "[MES Event]",
+        "[PersistantConditionIds:TEST_MissingOldSpelling]",
     ],
 }
 
@@ -73,7 +75,9 @@ def main() -> None:
 
     checks = {
         "audit_mes_references reports the Mission's missing condition": "TEST_MissingCondition" in refs,
-        "audit_unknown_tags reports [PersistentConditionIds:] on the Event": "PersistentConditionIds" in unknown,
+        "audit_mes_references follows the Event's [PersistentConditionIds:]": "TEST_MissingCorrectSpelling" in refs,
+        "audit_mes_references follows the Event's [PersistantConditionIds:]": "TEST_MissingOldSpelling" in refs,
+        "audit_unknown_tags accepts both Event spellings": "ConditionIds" not in unknown,
     }
     for label, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}: {label}")

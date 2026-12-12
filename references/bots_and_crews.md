@@ -63,11 +63,12 @@ Bots on MES encounters: Keen's combat bots (the Warfare 3 bots, SE 1.211) spawne
 | `[LootContainerId:]` | the faction's loot | `ContainerTypeDefinition` subtype. |
 | `[ChatMessageSetId:]` | the definition's set | `NpcChatMessageSetDefinition` subtype. |
 | `[SpawnBlocks:]` | none | Block IDs **with the `MyObjectBuilder_` prefix**, e.g. `MyObjectBuilder_Cockpit/LargeBlockCockpitSeat`. MES compares the text with the block's full ID string (`ActionSystem.cs:2074`), so `Cockpit/LargeBlockCockpitSeat` never matches. |
-| `[SpawnSeated:]` | `true` | See §4. |
+| `[SpawnSeated:]` | `true` up to 2.77.00; `false` on master (`a3a6ae4`, not released yet) | See §4. Seated crews should set `[SpawnSeated:true]` explicitly so the next release does not stand them up. |
 | `[SpawnInMainCockpit:]` | `false` | 2.77.00+: with `[SpawnSeated:true]`, only a free cockpit set as Main Cockpit counts as a seat (`BotSpawner.cs:223`), so one bot per main cockpit. |
 | `[Color:]` | unset | Suit RGB, 0-255: `[Color:{X:200 Y:30 Z:30}]`. |
 | `[AssetOverrideSets:]` | faction skin | Skin set names from `SkinSetEnum` (`Soldier`, `Hazmat`, `Scavenger`, ...). One name per tag line; repeat the tag for more, and MES picks one at random. A comma list in one tag parses as a combined enum value and gives the wrong skin or none. `FactionDefault` adds nothing. |
 | `[Tags:]` | none | Labels for the §5 filters, merged with the action's `[BotTags:]`. |
+| `[InteractionCommandId:]`, `[BlockInteractionType:]`, `[InteractionBlockId:]`, `[InteractionBlockName:]` | none, `Contract` | Master only (`a3a6ae4`): a player can use the bot. See §6A. |
 
 ---
 
@@ -85,8 +86,8 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 **[HARD]** (`ActionSystem.cs:2047`, `BotSpawner.cs:210-340`):
 - **One profile per run**: MES picks one name from `[BotSpawnProfileNames:]` and spawns all `[BotCount:]` bots from it.
 - **Placement**: blocks on the grid matching the profile's `[SpawnBlocks:]`, or the action's `[BotSpawnBlockOverrides:]` in their place (`[SpawnBlockOverrides:]`, as the MES bot primer writes it, is not parsed). With no matching block, `[BotSpawnPointOverrides:{X:0 Y:1 Z:-2}]` gives positions relative to the Remote Control (comma list or repeated tags). With neither, nothing spawns.
-- **`[SpawnSeated:true]` (default)**: only working, unoccupied seats count (cockpits, seats, cryo chambers). Other spawn blocks are skipped, so once the seats are full the remaining bots do not spawn (`No valid SpawnBlocks on grid` in the spawn log). Match `[BotCount:]` to the seats. Bots are seated one tick after they spawn. There is no standing fallback by design: a seat fills its block's space, so it has no safe spot for a standing bot (MES maintainer, 2026-11-21).
-- **`[SpawnSeated:false]`**: seats are skipped; each bot appears at the center of a non-seat spawn block, facing the Remote Control's backward direction, with no gravity correction.
+- **`[SpawnSeated:true]`** (the default up to 2.77.00; master `a3a6ae4` changes the default to `false`): only working, unoccupied seats count (cockpits, seats, cryo chambers). Other spawn blocks are skipped, so once the seats are full the remaining bots do not spawn (`No valid SpawnBlocks on grid` in the spawn log). Match `[BotCount:]` to the seats. Bots are seated one tick after they spawn. There is no standing fallback by design: a seat fills its block's space, so it has no safe spot for a standing bot (MES maintainer, 2026-11-21).
+- **`[SpawnSeated:false]`** (the default on master): seats are skipped; each bot appears at the center of a non-seat spawn block, facing the Remote Control's backward direction, with no gravity correction.
 - **Keen's refusals** go to the game log as `SpawnBot: '<type>' not spawned; ...`: the grid already has an encounter crew, the squad has living bots of another faction, the bot limit is reached, or the bot type or faction is unknown.
 - `[OnlySpawnBotsInPressurizedRooms:]` applies to AiEnabled bots only.
 
@@ -107,16 +108,29 @@ A RivalAI Action only. Event Actions cannot spawn bots (there is no grid to tie 
 
 ## 6. Debugging
 
-- `/MES.Info.GetActiveBots` copies every bot MES tracks to the clipboard, grouped by grid: name, faction, profile, tags, alive. Bots MES did not spawn (Keen crews, other mods) are listed under "Tracked Non-MES Bots".
+- `/MES.Info.GetActiveBots` copies every bot MES tracks to the clipboard, grouped by grid: name, faction, profile, tags, alive. Bots MES did not spawn (Keen crews, other mods) are listed under "Tracked Non-MES Bots". On master (`fe58879`) a bot with an interaction (§6A) also lists it under `Interactions:`. **[HARD]** From master `f4c6be7` a bot whose grid link is gone prints a bare `- ` heading: `"- " + x ?? "null"` applies `??` to the joined string, which is never null.
 - `/MES.Info.GetGridBehavior` and `/MES.Info.GetGridData` list the grid's MES bots under `Bots:`.
 - Spawn errors go to the spawn log (`/MES.SpawnDebug.Spawning.true`, copied with `/MES.IGLSD.Spawning`). Action errors (unknown profile, missing faction, no spawn blocks) go to `/MES.BehaviorDebug.Action.true` (`/MES.IGLBD.Action`). Keen's refusals are only in the game log.
 - To test the distance sweep, spawn the crew, check `/MES.Info.GetActiveBots`, move more than 400 m away for over 2 minutes, come back and check again. The sweep measures from the character or ship you control, so moving only the spectator camera does not count.
+
+### A. Bot Interactions (master `a3a6ae4`, not released yet)
+
+**[HARD]** (`Helpers/BotInteractions.cs`, `Watchers/BotInteractionWatcher.cs`, `BotSpawner.cs:287`) A Keen bot spawned by `[AddBotsToGrid:]` can carry interactions from its `[MES Bot Spawn]` profile:
+
+- `[InteractionCommandId:<RivalAI Command profile>]`: the bot's grid sends that command, as a `[SendCommand:]` action would.
+- `[BlockInteractionType:Contract|Store]` (default `Contract`) + `[InteractionBlockId:MyObjectBuilder_<Type>/<Subtype>]` + `[InteractionBlockName:<custom name>]`: opens that block's contract or store screen, as if the player pressed F on it. MES uses the first block within 50 m of the player on an NPC grid whose ID and name match exactly.
+- Each is set up once, at spawn: the block must already be on the bot's grid with that exact name, and the command profile must exist. Otherwise the bot gets no interaction and MES logs nothing.
+- In game, looking at the bot within 2.5 m (or at the seat it sits in) highlights it. Use (F), or the primary action with no tool in hand, runs every interaction it has. A failure shows a red HUD line (`Failed to trigger bot ... interaction.`).
+- The watcher runs only on a client or a local game host (`IsDedicated` skips it), and so does the command it sends. Whether it works for a client of a dedicated server, where RivalAI behaviors run on the server, is not shown in the code: test it there before relying on it.
+- Side effect: while any cockpit-type block is occupied, MES moves its `cockpit` use point out of reach on every machine (`ReplaceUseObjectCockpit`, all `MyObjectBuilder_Cockpit` blocks), so pressing F on an occupied seat does nothing.
+- `[CustomFunctionInteraction]` is declared but not parsed, and its `Activate` is a stub.
 
 ---
 
 ## 7. Known Issues (re-checked on 2.77.00, `c2e5df0`)
 
 - **Spawn-group bots are AiEnabled only.** `[CreatureSpawn:true]` + `[BotProfiles:]` always takes the AiEnabled path whatever `[UseAiEnabled:]` says (`BotSpawner.cs:77`, 2.77.00 `e630fe0`); only the RivalAI action reads that tag. Without the AiEnabled mod nothing spawns, and Keen bots can come only from `[AddBotsToGrid:true]`. On 2.76.00 the path was built-in instead, logged `No SpawnBlocks nor SpawnPoints defined` and spawned nothing. Spawn groups using `[CreatureIds:]` are unaffected.
+- **Modded animal bots without a `WildlifeCategory` spawned everywhere** when MES's creature override was on (`OverrideVanillaCreatureSpawns` or the planet creature add-on): MES turns vanilla creature spawns off per category, and Keen no longer gives a missing category a default (**[SOFT]**, PR #489's tests). Fixed on master in `e63d60b` (PR #489), not released yet: at load (`BotSpawner.BotOverrideConfig`) MES sets each such definition to `Spider` (behavior type `Spider`) or `Wolf` and logs `Detected missing WildlifeCategory in Bot Definition '<subtype>'` to the spawn Error log and the game log.
 - **The distance sweep** (§2) deletes MES crews away from players. This is game code, not MES; the MES maintainer is waiting on Keen (2026-11-21).
 
 ---

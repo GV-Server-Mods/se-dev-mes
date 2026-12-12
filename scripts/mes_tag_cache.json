@@ -56,15 +56,15 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-09T16:04:27.389539+00:00",
+    "generated_at": "2026-12-12T03:28:43.686522+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "0f3eef04ea8ec211",
+    "source_hash": "c4697d557a92e054",
     "git_commit": {
-      "sha": "21a4b61a13255877c7a89c5b492e1cd897bc4e49",
-      "date": "2026-12-09",
-      "subject": "Merge pull request #485 from GV-Server-Mods/Blaylock1988/mes-324-player-surface-altitude"
+      "sha": "200e58f6aa82fc24c9e0527b3498e012c8b7ccba",
+      "date": "2026-12-11",
+      "subject": "Merge branch 'master' of https://github.com/MeridiusIX/Modular-Encounters-Systems"
     },
-    "total_tags": 1913,
+    "total_tags": 1918,
     "total_profiles": 41
   },
   "tags": [
@@ -100,7 +100,7 @@
       "tag": "BotType",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 117,
+      "line": 129,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotType"
@@ -110,7 +110,7 @@
       "tag": "UseAiEnabled",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 124,
+      "line": 136,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAiEnabled"
@@ -120,7 +120,7 @@
       "tag": "BotBehavior",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 131,
+      "line": 143,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotBehavior"
@@ -130,7 +130,7 @@
       "tag": "BotDisplayName",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 138,
+      "line": 150,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotDisplayName"
@@ -140,7 +140,7 @@
       "tag": "Tags",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 145,
+      "line": 157,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -149,7 +149,7 @@
       "tag": "WeaponsContainerId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 152,
+      "line": 164,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "WeaponsContainerId"
@@ -159,7 +159,7 @@
       "tag": "LootContainerId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 159,
+      "line": 171,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LootContainerId"
@@ -169,7 +169,7 @@
       "tag": "ChatMessageSetId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 166,
+      "line": 178,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ChatMessageSetId"
@@ -179,7 +179,7 @@
       "tag": "BotFactionTag",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 173,
+      "line": 185,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BotFactionTag"
@@ -189,7 +189,7 @@
       "tag": "SpawnBlocks",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 180,
+      "line": 192,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -198,16 +198,56 @@
       "tag": "AssetOverrideSets",
       "type": "TagSkinSetEnumCheck",
       "file": "BotSpawnProfile.cs",
-      "line": 187,
+      "line": 199,
       "parser": "TagSkinSetEnumCheck",
       "repeatable": true
+    },
+    {
+      "profile": "MES Bot Spawn",
+      "tag": "BlockInteractionType",
+      "type": "TagBlockInteractionTypeEnumCheck",
+      "file": "BotSpawnProfile.cs",
+      "line": 206,
+      "parser": "TagBlockInteractionTypeEnumCheck",
+      "repeatable": false,
+      "field": "BlockInteractionType"
+    },
+    {
+      "profile": "MES Bot Spawn",
+      "tag": "InteractionBlockId",
+      "type": "string",
+      "file": "BotSpawnProfile.cs",
+      "line": 213,
+      "parser": "TagStringCheck",
+      "repeatable": false,
+      "field": "InteractionBlockId"
+    },
+    {
+      "profile": "MES Bot Spawn",
+      "tag": "InteractionBlockName",
+      "type": "string",
+      "file": "BotSpawnProfile.cs",
+      "line": 220,
+      "parser": "TagStringCheck",
+      "repeatable": false,
+      "field": "InteractionBlockName"
+    },
+    {
+      "profile": "MES Bot Spawn",
+      "tag": "InteractionCommandId",
+      "type": "string",
+      "file": "BotSpawnProfile.cs",
+      "line": 227,
+      "parser": "TagStringCheck",
+      "repeatable": false,
+      "field": "InteractionCommandId"
     },
     {
       "profile": "MES Bot Spawn",
       "tag": "SpawnSeated",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 194,
+      "line": 234,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SpawnSeated"
@@ -217,7 +257,7 @@
       "tag": "SpawnInMainCockpit",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 201,
+      "line": 241,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SpawnInMainCockpit"
@@ -227,7 +267,7 @@
       "tag": "Color",
       "type": "TagVector3ICheck",
       "file": "BotSpawnProfile.cs",
-      "line": 208,
+      "line": 248,
       "parser": "TagVector3ICheck",
       "repeatable": false,
       "field": "Color"
@@ -237,7 +277,7 @@
       "tag": "CanUseAirNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 215,
+      "line": 255,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseAirNodes"
@@ -247,7 +287,7 @@
       "tag": "CanUseSpaceNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 222,
+      "line": 262,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseSpaceNodes"
@@ -257,7 +297,7 @@
       "tag": "UseGroundNodesFirst",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 229,
+      "line": 269,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseGroundNodesFirst"
@@ -267,7 +307,7 @@
       "tag": "CanUseWaterNodes",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 236,
+      "line": 276,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseWaterNodes"
@@ -277,7 +317,7 @@
       "tag": "WaterNodesOnly",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 243,
+      "line": 283,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "WaterNodesOnly"
@@ -287,7 +327,7 @@
       "tag": "CanUseLadders",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 250,
+      "line": 290,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseLadders"
@@ -297,7 +337,7 @@
       "tag": "CanUseSeats",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 257,
+      "line": 297,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanUseSeats"
@@ -307,7 +347,7 @@
       "tag": "CanDamageGrids",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 264,
+      "line": 304,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CanDamageGrids"
@@ -317,7 +357,7 @@
       "tag": "DespawnTicks",
       "type": "TagUintCheck",
       "file": "BotSpawnProfile.cs",
-      "line": 271,
+      "line": 311,
       "parser": "TagUintCheck",
       "repeatable": false,
       "field": "DespawnTicks"
@@ -327,7 +367,7 @@
       "tag": "DeathSound",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 278,
+      "line": 318,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DeathSound"
@@ -337,7 +377,7 @@
       "tag": "AttackSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 285,
+      "line": 325,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -346,7 +386,7 @@
       "tag": "PainSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 292,
+      "line": 332,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -355,7 +395,7 @@
       "tag": "IdleSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 299,
+      "line": 339,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -364,7 +404,7 @@
       "tag": "TauntSounds",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 306,
+      "line": 346,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -373,7 +413,7 @@
       "tag": "Taunts",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 306,
+      "line": 346,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -382,7 +422,7 @@
       "tag": "EmoteActions",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 313,
+      "line": 353,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -391,7 +431,7 @@
       "tag": "ShotDeviationAngle",
       "type": "float",
       "file": "BotSpawnProfile.cs",
-      "line": 320,
+      "line": 360,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "ShotDeviationAngle"
@@ -401,7 +441,7 @@
       "tag": "LeadTargets",
       "type": "bool (true/false)",
       "file": "BotSpawnProfile.cs",
-      "line": 327,
+      "line": 367,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LeadTargets"
@@ -411,7 +451,7 @@
       "tag": "ToolSubtypeId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 334,
+      "line": 374,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ToolSubtypeId"
@@ -421,7 +461,7 @@
       "tag": "LootContainerSubtypeId",
       "type": "string",
       "file": "BotSpawnProfile.cs",
-      "line": 342,
+      "line": 382,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LootContainerSubtypeId"
@@ -431,7 +471,7 @@
       "tag": "TargetPriorities",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 350,
+      "line": 390,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -440,7 +480,7 @@
       "tag": "RepairPriorities",
       "type": "List<string> (comma-separated)",
       "file": "BotSpawnProfile.cs",
-      "line": 358,
+      "line": 398,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -643,7 +683,7 @@
     },
     {
       "profile": "MES Event",
-      "tag": "ConditionIds",
+      "tag": "PersistentConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "EventProfile.cs",
       "line": 75,
@@ -652,10 +692,19 @@
     },
     {
       "profile": "MES Event",
+      "tag": "ConditionIds",
+      "type": "List<string> (comma-separated)",
+      "file": "EventProfile.cs",
+      "line": 76,
+      "parser": "TagStringListCheck",
+      "repeatable": true
+    },
+    {
+      "profile": "MES Event",
       "tag": "UseAnyPassingCondition",
       "type": "bool (true/false)",
       "file": "EventProfile.cs",
-      "line": 76,
+      "line": 77,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseAnyPassingCondition"
@@ -665,7 +714,7 @@
       "tag": "OnFailResetCooldown",
       "type": "bool (true/false)",
       "file": "EventProfile.cs",
-      "line": 77,
+      "line": 78,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "OnFailResetCooldown"
@@ -675,7 +724,7 @@
       "tag": "ActionIds",
       "type": "List<string> (comma-separated)",
       "file": "EventProfile.cs",
-      "line": 79,
+      "line": 80,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -684,7 +733,7 @@
       "tag": "ActionExecution",
       "type": "TagActionExecutionCheck",
       "file": "EventProfile.cs",
-      "line": 80,
+      "line": 81,
       "parser": "TagActionExecutionCheck",
       "repeatable": false,
       "field": "ActionExecution"
@@ -694,7 +743,7 @@
       "tag": "TimeUntilNextActionMs",
       "type": "int",
       "file": "EventProfile.cs",
-      "line": 81,
+      "line": 82,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "TimeUntilNextActionMs"
@@ -704,7 +753,7 @@
       "tag": "Tags",
       "type": "List<string> (comma-separated)",
       "file": "EventProfile.cs",
-      "line": 82,
+      "line": 83,
       "parser": "TagStringListCheck",
       "repeatable": true
     },

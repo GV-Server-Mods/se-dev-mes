@@ -24,7 +24,7 @@ To eliminate the guesswork and silent failures that plague Space Engineers moddi
 
 ## What `se-dev-mes` Gives You
 
-1. **1,913 C# Verified Tags (Not Guesswork)**:
+1. **1,918 C# Verified Tags (Not Guesswork)**:
    - Full tag database across all 41 MES & RivalAI profile schemas, parsed line-by-line from source code.
    - Every rule is classified as **`[HARD]`** (code-verified against Keen/MES binaries) or **`[SOFT]`** (field-tested operational heuristic) so you know exactly how much to trust it.
 2. **Safe XML Tooling (Eliminating `MOD_CRITICAL_ERROR`)**:

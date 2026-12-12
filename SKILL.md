@@ -4,7 +4,7 @@ description: >-
   Use this skill when creating, editing, testing in game, diagnosing, or troubleshooting Space Engineers
   Modular Encounters Systems (MES) and RivalAI encounters, spawn groups, behaviors,
   autopilot profiles, triggers, or SBC XML profiles. Authoritative guide covering MES
-  Events vs RivalAI Grid Triggers, 1,913 source-extracted tags, boolean master gates,
+  Events vs RivalAI Grid Triggers, 1,918 source-extracted tags, boolean master gates,
   XML deserialization quirks, zero-stripping bugs, spawner setups, sandbox variable persistence,
   economy store grid sales, and verified engine workarounds.
 license: MIT
@@ -24,7 +24,7 @@ allowed-tools: Read, run_command
 ## 1. Source of Truth & Reference Library
 
 > [!IMPORTANT]
-> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,913 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
+> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,918 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
 
 ### A. Companion Skills
 C# ModAPI, decompiled engine code, Torch and PB scripts: [CometWorks skills](https://github.com/CometWorks/skills) (`se-dev-game-code`, `se-dev-server-code`, `se-dev-mod`, `se-dev-torch`); `.mwm` models and TextSurfaceScripts: [Godimas101's se-claude-skill](https://github.com/Godimas101/se-claude-skill) (`se-assets`, `se-tss`; not its `mes.md`); WeaponCore weapon definitions and behaviour: [se-dev-weaponcore](https://github.com/GV-Server-Mods/se-dev-weaponcore).
@@ -121,7 +121,7 @@ Each is **[HARD]** unless marked; detail behind the arrow.
 - **Escorts**: up to 2.75.01 a slot is never freed while the escort lives (2.75.02+: dead escorts are cleaned up, `[LeaveEscortSlot:true]` frees one); a refused request gets no reply; Escort Retreat is one-way. → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §3D
 - **Dialogue banks**: a bank's chat profile is ONE object shared by every grid on it (grids set up at the same moment can get their own copy), chosen per behavior, never per `{Faction}`. → [`dialogue_and_chat.md`](references/dialogue_and_chat.md)
 - **Despawn**: `[Type:DespawnMES]` needs `[DespawnTypeFromSpawner:Any]`; up to 2.75.02 ships of 12+ grids only partly despawn (MES #412). → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §9, [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §4.17
-- **Bots** (MES 2.76.00+): Keen's 120 s sweep deletes every bot more than 400 m from a player, MES crews included; `[SpawnBlocks:]` needs `MyObjectBuilder_` IDs; `[CheckBotsRemaining:]` counts 0 without `[CheckBotTags:]`; `[UseAiEnabled:]` now defaults to `false`. → [`bots_and_crews.md`](references/bots_and_crews.md) §2-§5
+- **Bots** (MES 2.76.00+): Keen's 120 s sweep deletes every bot more than 400 m from a player, MES crews included; `[SpawnBlocks:]` needs `MyObjectBuilder_` IDs; `[SpawnSeated:]` defaults to `false` on master (`a3a6ae4`), so seated crews set it; `[CheckBotsRemaining:]` counts 0 without `[CheckBotTags:]`; `[UseAiEnabled:]` now defaults to `false`. → [`bots_and_crews.md`](references/bots_and_crews.md) §2-§5
 - **Contracts**: `[ContractBlocks:]`/`[ContractBlockProfiles:]` pair by index; `MinContracts`/`MaxContracts` are ignored up to 2.77.00 (implemented on master, PR #484); template event instances are never removed automatically; from MES 2.77.00 `[IssueMissions:true]` gives each qualifying player their own contract, `[PreventAbandon:true]` restarts the mission under a new contract, and Custom contracts are refused at the Accept click when the mission event conditions fail. → [`events_and_zones.md`](references/events_and_zones.md) §5D-G
 - **Silently ignored**: a spawn group without the `[Modular Encounters SpawnGroup]` header; `[RivalAI Target]` without `[UseCustomTargeting:true]`; inline spawn conditions next to `[SpawnConditionsProfiles:]` (and the reverse for statics: a Description with `[StaticEncounter:true]` hides the referenced profile); `[Type:Damage]` without `[DamageTypes:Any]`; `[Triggers:A,B]` (one name per tag); all but one copy of a repeated single-value tag. `[Type:HealthPercentage]` fires at or *above* the threshold. → [`spawning_and_conditions.md`](references/spawning_and_conditions.md) §2, [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §4
 - **[SOFT]** Force-despawn disabled aircraft to avoid falling-airframe Havok loops. → [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §5

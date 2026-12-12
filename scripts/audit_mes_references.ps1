@@ -23,7 +23,8 @@
          [ManipulationGroups], <Prefab SubtypeId="...">, <Behaviour> (warning only)
        - Spawn condition / zone profiles: [ZoneConditions], [RestrictedSpawnGroups],
          [AllowedSpawnGroups]
-       - Event profiles & templates: [ConditionIds], [PersistantConditionIds], [ActionIds],
+       - Event profiles & templates: [ConditionIds], [PersistantConditionIds] or
+         [PersistentConditionIds], [ActionIds],
          [TemplateEventIds]
        - Contract/mission profiles: [MissionIds], [StoreProfileId], [PlayerConditionIds],
          [LeadPlayerConditionIds], [PersistantEventConditionIds] or
@@ -634,6 +635,8 @@ foreach ($file in $sbcFiles) {
         # Event references
         Register-Reference (Parse-CsvTags $block 'ConditionIds') $file 0 "EventCondition"
         Register-Reference (Parse-CsvTags $block 'PersistantConditionIds') $file 0 "EventCondition"
+        # [MES Event] also parses the correct spelling on MES master from 49151fc (EventProfile.cs).
+        Register-Reference (Parse-CsvTags $block 'PersistentConditionIds') $file 0 "EventCondition"
         Register-Reference (Parse-CsvTags $block 'PersistantEventConditionIds') $file 0 "EventCondition"
         # [MES Mission] also parses the correct spelling from MES 2.77.00 (db1cc3f, MissionProfile.cs).
         Register-Reference (Parse-CsvTags $block 'PersistentEventConditionIds') $file 0 "EventCondition"
