@@ -422,6 +422,11 @@ Applies to any mod (an encounter pack, a prefab mod) whose Workshop item another
 - **[HARD] Cause** (`Behavior/CoreBehavior.cs`, stored settings retrieval): MES saves its behavior state (`StoredSettings`: subclass, mode, waypoints, whole trigger objects) in the Remote Control's mod storage under key `ff814a67-aec3-4df0-adc4-a9b239fa954f`. If a prefab is exported from a world where the AI already ran, that entry rides along, and on every spawn MES loads it in place of the profile's triggers.
 - **Fix**: delete that `<item>` from the Remote Control's `<Storage>` in the prefab. `scripts/audit_prefabs.ps1` reports it as an error.
 
+### 25. Server crash when an NPC grid splits: `IndexOutOfRangeException` at `List.Clear` in `GridSystem.CheckConnectedGrids` (up to MES 2.77.00, MES #340)
+- **Symptom**: a dedicated server goes down with `System.IndexOutOfRangeException` from `Array.Clear` / `List.Clear` in `GridSystem.CheckConnectedGrids`, called from `MyCubeGrid.CreateSplits`. Before that, with `/MES.BehaviorDebug` on, the same NPC may log list exceptions in the background AI pass.
+- **[HARD] Cause** (`Behavior/Subsystems/GridSystem.cs` `CheckConnectedGrids`): each NPC keeps one `ConnectedGrids` list, and the check cleared and refilled that list in place. MES runs it from the background AI pass (antenna and sensor checks through `CheckBlockValid`) and from the game thread (grid split, block added). When both run at once the list is corrupted and every later `Clear` on it throws. The background pass catches the error; the split handler does not, so the server crashes the next time that NPC splits. Damage that breaks an NPC apart makes splits common.
+- **[HARD] Fixed on master** (`2b680d7`, PR #492, merged 2026-12-13 in `6e48831`, not released yet): the check fills a new list and swaps it in, so a list being read is never changed. No workaround in profiles is known up to 2.77.00.
+
 ---
 
 ## 5. Sim-Speed Health & Anti-Clang Physics Mitigations
