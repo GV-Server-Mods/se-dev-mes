@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-12T16:02:54.013985+00:00",
+    "generated_at": "2026-12-13T01:03:25.221300+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "9de42300a8e4bc2d",
+    "source_hash": "a0d9f87115b0f257",
     "git_commit": {
-      "sha": "92803bd83e0a8bd90ceb9cc1205239ff3fedcdee",
+      "sha": "73c199a025be02b6837dfee13b7c7776c3b4583a",
       "date": "2026-12-12",
-      "subject": "Merge pull request #486 from GV-Server-Mods/Blaylock1988/mes-380-drone-min-distance"
+      "subject": "Add notification for player joining another player's contract"
     },
     "total_tags": 1918,
     "total_profiles": 41
