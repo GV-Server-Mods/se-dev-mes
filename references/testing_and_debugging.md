@@ -32,7 +32,7 @@ Every procedure the agent writes must follow these rules:
 `/MES.Spawn.<Type>.<SpawnGroupName>` (or a shortcut below) spawns that one group at the tester's position. It runs as an **admin spawn** (`ChatMessage.ProcessSpawn` -> `SpawnRequest.CalculateSpawn(..., forceSpawn: false, adminSpawn: true, ...)`):
 
 - It **skips** spawn timeouts and the global NPC cap (`MaxGlobalNpcGrids`).
-- It **still checks** every other condition of the spawn group at the tester's position: spawn type, planet and altitude, threat, zones, faction, sandbox variables and the rest. Stand where a natural spawn would be allowed.
+- It **still checks** every other condition of the spawn group at the tester's position: spawn type, planet and altitude, threat, zones, faction, sandbox variables and the rest. Stand where a natural spawn would be allowed. **[HARD]** On MES master after 2.77.00 (`aacf239`) its threat check counts every player's grids in range, while a natural spawn and `/MES.GTS` count only the triggering player's own, faction and `Friends` grids ([`spawning_and_conditions.md`](spawning_and_conditions.md) §3C), so near other players' grids an admin spawn can pass or fail a threat condition the natural spawn would not.
 - The spawn group name is split on `.`, so a name containing a dot cannot be spawned this way.
 
 **The spawn group needs a conditions profile with the matching spawn type**, or the debug log says `SpawnGroup SpawnType(s) Not Matched.` and nothing spawns (`SpawnConditions.SpawningTypeAllowedForGroup`):
@@ -71,7 +71,7 @@ Look at the grid (crosshair on it, within 10 km) for the `/MES.Info.*` grid comm
 | Zones, KPLs | `/MES.Debug.ShowAllZones`, `/MES.Debug.ShowZone.<PublicName>` | Sphere and GPS for each active zone. Only one KPL is drawn at a time. |
 | How was it spawned? | `/MES.IGGD` | The grid's NpcData: `SpawnType`, `SpawnGroupName`, `ConditionIndex` (which conditions profile was used, 0 = the spawn group's own Description), `BehaviorName`, `InitialFaction`, `DespawnAttempts` (from 2.75.03 one count per linked grid). |
 | Can it spawn here? | `/MES.GESAP` | Eligible spawn groups at this position; from MES 2.76.00 also each spawner's area count and time to its next spawn check (`diagnostics_and_troubleshooting.md` §2C). |
-| Threat score here | `/MES.GTS` | Compare with the group's threat conditions. |
+| Threat score here | `/MES.GTS.<meters>` | Compare with the group's threat conditions, at its `[ThreatLevelCheckRange:]` (range read from master `c8822a6`; 2.77.00 always uses 5000 m). |
 | Which NPCs exist? | `/MES.Info.GetActiveNpcs` | Every NPC grid MES tracks, by ownership class (from MES 2.76.00 with each grid's linked grids). |
 
 To **change** state for a test, use `/MES.Debug.ChangeBool.<Name>.<true|false>` and `/MES.Debug.ChangeCounter.<Name>.<Amount>` (adds, does not set) for sandbox variables, and `/MES.Debug.CreateKPL.<Faction>.<Radius>.<Minutes>.<MaxEncounters>.<MinThreat>` for a KPL at your position. Natural spawns blocked by a spawn timeout from earlier runs: `/MES.Debug.ClearTimeoutsAtPosition` (or `ClearAllTimeouts`). A world config field (a timer, a weapon setting) changes with `/MES.Settings.<Config>.<Field>.<Value>`, saved at once with no reload, whole numbers and booleans only; reputation has no working set command (`diagnostics_and_troubleshooting.md` §2F).
