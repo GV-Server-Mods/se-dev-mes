@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-14T01:03:36.199264+00:00",
+    "generated_at": "2026-12-18T00:31:02.271160+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "d4579c15ffe3f020",
+    "source_hash": "066b183731e3de15",
     "git_commit": {
-      "sha": "aacf239d860d4e4c5d2e080aa86eca3d7d376434",
-      "date": "2026-12-13",
-      "subject": "Merge pull request #491 from SpaceAceGit/ThreatScore_fix"
+      "sha": "7029fe8c6e2d394bd135248bd0db29595c961c3d",
+      "date": "2026-12-17",
+      "subject": "Actually, just to be safe, keep the default to true"
     },
     "total_tags": 1918,
     "total_profiles": 41
