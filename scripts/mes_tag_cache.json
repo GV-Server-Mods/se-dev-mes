@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-19T00:24:33.326671+00:00",
+    "generated_at": "2026-12-19T16:04:48.725776+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "f4011ed1788a3893",
+    "source_hash": "ac1e4a8bc05682cf",
     "git_commit": {
-      "sha": "e1fee9fbd7d76940a708356e2e4216daf1bc53ac",
-      "date": "2026-12-18",
-      "subject": "Update patch_notes.md"
+      "sha": "746687dc3fe59b2fdc63aee162b5b6b888c8d779",
+      "date": "2026-12-19",
+      "subject": "New MES variable handling"
     },
     "total_tags": 1918,
     "total_profiles": 41
