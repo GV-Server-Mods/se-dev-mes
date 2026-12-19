@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-18T00:31:02.271160+00:00",
+    "generated_at": "2026-12-19T00:24:33.326671+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "066b183731e3de15",
+    "source_hash": "f4011ed1788a3893",
     "git_commit": {
-      "sha": "7029fe8c6e2d394bd135248bd0db29595c961c3d",
-      "date": "2026-12-17",
-      "subject": "Actually, just to be safe, keep the default to true"
+      "sha": "e1fee9fbd7d76940a708356e2e4216daf1bc53ac",
+      "date": "2026-12-18",
+      "subject": "Update patch_notes.md"
     },
     "total_tags": 1918,
     "total_profiles": 41
