@@ -56,15 +56,15 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-19T16:04:48.725776+00:00",
+    "generated_at": "2026-12-19T19:15:35.430148+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "ac1e4a8bc05682cf",
+    "source_hash": "c9ac983e77cade5a",
     "git_commit": {
-      "sha": "746687dc3fe59b2fdc63aee162b5b6b888c8d779",
+      "sha": "2fb93d04fdc06cf226b96084ea7ed75846d0151e",
       "date": "2026-12-19",
-      "subject": "New MES variable handling"
+      "subject": "BotSpawnBlockNameOverrides:string"
     },
-    "total_tags": 1918,
+    "total_tags": 1919,
     "total_profiles": 41
   },
   "tags": [
@@ -9246,7 +9246,7 @@
       "tag": "UseChatBroadcast",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1122,
+      "line": 1124,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseChatBroadcast"
@@ -9256,7 +9256,7 @@
       "tag": "BarrelRoll",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1123,
+      "line": 1125,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BarrelRoll"
@@ -9266,7 +9266,7 @@
       "tag": "Strafe",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1124,
+      "line": 1126,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "Strafe"
@@ -9276,7 +9276,7 @@
       "tag": "ChangeAutopilotSpeed",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1125,
+      "line": 1127,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAutopilotSpeed"
@@ -9286,7 +9286,7 @@
       "tag": "NewAutopilotSpeed",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1126,
+      "line": 1128,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "NewAutopilotSpeed"
@@ -9296,7 +9296,7 @@
       "tag": "ChangeAutopilotMinAltitude",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1127,
+      "line": 1129,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAutopilotMinAltitude"
@@ -9306,7 +9306,7 @@
       "tag": "NewAutopilotMinAltitude",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1128,
+      "line": 1130,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "NewAutopilotMinAltitude"
@@ -9316,7 +9316,7 @@
       "tag": "SpawnEncounter",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1129,
+      "line": 1131,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SpawnEncounter"
@@ -9326,7 +9326,7 @@
       "tag": "SelfDestruct",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1130,
+      "line": 1132,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SelfDestruct"
@@ -9336,7 +9336,7 @@
       "tag": "Retreat",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1131,
+      "line": 1133,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "Retreat"
@@ -9346,7 +9346,7 @@
       "tag": "TerminateBehavior",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1132,
+      "line": 1134,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TerminateBehavior"
@@ -9356,7 +9356,7 @@
       "tag": "BroadcastCurrentTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1133,
+      "line": 1135,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BroadcastCurrentTarget"
@@ -9366,7 +9366,7 @@
       "tag": "SwitchToReceivedTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1134,
+      "line": 1136,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SwitchToReceivedTarget"
@@ -9376,7 +9376,7 @@
       "tag": "SwitchTargetToDamager",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1135,
+      "line": 1137,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SwitchTargetToDamager"
@@ -9386,7 +9386,7 @@
       "tag": "BroadcastDamagerTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1136,
+      "line": 1138,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BroadcastDamagerTarget"
@@ -9396,7 +9396,7 @@
       "tag": "BroadcastSendCode",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1137,
+      "line": 1139,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "BroadcastSendCode"
@@ -9406,7 +9406,7 @@
       "tag": "SwitchToBehavior",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1138,
+      "line": 1140,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SwitchToBehavior"
@@ -9416,7 +9416,7 @@
       "tag": "NewBehavior",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1139,
+      "line": 1141,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "NewBehavior"
@@ -9426,7 +9426,7 @@
       "tag": "PreserveSettingsOnBehaviorSwitch",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1140,
+      "line": 1142,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PreserveSettingsOnBehaviorSwitch"
@@ -9436,7 +9436,7 @@
       "tag": "PreserveTriggersOnBehaviorSwitch",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1141,
+      "line": 1143,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PreserveTriggersOnBehaviorSwitch"
@@ -9446,7 +9446,7 @@
       "tag": "PreserveTargetDataOnBehaviorSwitch",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1142,
+      "line": 1144,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PreserveTargetDataOnBehaviorSwitch"
@@ -9456,7 +9456,7 @@
       "tag": "RefreshTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1143,
+      "line": 1145,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RefreshTarget"
@@ -9466,7 +9466,7 @@
       "tag": "SwitchTargetProfile",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1144,
+      "line": 1146,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SwitchTargetProfile"
@@ -9476,7 +9476,7 @@
       "tag": "NewTargetProfile",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1145,
+      "line": 1147,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "NewTargetProfile"
@@ -9486,7 +9486,7 @@
       "tag": "TriggerTimerBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1146,
+      "line": 1148,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TriggerTimerBlocks"
@@ -9496,7 +9496,7 @@
       "tag": "TimerBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1147,
+      "line": 1149,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9505,7 +9505,7 @@
       "tag": "ChangeReputationWithPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1148,
+      "line": 1150,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeReputationWithPlayers"
@@ -9515,7 +9515,7 @@
       "tag": "ReputationChangeRadius",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1149,
+      "line": 1151,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "ReputationChangeRadius"
@@ -9525,7 +9525,7 @@
       "tag": "ReputationChangeFactions",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1150,
+      "line": 1152,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9534,7 +9534,7 @@
       "tag": "ReputationPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1151,
+      "line": 1153,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9543,7 +9543,7 @@
       "tag": "ReputationChangeAmount",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1152,
+      "line": 1154,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -9552,7 +9552,7 @@
       "tag": "ChangeReputationBetweenFactions",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1153,
+      "line": 1155,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeReputationBetweenFactions"
@@ -9562,7 +9562,7 @@
       "tag": "ChangeReputationPropagatesToPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1154,
+      "line": 1156,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeReputationPropagatesToPlayers"
@@ -9572,7 +9572,7 @@
       "tag": "ChangeReputationFactionsFrom",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1155,
+      "line": 1157,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9581,7 +9581,7 @@
       "tag": "ChangeReputationFactionsTo",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1156,
+      "line": 1158,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9590,7 +9590,7 @@
       "tag": "ChangeReputationFactionsAmounts",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1157,
+      "line": 1159,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -9599,7 +9599,7 @@
       "tag": "ChangeReputationFactionsTargets",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1158,
+      "line": 1160,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -9608,7 +9608,7 @@
       "tag": "ChangeAttackersFactionAccount",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1159,
+      "line": 1161,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAttackersFactionAccount"
@@ -9618,7 +9618,7 @@
       "tag": "ChangeAttackersFactionAccountByAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1160,
+      "line": 1162,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ChangeAttackersFactionAccountByAmount"
@@ -9628,7 +9628,7 @@
       "tag": "UseRandomNameGenerator",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1161,
+      "line": 1163,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseRandomNameGenerator"
@@ -9638,7 +9638,7 @@
       "tag": "ActivateAssertiveAntennas",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1162,
+      "line": 1164,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ActivateAssertiveAntennas"
@@ -9648,7 +9648,7 @@
       "tag": "ChangeAntennaOwnership",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1163,
+      "line": 1165,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAntennaOwnership"
@@ -9658,7 +9658,7 @@
       "tag": "AntennaFactionOwner",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1164,
+      "line": 1166,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "AntennaFactionOwner"
@@ -9668,7 +9668,7 @@
       "tag": "ChangeAntennaHudText",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1165,
+      "line": 1167,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAntennaHudText"
@@ -9678,7 +9678,7 @@
       "tag": "AntennaHudText",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1166,
+      "line": 1168,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "AntennaHudText"
@@ -9688,7 +9688,7 @@
       "tag": "AppendAntennaHudText",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1167,
+      "line": 1169,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AppendAntennaHudText"
@@ -9698,7 +9698,7 @@
       "tag": "AntennaHudTextSuffix",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1168,
+      "line": 1170,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "AntennaHudTextSuffix"
@@ -9708,7 +9708,7 @@
       "tag": "SetAntennaThoughtBubble",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1169,
+      "line": 1171,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetAntennaThoughtBubble"
@@ -9718,7 +9718,7 @@
       "tag": "SetAntennaThoughtBubbleName",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1170,
+      "line": 1172,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "SetAntennaThoughtBubbleName"
@@ -9728,7 +9728,7 @@
       "tag": "ClearAntennaThoughtBubble",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1171,
+      "line": 1173,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ClearAntennaThoughtBubble"
@@ -9738,7 +9738,7 @@
       "tag": "StartAntennaThoughtBubblePercentage",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1172,
+      "line": 1174,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "StartAntennaThoughtBubblePercentage"
@@ -9748,7 +9748,7 @@
       "tag": "StartAntennaThoughtBubblePercentageValue",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1173,
+      "line": 1175,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "StartAntennaThoughtBubblePercentageValue"
@@ -9758,7 +9758,7 @@
       "tag": "IncreaseAntennaThoughtBubblePercentage",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1174,
+      "line": 1176,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IncreaseAntennaThoughtBubblePercentage"
@@ -9768,7 +9768,7 @@
       "tag": "IncreaseAntennaThoughtBubblePercentageAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1175,
+      "line": 1177,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "IncreaseAntennaThoughtBubblePercentageAmount"
@@ -9778,7 +9778,7 @@
       "tag": "DecreaseAntennaThoughtBubblePercentage",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1176,
+      "line": 1178,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IncreaseAntennaThoughtBubblePercentage"
@@ -9788,7 +9788,7 @@
       "tag": "DecreaseAntennaThoughtBubblePercentageAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1177,
+      "line": 1179,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "DecreaseAntennaThoughtBubblePercentageAmount"
@@ -9798,7 +9798,7 @@
       "tag": "EndAntennaThoughtBubblePercentage",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1178,
+      "line": 1180,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EndAntennaThoughtBubblePercentage"
@@ -9808,7 +9808,7 @@
       "tag": "CreateKnownPlayerArea",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1179,
+      "line": 1181,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CreateKnownPlayerArea"
@@ -9818,7 +9818,7 @@
       "tag": "KnownPlayerAreaRadius",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1180,
+      "line": 1182,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "KnownPlayerAreaRadius"
@@ -9828,7 +9828,7 @@
       "tag": "KnownPlayerAreaTimer",
       "type": "TagIntOrDayCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1181,
+      "line": 1183,
       "parser": "TagIntOrDayCheck",
       "repeatable": false,
       "field": "KnownPlayerAreaTimer"
@@ -9838,7 +9838,7 @@
       "tag": "KnownPlayerAreaMaxSpawns",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1182,
+      "line": 1184,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "KnownPlayerAreaMaxSpawns"
@@ -9848,7 +9848,7 @@
       "tag": "KnownPlayerAreaMinThreatForAvoidingAbandonment",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1183,
+      "line": 1185,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "KnownPlayerAreaMinThreatForAvoidingAbandonment"
@@ -9858,7 +9858,7 @@
       "tag": "DamageToolAttacker",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1184,
+      "line": 1186,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DamageToolAttacker"
@@ -9868,7 +9868,7 @@
       "tag": "DamageToolAttackerAmount",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1185,
+      "line": 1187,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "DamageToolAttackerAmount"
@@ -9878,7 +9878,7 @@
       "tag": "DamageToolAttackerParticle",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1186,
+      "line": 1188,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DamageToolAttackerParticle"
@@ -9888,7 +9888,7 @@
       "tag": "DamageToolAttackerSound",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1187,
+      "line": 1189,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DamageToolAttackerSound"
@@ -9898,7 +9898,7 @@
       "tag": "PlayParticleEffectAtRemote",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1188,
+      "line": 1190,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayParticleEffectAtRemote"
@@ -9908,7 +9908,7 @@
       "tag": "ParticleEffectId",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1189,
+      "line": 1191,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ParticleEffectId"
@@ -9918,7 +9918,7 @@
       "tag": "ParticleEffectOffset",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1190,
+      "line": 1192,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ParticleEffectOffset"
@@ -9928,7 +9928,7 @@
       "tag": "ParticleEffectScale",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1191,
+      "line": 1193,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "ParticleEffectScale"
@@ -9938,7 +9938,7 @@
       "tag": "ParticleEffectMaxTime",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1192,
+      "line": 1194,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "ParticleEffectMaxTime"
@@ -9948,7 +9948,7 @@
       "tag": "ParticleEffectColor",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1193,
+      "line": 1195,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ParticleEffectColor"
@@ -9958,7 +9958,7 @@
       "tag": "SetBooleansTrue",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1194,
+      "line": 1196,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9967,7 +9967,7 @@
       "tag": "SetBooleansFalse",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1195,
+      "line": 1197,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9976,7 +9976,7 @@
       "tag": "IncreaseCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1196,
+      "line": 1198,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9985,7 +9985,7 @@
       "tag": "DecreaseCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1197,
+      "line": 1199,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -9994,7 +9994,7 @@
       "tag": "ResetCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1198,
+      "line": 1200,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10003,7 +10003,7 @@
       "tag": "SetSandboxBooleansTrue",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1199,
+      "line": 1201,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10012,7 +10012,7 @@
       "tag": "SetSandboxBooleansFalse",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1200,
+      "line": 1202,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10021,7 +10021,7 @@
       "tag": "IncreaseSandboxCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1201,
+      "line": 1203,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10030,7 +10030,7 @@
       "tag": "DecreaseSandboxCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1202,
+      "line": 1204,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10039,7 +10039,7 @@
       "tag": "IncreaseSandboxCountersAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1203,
+      "line": 1205,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "IncreaseSandboxCountersAmount"
@@ -10049,7 +10049,7 @@
       "tag": "DecreaseSandboxCountersAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1204,
+      "line": 1206,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "DecreaseSandboxCountersAmount"
@@ -10059,7 +10059,7 @@
       "tag": "IncreaseCountersAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1205,
+      "line": 1207,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "IncreaseCountersAmount"
@@ -10069,7 +10069,7 @@
       "tag": "DecreaseCountersAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1206,
+      "line": 1208,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "DecreaseCountersAmount"
@@ -10079,7 +10079,7 @@
       "tag": "IncreaseCountersUseAmountVariable",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1208,
+      "line": 1210,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IncreaseCountersUseAmountVariable"
@@ -10089,7 +10089,7 @@
       "tag": "DecreaseCountersUseAmountVariable",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1209,
+      "line": 1211,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DecreaseCountersUseAmountVariable"
@@ -10099,7 +10099,7 @@
       "tag": "IncreaseCountersAmountVariable",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1210,
+      "line": 1212,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "IncreaseCountersAmountVariable"
@@ -10109,7 +10109,7 @@
       "tag": "DecreaseCountersAmountVariable",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1211,
+      "line": 1213,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DecreaseCountersAmountVariable"
@@ -10119,7 +10119,7 @@
       "tag": "IncreaseCountersUseCommandScore",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1212,
+      "line": 1214,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IncreaseCountersUseCommandScore"
@@ -10129,7 +10129,7 @@
       "tag": "DecreaseCountersUseCommandScore",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1213,
+      "line": 1215,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DecreaseCountersUseCommandScore"
@@ -10139,7 +10139,7 @@
       "tag": "ResetSandboxCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1216,
+      "line": 1218,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10148,7 +10148,7 @@
       "tag": "ChangeAttackerReputation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1217,
+      "line": 1219,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAttackerReputation"
@@ -10158,7 +10158,7 @@
       "tag": "ChangeAttackerReputationFaction",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1218,
+      "line": 1220,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10167,7 +10167,7 @@
       "tag": "ChangeAttackerReputationAmount",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1219,
+      "line": 1221,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -10176,7 +10176,7 @@
       "tag": "ReputationChangesForAllAttackPlayerFactionMembers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1220,
+      "line": 1222,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ReputationChangesForAllAttackPlayerFactionMembers"
@@ -10186,7 +10186,7 @@
       "tag": "ChangeTargetProfile",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1221,
+      "line": 1223,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeTargetProfile"
@@ -10196,7 +10196,7 @@
       "tag": "NewTargetProfileId",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1222,
+      "line": 1224,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "NewTargetProfileId"
@@ -10206,7 +10206,7 @@
       "tag": "ChangeBlockNames",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1223,
+      "line": 1225,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeBlockNames"
@@ -10216,7 +10216,7 @@
       "tag": "ChangeBlockNamesFrom",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1224,
+      "line": 1226,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10225,7 +10225,7 @@
       "tag": "ChangeBlockNamesTo",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1225,
+      "line": 1227,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10234,7 +10234,7 @@
       "tag": "ChangeAntennaRanges",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1226,
+      "line": 1228,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAntennaRanges"
@@ -10244,7 +10244,7 @@
       "tag": "AntennaNamesForRangeChange",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1227,
+      "line": 1229,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10253,7 +10253,7 @@
       "tag": "AntennaRangeChangeType",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1228,
+      "line": 1230,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "AntennaRangeChangeType"
@@ -10263,7 +10263,7 @@
       "tag": "AntennaRangeChangeAmount",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1229,
+      "line": 1231,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "AntennaRangeChangeAmount"
@@ -10273,7 +10273,7 @@
       "tag": "ForceDespawn",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1230,
+      "line": 1232,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ForceDespawn"
@@ -10283,7 +10283,7 @@
       "tag": "TryToDespawnThisGridOnly",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1231,
+      "line": 1233,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TryToDespawnThisGridOnly"
@@ -10293,7 +10293,7 @@
       "tag": "ResetCooldownTimeOfTriggers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1232,
+      "line": 1234,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ResetCooldownTimeOfTriggers"
@@ -10303,7 +10303,7 @@
       "tag": "ResetTriggerCooldownNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1233,
+      "line": 1235,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10312,7 +10312,7 @@
       "tag": "ResetTriggerCooldownTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1234,
+      "line": 1236,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10321,7 +10321,7 @@
       "tag": "BroadcastGenericCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1235,
+      "line": 1237,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BroadcastGenericCommand"
@@ -10331,7 +10331,7 @@
       "tag": "BehaviorSpecificEventA",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1236,
+      "line": 1238,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BehaviorSpecificEventA"
@@ -10341,7 +10341,7 @@
       "tag": "ChangeInertiaDampeners",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1237,
+      "line": 1239,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeInertiaDampeners"
@@ -10351,7 +10351,7 @@
       "tag": "InertiaDampenersEnable",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1238,
+      "line": 1240,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "InertiaDampenersEnable"
@@ -10361,7 +10361,7 @@
       "tag": "EnableTriggers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1239,
+      "line": 1241,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EnableTriggers"
@@ -10371,7 +10371,7 @@
       "tag": "EnableTriggerNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1240,
+      "line": 1242,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10380,7 +10380,7 @@
       "tag": "EnableTriggerIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1241,
+      "line": 1243,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10389,7 +10389,7 @@
       "tag": "EnableTriggerTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1242,
+      "line": 1244,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10398,7 +10398,7 @@
       "tag": "DisableTriggers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1243,
+      "line": 1245,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DisableTriggers"
@@ -10408,7 +10408,7 @@
       "tag": "DisableTriggerNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1244,
+      "line": 1246,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10417,7 +10417,7 @@
       "tag": "DisableTriggerIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1245,
+      "line": 1247,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10426,7 +10426,7 @@
       "tag": "DisableTriggerTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1246,
+      "line": 1248,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10435,7 +10435,7 @@
       "tag": "StaggerWarheadDetonation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1247,
+      "line": 1249,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "StaggerWarheadDetonation"
@@ -10445,7 +10445,7 @@
       "tag": "ChangeRotationDirection",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1248,
+      "line": 1250,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeRotationDirection"
@@ -10455,7 +10455,7 @@
       "tag": "RotationDirection",
       "type": "Direction enum",
       "file": "ActionReferenceProfile.cs",
-      "line": 1249,
+      "line": 1251,
       "parser": "TagDirectionEnumCheck",
       "repeatable": false,
       "field": "RotationDirection"
@@ -10465,7 +10465,7 @@
       "tag": "GenerateExplosion",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1250,
+      "line": 1252,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "GenerateExplosion"
@@ -10475,7 +10475,7 @@
       "tag": "ExplosionOffsetFromRemote",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1251,
+      "line": 1253,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ExplosionOffsetFromRemote"
@@ -10485,7 +10485,7 @@
       "tag": "ExplosionRange",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1252,
+      "line": 1254,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ExplosionRange"
@@ -10495,7 +10495,7 @@
       "tag": "ExplosionDamage",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1253,
+      "line": 1255,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ExplosionDamage"
@@ -10505,7 +10505,7 @@
       "tag": "ExplosionIgnoresVoxels",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1254,
+      "line": 1256,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ExplosionIgnoresVoxels"
@@ -10515,7 +10515,7 @@
       "tag": "GridEditable",
       "type": "TagCheckEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1255,
+      "line": 1257,
       "parser": "TagCheckEnumCheck",
       "repeatable": false,
       "field": "GridEditable"
@@ -10525,7 +10525,7 @@
       "tag": "SubGridsEditable",
       "type": "TagCheckEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1256,
+      "line": 1258,
       "parser": "TagCheckEnumCheck",
       "repeatable": false,
       "field": "SubGridsEditable"
@@ -10535,7 +10535,7 @@
       "tag": "GridDestructible",
       "type": "TagCheckEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1257,
+      "line": 1259,
       "parser": "TagCheckEnumCheck",
       "repeatable": false,
       "field": "GridDestructible"
@@ -10545,7 +10545,7 @@
       "tag": "SubGridsDestructible",
       "type": "TagCheckEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1258,
+      "line": 1260,
       "parser": "TagCheckEnumCheck",
       "repeatable": false,
       "field": "SubGridsDestructible"
@@ -10555,7 +10555,7 @@
       "tag": "RecolorGrid",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1259,
+      "line": 1261,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RecolorGrid"
@@ -10565,7 +10565,7 @@
       "tag": "RecolorSubGrids",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1260,
+      "line": 1262,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RecolorSubGrids"
@@ -10575,7 +10575,7 @@
       "tag": "OldBlockColors",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1261,
+      "line": 1263,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -10584,7 +10584,7 @@
       "tag": "OldBlockSkins",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1262,
+      "line": 1264,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10593,7 +10593,7 @@
       "tag": "NewBlockColors",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1263,
+      "line": 1265,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -10602,7 +10602,7 @@
       "tag": "NewBlockSkins",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1264,
+      "line": 1266,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10611,7 +10611,7 @@
       "tag": "ChangeGridOwnership",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1265,
+      "line": 1267,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeGridOwnership"
@@ -10621,7 +10621,7 @@
       "tag": "ChangeBlockOwnership",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1266,
+      "line": 1268,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeBlockOwnership"
@@ -10631,7 +10631,7 @@
       "tag": "OwnershipBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1267,
+      "line": 1269,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10640,7 +10640,7 @@
       "tag": "OwnershipBlockFactions",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1268,
+      "line": 1270,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10649,7 +10649,7 @@
       "tag": "ChangeBlockDamageMultipliers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1269,
+      "line": 1271,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeBlockDamageMultipliers"
@@ -10659,7 +10659,7 @@
       "tag": "DamageMultiplierBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1270,
+      "line": 1272,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10668,7 +10668,7 @@
       "tag": "DamageMultiplierValues",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1271,
+      "line": 1273,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -10677,7 +10677,7 @@
       "tag": "RazeBlocksWithNames",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1272,
+      "line": 1274,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RazeBlocksWithNames"
@@ -10687,7 +10687,7 @@
       "tag": "RazeBlocksNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1273,
+      "line": 1275,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10696,7 +10696,7 @@
       "tag": "RazeBlocksOfType",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1274,
+      "line": 1276,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RazeBlocksOfType"
@@ -10706,7 +10706,7 @@
       "tag": "RazeBlocksTypes",
       "type": "TagMyDefIdCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1275,
+      "line": 1277,
       "parser": "TagMyDefIdCheck",
       "repeatable": true
     },
@@ -10715,7 +10715,7 @@
       "tag": "ManuallyActivateTrigger",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1276,
+      "line": 1278,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ManuallyActivateTrigger"
@@ -10725,7 +10725,7 @@
       "tag": "ManuallyActivatedTriggerNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1277,
+      "line": 1279,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10734,7 +10734,7 @@
       "tag": "ManuallyActivatedTriggerTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1278,
+      "line": 1280,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10743,7 +10743,7 @@
       "tag": "SendCommandWithoutAntenna",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1279,
+      "line": 1281,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SendCommandWithoutAntenna"
@@ -10753,7 +10753,7 @@
       "tag": "SendCommandWithoutAntennaRadius",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1280,
+      "line": 1282,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "SendCommandWithoutAntennaRadius"
@@ -10763,7 +10763,7 @@
       "tag": "RemoveKnownPlayerArea",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1281,
+      "line": 1283,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveKnownPlayerArea"
@@ -10773,7 +10773,7 @@
       "tag": "RemoveAllKnownPlayerAreas",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1282,
+      "line": 1284,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveAllKnownPlayerAreas"
@@ -10783,7 +10783,7 @@
       "tag": "Chance",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1283,
+      "line": 1285,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "Chance"
@@ -10793,7 +10793,7 @@
       "tag": "EnableBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1284,
+      "line": 1286,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EnableBlocks"
@@ -10803,7 +10803,7 @@
       "tag": "EnableBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1285,
+      "line": 1287,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10812,7 +10812,7 @@
       "tag": "EnableBlockStates",
       "type": "TagSwitchEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1286,
+      "line": 1288,
       "parser": "TagSwitchEnumCheck",
       "repeatable": true
     },
@@ -10821,7 +10821,7 @@
       "tag": "HighlightBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1287,
+      "line": 1289,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HighlightBlocks"
@@ -10831,7 +10831,7 @@
       "tag": "HighlightBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1288,
+      "line": 1290,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10840,7 +10840,7 @@
       "tag": "HighlightBlockModes",
       "type": "TagBoolListCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1289,
+      "line": 1291,
       "parser": "TagBoolListCheck",
       "repeatable": true
     },
@@ -10849,7 +10849,7 @@
       "tag": "ChangeAutopilotProfile",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1290,
+      "line": 1292,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeAutopilotProfile"
@@ -10859,7 +10859,7 @@
       "tag": "AutopilotProfile",
       "type": "TagAutoPilotProfileModeCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1291,
+      "line": 1293,
       "parser": "TagAutoPilotProfileModeCheck",
       "repeatable": false,
       "field": "AutopilotProfile"
@@ -10869,7 +10869,7 @@
       "tag": "Ramming",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1292,
+      "line": 1294,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "Ramming"
@@ -10879,7 +10879,7 @@
       "tag": "CreateRandomLightning",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1293,
+      "line": 1295,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CreateRandomLightning"
@@ -10889,7 +10889,7 @@
       "tag": "CreateLightningAtAttacker",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1294,
+      "line": 1296,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CreateLightningAtAttacker"
@@ -10899,7 +10899,7 @@
       "tag": "LightningDamage",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1295,
+      "line": 1297,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "LightningDamage"
@@ -10909,7 +10909,7 @@
       "tag": "LightningExplosionRadius",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1296,
+      "line": 1298,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "LightningExplosionRadius"
@@ -10919,7 +10919,7 @@
       "tag": "LightningColor",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1297,
+      "line": 1299,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "LightningColor"
@@ -10929,7 +10929,7 @@
       "tag": "LightningMinDistance",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1298,
+      "line": 1300,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "LightningMinDistance"
@@ -10939,7 +10939,7 @@
       "tag": "LightningMaxDistance",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1299,
+      "line": 1301,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "LightningMaxDistance"
@@ -10949,7 +10949,7 @@
       "tag": "CreateLightningAtTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1300,
+      "line": 1302,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CreateLightningAtTarget"
@@ -10959,7 +10959,7 @@
       "tag": "SelfDestructTimerPadding",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1301,
+      "line": 1303,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "SelfDestructTimerPadding"
@@ -10969,7 +10969,7 @@
       "tag": "SelfDestructTimeBetweenBlasts",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1302,
+      "line": 1304,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "SelfDestructTimeBetweenBlasts"
@@ -10979,7 +10979,7 @@
       "tag": "SetCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1303,
+      "line": 1305,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10988,7 +10988,7 @@
       "tag": "SetSandboxCounters",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1304,
+      "line": 1306,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -10997,7 +10997,7 @@
       "tag": "SetCountersValues",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1305,
+      "line": 1307,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -11006,7 +11006,7 @@
       "tag": "SetCountersUseAmountVariable",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1306,
+      "line": 1308,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetCountersUseAmountVariable"
@@ -11016,7 +11016,7 @@
       "tag": "SetCountersAmountVariable",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1307,
+      "line": 1309,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "SetCountersAmountVariable"
@@ -11026,7 +11026,7 @@
       "tag": "SetSandboxCountersValues",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1308,
+      "line": 1310,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -11035,7 +11035,7 @@
       "tag": "SetCustomStrings",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1309,
+      "line": 1311,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetCustomStrings"
@@ -11045,7 +11045,7 @@
       "tag": "CustomStrings",
       "type": "TagStringDictCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1310,
+      "line": 1312,
       "parser": "TagStringDictCheck",
       "repeatable": true
     },
@@ -11054,7 +11054,7 @@
       "tag": "SetSandboxStrings",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1311,
+      "line": 1313,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetSandboxStrings"
@@ -11064,7 +11064,7 @@
       "tag": "SandboxStrings",
       "type": "TagStringDictCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1312,
+      "line": 1314,
       "parser": "TagStringDictCheck",
       "repeatable": true
     },
@@ -11073,7 +11073,7 @@
       "tag": "SetCustomVector3Ds",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1313,
+      "line": 1315,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetCustomVector3Ds"
@@ -11083,7 +11083,7 @@
       "tag": "CustomVector3Ds",
       "type": "TagStringDictVector3DCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1314,
+      "line": 1316,
       "parser": "TagStringDictVector3DCheck",
       "repeatable": true
     },
@@ -11092,7 +11092,7 @@
       "tag": "CustomVector3DsFromVariable",
       "type": "TagStringDictCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1315,
+      "line": 1317,
       "parser": "TagStringDictCheck",
       "repeatable": true
     },
@@ -11101,7 +11101,7 @@
       "tag": "SetCustomCountersVariables",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1316,
+      "line": 1318,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetCustomCountersVariables"
@@ -11111,7 +11111,7 @@
       "tag": "CustomCountersVariables",
       "type": "TagStringIntDictCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1317,
+      "line": 1319,
       "parser": "TagStringIntDictCheck",
       "repeatable": true
     },
@@ -11120,7 +11120,7 @@
       "tag": "InheritLastAttackerFromCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1318,
+      "line": 1320,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "InheritLastAttackerFromCommand"
@@ -11130,7 +11130,7 @@
       "tag": "ChangePlayerCredits",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1319,
+      "line": 1321,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangePlayerCredits"
@@ -11140,7 +11140,7 @@
       "tag": "ChangePlayerCreditsAmount",
       "type": "TagLongCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1320,
+      "line": 1322,
       "parser": "TagLongCheck",
       "repeatable": false,
       "field": "ChangePlayerCreditsAmount"
@@ -11150,7 +11150,7 @@
       "tag": "ChangePlayerCreditsAmountCounter",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1321,
+      "line": 1323,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ChangePlayerCreditsAmountCounter"
@@ -11160,7 +11160,7 @@
       "tag": "ChangePlayerCreditsIncludeSavedPlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1322,
+      "line": 1324,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangePlayerCreditsIncludeSavedPlayerIdentity"
@@ -11170,7 +11170,7 @@
       "tag": "ChangePlayerCreditsPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1323,
+      "line": 1325,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11179,7 +11179,7 @@
       "tag": "ChangePlayerCreditsOverridePositionInPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1324,
+      "line": 1326,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangePlayerCreditsOverridePositionInPlayerCondition"
@@ -11189,7 +11189,7 @@
       "tag": "ChangeNpcFactionCredits",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1325,
+      "line": 1327,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeNpcFactionCredits"
@@ -11199,7 +11199,7 @@
       "tag": "ChangeNpcFactionCreditsAmount",
       "type": "TagLongCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1326,
+      "line": 1328,
       "parser": "TagLongCheck",
       "repeatable": false,
       "field": "ChangeNpcFactionCreditsAmount"
@@ -11209,7 +11209,7 @@
       "tag": "ChangeNpcFactionCreditsTag",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1327,
+      "line": 1329,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ChangeNpcFactionCreditsTag"
@@ -11219,7 +11219,7 @@
       "tag": "ChangeNpcFactionCreditsAmountCounter",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1328,
+      "line": 1330,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ChangeNpcFactionCreditsAmountCounter"
@@ -11229,7 +11229,7 @@
       "tag": "BuildProjectedBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1329,
+      "line": 1331,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BuildProjectedBlocks"
@@ -11239,7 +11239,7 @@
       "tag": "RepairBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1330,
+      "line": 1332,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RepairBlocks"
@@ -11249,7 +11249,7 @@
       "tag": "MaxBlocksToRepair",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1331,
+      "line": 1333,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxBlocksToRepair"
@@ -11259,7 +11259,7 @@
       "tag": "RepairBlocksIncludeSubgrids",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1332,
+      "line": 1334,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RepairBlocksIncludeSubgrids"
@@ -11269,7 +11269,7 @@
       "tag": "MaxProjectedBlocksToBuild",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1333,
+      "line": 1335,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "MaxProjectedBlocksToBuild"
@@ -11279,7 +11279,7 @@
       "tag": "ForceManualTriggerActivation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1334,
+      "line": 1336,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ForceManualTriggerActivation"
@@ -11289,7 +11289,7 @@
       "tag": "OverwriteAutopilotProfile",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1335,
+      "line": 1337,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "OverwriteAutopilotProfile"
@@ -11299,7 +11299,7 @@
       "tag": "OverwriteAutopilotMode",
       "type": "TagAutoPilotProfileModeCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1336,
+      "line": 1338,
       "parser": "TagAutoPilotProfileModeCheck",
       "repeatable": false,
       "field": "OverwriteAutopilotMode"
@@ -11309,7 +11309,7 @@
       "tag": "OverwriteAutopilotId",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1337,
+      "line": 1339,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "OverwriteAutopilotId"
@@ -11319,7 +11319,7 @@
       "tag": "BroadcastCommandProfiles",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1338,
+      "line": 1340,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "BroadcastCommandProfiles"
@@ -11329,7 +11329,7 @@
       "tag": "CommandProfileIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1339,
+      "line": 1341,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11338,7 +11338,7 @@
       "tag": "AddWaypointFromCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1340,
+      "line": 1342,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddWaypointFromCommand"
@@ -11348,7 +11348,7 @@
       "tag": "AddCustomCountersVariablesFromCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1341,
+      "line": 1343,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddCustomCountersVariablesFromCommand"
@@ -11358,7 +11358,7 @@
       "tag": "AddCustomStringsFromCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1342,
+      "line": 1344,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddCustomStringsFromCommand"
@@ -11368,7 +11368,7 @@
       "tag": "RecalculateDespawnCoords",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1343,
+      "line": 1345,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RecalculateDespawnCoords"
@@ -11378,7 +11378,7 @@
       "tag": "AddDatapadsToSeats",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1344,
+      "line": 1346,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddDatapadsToSeats"
@@ -11388,7 +11388,7 @@
       "tag": "DatapadNamesToAdd",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1345,
+      "line": 1347,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11397,7 +11397,7 @@
       "tag": "DatapadCountToAdd",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1346,
+      "line": 1348,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "DatapadCountToAdd"
@@ -11407,7 +11407,7 @@
       "tag": "ToggleBlocksOfType",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1347,
+      "line": 1349,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ToggleBlocksOfType"
@@ -11417,7 +11417,7 @@
       "tag": "BlockTypesToToggle",
       "type": "TagMyDefIdCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1348,
+      "line": 1350,
       "parser": "TagMyDefIdCheck",
       "repeatable": true
     },
@@ -11426,7 +11426,7 @@
       "tag": "BlockTypeToggles",
       "type": "TagSwitchEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1349,
+      "line": 1351,
       "parser": "TagSwitchEnumCheck",
       "repeatable": true
     },
@@ -11435,7 +11435,7 @@
       "tag": "ClearAllWaypoints",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1350,
+      "line": 1352,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ClearAllWaypoints"
@@ -11445,7 +11445,7 @@
       "tag": "AddWaypoints",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1351,
+      "line": 1353,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddWaypoints"
@@ -11455,7 +11455,7 @@
       "tag": "WaypointsToAdd",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1352,
+      "line": 1354,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11464,7 +11464,7 @@
       "tag": "CancelWaitingAtWaypoint",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1353,
+      "line": 1355,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CancelWaitingAtWaypoint"
@@ -11474,7 +11474,7 @@
       "tag": "SwitchToNextWaypoint",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1354,
+      "line": 1356,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SwitchToNextWaypoint"
@@ -11484,7 +11484,7 @@
       "tag": "HeavyYaw",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1355,
+      "line": 1357,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "HeavyYaw"
@@ -11494,7 +11494,7 @@
       "tag": "StopAllRotation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1356,
+      "line": 1358,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "StopAllRotation"
@@ -11504,7 +11504,7 @@
       "tag": "StopAllThrust",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1357,
+      "line": 1359,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "StopAllThrust"
@@ -11514,7 +11514,7 @@
       "tag": "RandomGyroRotation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1358,
+      "line": 1360,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RandomGyroRotation"
@@ -11524,7 +11524,7 @@
       "tag": "RandomThrustDirection",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1359,
+      "line": 1361,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RandomThrustDirection"
@@ -11534,7 +11534,7 @@
       "tag": "ParentGridNameRequirement",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1360,
+      "line": 1362,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ParentGridNameRequirement"
@@ -11544,7 +11544,7 @@
       "tag": "ChangeZoneAtPosition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1361,
+      "line": 1363,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeZoneAtPosition"
@@ -11554,7 +11554,7 @@
       "tag": "ChangeZoneOnlyByName",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1362,
+      "line": 1364,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeZoneOnlyByName"
@@ -11564,7 +11564,7 @@
       "tag": "ZoneName",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1363,
+      "line": 1365,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ZoneName"
@@ -11574,7 +11574,7 @@
       "tag": "ZoneToggleActive",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1364,
+      "line": 1366,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneToggleActive"
@@ -11584,7 +11584,7 @@
       "tag": "ZoneToggleActiveMode",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1365,
+      "line": 1367,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneToggleActiveMode"
@@ -11594,7 +11594,7 @@
       "tag": "ZoneToggleActiveAtPosition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1366,
+      "line": 1368,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneToggleActiveAtPosition"
@@ -11604,7 +11604,7 @@
       "tag": "ZoneToggleActiveAtPositionMode",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1367,
+      "line": 1369,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneToggleActiveAtPositionMode"
@@ -11614,7 +11614,7 @@
       "tag": "ZoneRadiusChangeType",
       "type": "ModifierEnum (None, Add, Multiply, ...)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1368,
+      "line": 1370,
       "parser": "TagModifierEnumCheck",
       "repeatable": false,
       "field": "ZoneRadiusChangeType"
@@ -11624,7 +11624,7 @@
       "tag": "ZoneRadiusChangeAmount",
       "type": "double",
       "file": "ActionReferenceProfile.cs",
-      "line": 1369,
+      "line": 1371,
       "parser": "TagDoubleCheck",
       "repeatable": false,
       "field": "ZoneRadiusChangeAmount"
@@ -11634,7 +11634,7 @@
       "tag": "ZoneCustomCounterChange",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1370,
+      "line": 1372,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneCustomCounterChange"
@@ -11644,7 +11644,7 @@
       "tag": "ZoneCustomCounterChangeUseKPL",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1371,
+      "line": 1373,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneCustomCounterChangeUseKPL"
@@ -11654,7 +11654,7 @@
       "tag": "ZoneCustomCounterChangeType",
       "type": "ModifierEnum (None, Add, Multiply, ...)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1372,
+      "line": 1374,
       "parser": "TagModifierEnumCheck",
       "repeatable": true
     },
@@ -11663,7 +11663,7 @@
       "tag": "ZoneCustomCounterChangeName",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1373,
+      "line": 1375,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11672,7 +11672,7 @@
       "tag": "ZoneCustomCounterChangeAmount",
       "type": "TagLongCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1374,
+      "line": 1376,
       "parser": "TagLongCheck",
       "repeatable": true
     },
@@ -11681,7 +11681,7 @@
       "tag": "ZoneCustomBoolChange",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1375,
+      "line": 1377,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneCustomBoolChange"
@@ -11691,7 +11691,7 @@
       "tag": "ZoneCustomBoolChangeUseKPL",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1376,
+      "line": 1378,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ZoneCustomBoolChangeUseKPL"
@@ -11701,7 +11701,7 @@
       "tag": "ZoneCustomBoolChangeName",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1377,
+      "line": 1379,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11710,7 +11710,7 @@
       "tag": "ZoneCustomBoolChangeValue",
       "type": "TagBoolListCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1378,
+      "line": 1380,
       "parser": "TagBoolListCheck",
       "repeatable": true
     },
@@ -11719,7 +11719,7 @@
       "tag": "AddBotsToGrid",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1379,
+      "line": 1381,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddBotsToGrid"
@@ -11729,7 +11729,7 @@
       "tag": "BotCount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1380,
+      "line": 1382,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "BotCount"
@@ -11739,7 +11739,7 @@
       "tag": "BotTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1381,
+      "line": 1383,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11748,7 +11748,7 @@
       "tag": "BotSpawnProfileNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1382,
+      "line": 1384,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11757,7 +11757,16 @@
       "tag": "BotSpawnBlockOverrides",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1383,
+      "line": 1385,
+      "parser": "TagStringListCheck",
+      "repeatable": true
+    },
+    {
+      "profile": "RivalAI Action",
+      "tag": "BotSpawnBlockNameOverrides",
+      "type": "List<string> (comma-separated)",
+      "file": "ActionReferenceProfile.cs",
+      "line": 1386,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -11766,7 +11775,7 @@
       "tag": "BotSpawnPointOverrides",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1384,
+      "line": 1387,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -11775,7 +11784,7 @@
       "tag": "RemoveBotsFromGrid",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1385,
+      "line": 1388,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveBotsFromGrid"
@@ -11785,7 +11794,7 @@
       "tag": "EjectBotsFromSeats",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1386,
+      "line": 1389,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EjectBotsFromSeats"
@@ -11795,7 +11804,7 @@
       "tag": "OnlySpawnBotsInPressurizedRooms",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1387,
+      "line": 1390,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "OnlySpawnBotsInPressurizedRooms"
@@ -11805,7 +11814,7 @@
       "tag": "ChangeBehaviorSubclass",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1388,
+      "line": 1391,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeBehaviorSubclass"
@@ -11815,7 +11824,7 @@
       "tag": "NewBehaviorSubclass",
       "type": "TagBehaviorSubclassEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1389,
+      "line": 1392,
       "parser": "TagBehaviorSubclassEnumCheck",
       "repeatable": false,
       "field": "NewBehaviorSubclass"
@@ -11825,7 +11834,7 @@
       "tag": "SetWeaponsToMinRange",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1390,
+      "line": 1393,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetWeaponsToMinRange"
@@ -11835,7 +11844,7 @@
       "tag": "SetWeaponsToMaxRange",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1391,
+      "line": 1394,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetWeaponsToMaxRange"
@@ -11845,7 +11854,7 @@
       "tag": "EnableHighestRangeAntennas",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1392,
+      "line": 1395,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EnableHighestRangeAntennas"
@@ -11855,7 +11864,7 @@
       "tag": "DisableHighestRangeAntennas",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1393,
+      "line": 1396,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DisableHighestRangeAntennas"
@@ -11865,7 +11874,7 @@
       "tag": "AssignEscortFromCommand",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1394,
+      "line": 1397,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AssignEscortFromCommand"
@@ -11875,7 +11884,7 @@
       "tag": "LeaveEscortSlot",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1395,
+      "line": 1398,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LeaveEscortSlot"
@@ -11885,7 +11894,7 @@
       "tag": "UseCurrentPositionAsPatrolReference",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1396,
+      "line": 1399,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseCurrentPositionAsPatrolReference"
@@ -11895,7 +11904,7 @@
       "tag": "UseCommandWaypointAsPatrolReference",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1397,
+      "line": 1400,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseCommandWaypointAsPatrolReference"
@@ -11905,7 +11914,7 @@
       "tag": "UseWaypointAsPatrolReference",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1398,
+      "line": 1401,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseWaypointAsPatrolReference"
@@ -11915,7 +11924,7 @@
       "tag": "PatrolReferenceWaypoint",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1399,
+      "line": 1402,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PatrolReferenceWaypoint"
@@ -11925,7 +11934,7 @@
       "tag": "ClearCustomPatrolReference",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1400,
+      "line": 1403,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ClearCustomPatrolReference"
@@ -11935,7 +11944,7 @@
       "tag": "SetGridToStatic",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1401,
+      "line": 1404,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetGridToStatic"
@@ -11945,7 +11954,7 @@
       "tag": "SetGridToDynamic",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1402,
+      "line": 1405,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetGridToDynamic"
@@ -11955,7 +11964,7 @@
       "tag": "UseJetpackInhibitorEffect",
       "type": "TagBoolEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1403,
+      "line": 1406,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UseJetpackInhibitorEffect"
@@ -11965,7 +11974,7 @@
       "tag": "UseDrillInhibitorEffect",
       "type": "TagBoolEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1404,
+      "line": 1407,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UseDrillInhibitorEffect"
@@ -11975,7 +11984,7 @@
       "tag": "UseNanobotInhibitorEffect",
       "type": "TagBoolEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1405,
+      "line": 1408,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UseNanobotInhibitorEffect"
@@ -11985,7 +11994,7 @@
       "tag": "UseJumpInhibitorEffect",
       "type": "TagBoolEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1406,
+      "line": 1409,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UseJumpInhibitorEffect"
@@ -11995,7 +12004,7 @@
       "tag": "UsePlayerInhibitorEffect",
       "type": "TagBoolEnumCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1407,
+      "line": 1410,
       "parser": "TagBoolEnumCheck",
       "repeatable": false,
       "field": "UsePlayerInhibitorEffect"
@@ -12005,7 +12014,7 @@
       "tag": "ChangeTurretTargetingParameters",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1408,
+      "line": 1411,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeTurretTargetingParameters"
@@ -12015,7 +12024,7 @@
       "tag": "TurretTargetType",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1409,
+      "line": 1412,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "TurretTargetType"
@@ -12025,7 +12034,7 @@
       "tag": "TurretTypesForTargetChanges",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1410,
+      "line": 1413,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12034,7 +12043,7 @@
       "tag": "TurretSubtypesForTargetChange",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1411,
+      "line": 1414,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12043,7 +12052,7 @@
       "tag": "JumpToTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1412,
+      "line": 1415,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "JumpToTarget"
@@ -12053,7 +12062,7 @@
       "tag": "JumpToJumpedEntity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1413,
+      "line": 1416,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "JumpToJumpedEntity"
@@ -12063,7 +12072,7 @@
       "tag": "JumpedEntityMustBeTarget",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1414,
+      "line": 1417,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "JumpedEntityMustBeTarget"
@@ -12073,7 +12082,7 @@
       "tag": "JumpToWaypoint",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1415,
+      "line": 1418,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "JumpToWaypoint"
@@ -12083,7 +12092,7 @@
       "tag": "JumpWaypoint",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1416,
+      "line": 1419,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "JumpWaypoint"
@@ -12093,7 +12102,7 @@
       "tag": "SetGridCleanupExempt",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1417,
+      "line": 1420,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SetGridCleanupExempt"
@@ -12103,7 +12112,7 @@
       "tag": "GridCleanupExemptDuration",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1418,
+      "line": 1421,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "GridCleanupExemptDuration"
@@ -12113,7 +12122,7 @@
       "tag": "PlaySoundAtPosition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1419,
+      "line": 1422,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlaySoundAtPosition"
@@ -12123,7 +12132,7 @@
       "tag": "SoundAtPosition",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1420,
+      "line": 1423,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "SoundAtPosition"
@@ -12133,7 +12142,7 @@
       "tag": "SpawnPlanet",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1422,
+      "line": 1425,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SpawnPlanet"
@@ -12143,7 +12152,7 @@
       "tag": "PlanetName",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1423,
+      "line": 1426,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlanetName"
@@ -12153,7 +12162,7 @@
       "tag": "PlanetSize",
       "type": "float",
       "file": "ActionReferenceProfile.cs",
-      "line": 1424,
+      "line": 1427,
       "parser": "TagFloatCheck",
       "repeatable": false,
       "field": "PlanetSize"
@@ -12163,7 +12172,7 @@
       "tag": "PlanetIgnoreSafeLocation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1425,
+      "line": 1428,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlanetIgnoreSafeLocation"
@@ -12173,7 +12182,7 @@
       "tag": "PlanetWaypointProfile",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1426,
+      "line": 1429,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "PlanetWaypointProfile"
@@ -12183,7 +12192,7 @@
       "tag": "TemporaryPlanet",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1427,
+      "line": 1430,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TemporaryPlanet"
@@ -12193,7 +12202,7 @@
       "tag": "PlanetTimeLimit",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1428,
+      "line": 1431,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "PlanetTimeLimit"
@@ -12203,7 +12212,7 @@
       "tag": "AddCustomDataToBlocks",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1430,
+      "line": 1433,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddCustomDataToBlocks"
@@ -12213,7 +12222,7 @@
       "tag": "CustomDataBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1431,
+      "line": 1434,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12222,7 +12231,7 @@
       "tag": "CustomDataFiles",
       "type": "TagTextTemplateCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1432,
+      "line": 1435,
       "parser": "TagTextTemplateCheck",
       "repeatable": true
     },
@@ -12231,7 +12240,7 @@
       "tag": "ApplyContainerTypeToInventoryBlock",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1434,
+      "line": 1437,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ApplyContainerTypeToInventoryBlock"
@@ -12241,7 +12250,7 @@
       "tag": "ContainerTypeBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1435,
+      "line": 1438,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12250,7 +12259,7 @@
       "tag": "ContainerTypeSubtypeIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1436,
+      "line": 1439,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12259,7 +12268,7 @@
       "tag": "DebugMessage",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1438,
+      "line": 1441,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DebugMessage"
@@ -12269,7 +12278,7 @@
       "tag": "ApplyLcdChanges",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1440,
+      "line": 1443,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ApplyLcdChanges"
@@ -12279,7 +12288,7 @@
       "tag": "LcdTextTemplateFile",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1441,
+      "line": 1444,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LcdTextTemplateFile"
@@ -12289,7 +12298,7 @@
       "tag": "LcdBlockNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1442,
+      "line": 1445,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12298,7 +12307,7 @@
       "tag": "LcdTemplateIndexes",
       "type": "List<int> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1443,
+      "line": 1446,
       "parser": "TagIntListCheck",
       "repeatable": true
     },
@@ -12307,7 +12316,7 @@
       "tag": "AddResearchPoints",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1445,
+      "line": 1448,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddResearchPoints"
@@ -12317,7 +12326,7 @@
       "tag": "ResearchPointsAmount",
       "type": "int",
       "file": "ActionReferenceProfile.cs",
-      "line": 1446,
+      "line": 1449,
       "parser": "TagIntCheck",
       "repeatable": false,
       "field": "ResearchPointsAmount"
@@ -12327,7 +12336,7 @@
       "tag": "ApplyStoreProfiles",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1448,
+      "line": 1451,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ApplyStoreProfiles"
@@ -12337,7 +12346,7 @@
       "tag": "ClearStoreContentsFirst",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1449,
+      "line": 1452,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ClearStoreContentsFirst"
@@ -12347,7 +12356,7 @@
       "tag": "StoreBlocks",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1450,
+      "line": 1453,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12356,7 +12365,7 @@
       "tag": "StoreProfiles",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1451,
+      "line": 1454,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12365,7 +12374,7 @@
       "tag": "ApplyContractProfiles",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1453,
+      "line": 1456,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ApplyContractProfiles"
@@ -12375,7 +12384,7 @@
       "tag": "ClearContractContentsFirst",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1454,
+      "line": 1457,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ClearContractContentsFirst"
@@ -12385,7 +12394,7 @@
       "tag": "ContractBlocks",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1455,
+      "line": 1458,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12394,7 +12403,7 @@
       "tag": "ContractBlockProfiles",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1456,
+      "line": 1459,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12403,7 +12412,7 @@
       "tag": "ContractProfiles",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1457,
+      "line": 1460,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12412,7 +12421,7 @@
       "tag": "ContractBlockHostNpcGridNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1458,
+      "line": 1461,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12421,7 +12430,7 @@
       "tag": "IssueMissions",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1460,
+      "line": 1463,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IssueMissions"
@@ -12431,7 +12440,7 @@
       "tag": "IssueMissionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1461,
+      "line": 1464,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12440,7 +12449,7 @@
       "tag": "IssueMissionLocations",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1462,
+      "line": 1465,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -12449,7 +12458,7 @@
       "tag": "IssueMissionPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1463,
+      "line": 1466,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12458,7 +12467,7 @@
       "tag": "IssueMissionFactionTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1464,
+      "line": 1467,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12467,7 +12476,7 @@
       "tag": "IssueMissionOverridePositioninPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1465,
+      "line": 1468,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IssueMissionOverridePositioninPlayerCondition"
@@ -12477,7 +12486,7 @@
       "tag": "ActivateEvent",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1467,
+      "line": 1470,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ActivateEvent"
@@ -12487,7 +12496,7 @@
       "tag": "ActivateEventIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1468,
+      "line": 1471,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12496,7 +12505,7 @@
       "tag": "ActivateEventTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1469,
+      "line": 1472,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12505,7 +12514,7 @@
       "tag": "CreateSafeZone",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1471,
+      "line": 1474,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "CreateSafeZone"
@@ -12515,7 +12524,7 @@
       "tag": "SafeZoneProfile",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1472,
+      "line": 1475,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "SafeZoneProfile"
@@ -12525,7 +12534,7 @@
       "tag": "LinkSafeZoneToRemoteControl",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1473,
+      "line": 1476,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "LinkSafeZoneToRemoteControl"
@@ -12535,7 +12544,7 @@
       "tag": "SafeZonePositionGridCenter",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1474,
+      "line": 1477,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SafeZonePositionGridCenter"
@@ -12545,7 +12554,7 @@
       "tag": "SafeZonePositionTerrainSurface",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1475,
+      "line": 1478,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SafeZonePositionTerrainSurface"
@@ -12555,7 +12564,7 @@
       "tag": "IgnoreOtherSafeZonesDuringCreation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1476,
+      "line": 1479,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "IgnoreOtherSafeZonesDuringCreation"
@@ -12565,7 +12574,7 @@
       "tag": "SavePlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1478,
+      "line": 1481,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SavePlayerIdentity"
@@ -12575,7 +12584,7 @@
       "tag": "RemovePlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1479,
+      "line": 1482,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemovePlayerIdentity"
@@ -12585,7 +12594,7 @@
       "tag": "AddTagstoPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1481,
+      "line": 1484,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddTagsToPlayers"
@@ -12595,7 +12604,7 @@
       "tag": "AddTagsIncludeSavedPlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1483,
+      "line": 1486,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddTagsIncludeSavedPlayerIdentity"
@@ -12605,7 +12614,7 @@
       "tag": "AddTagsPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1484,
+      "line": 1487,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12614,7 +12623,7 @@
       "tag": "AddTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1485,
+      "line": 1488,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12623,7 +12632,7 @@
       "tag": "AddTagsOverridePositionInPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1486,
+      "line": 1489,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddTagsOverridePositionInPlayerCondition"
@@ -12633,7 +12642,7 @@
       "tag": "RemoveTagsFromPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1487,
+      "line": 1490,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveTagsFromPlayers"
@@ -12643,7 +12652,7 @@
       "tag": "RemoveTagsIncludeSavedPlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1488,
+      "line": 1491,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveTagsIncludeSavedPlayerIdentity"
@@ -12653,7 +12662,7 @@
       "tag": "RemoveTagsPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1489,
+      "line": 1492,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12662,7 +12671,7 @@
       "tag": "RemoveTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1490,
+      "line": 1493,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12671,7 +12680,7 @@
       "tag": "RemoveTagsOverridePositioninPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1491,
+      "line": 1494,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "RemoveTagsOverridePositioninPlayerCondition"
@@ -12681,7 +12690,7 @@
       "tag": "TeleportPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1492,
+      "line": 1495,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TeleportPlayers"
@@ -12691,7 +12700,7 @@
       "tag": "TeleportPlayersIncludeSavedPlayerIdentity",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1493,
+      "line": 1496,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TeleportPlayersIncludeSavedPlayerIdentity"
@@ -12701,7 +12710,7 @@
       "tag": "TeleportPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1494,
+      "line": 1497,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12710,7 +12719,7 @@
       "tag": "TeleportPlayerCoords",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1495,
+      "line": 1498,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "TeleportPlayerCoords"
@@ -12720,7 +12729,7 @@
       "tag": "TeleportPlayerCoordsVariable",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1496,
+      "line": 1499,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "TeleportPlayerCoordsVariable"
@@ -12730,7 +12739,7 @@
       "tag": "TeleportPlayerOverridePositionInPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1497,
+      "line": 1500,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "TeleportPlayerOverridePositionInPlayerCondition"
@@ -12740,7 +12749,7 @@
       "tag": "AddGPSToPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1499,
+      "line": 1502,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddGPSToPlayers"
@@ -12750,7 +12759,7 @@
       "tag": "UseGPSObjective",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1500,
+      "line": 1503,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "UseGPSObjective"
@@ -12760,7 +12769,7 @@
       "tag": "GPSNames",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1501,
+      "line": 1504,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12769,7 +12778,7 @@
       "tag": "GPSDescriptions",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1502,
+      "line": 1505,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12778,7 +12787,7 @@
       "tag": "GPSCoords",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1503,
+      "line": 1506,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -12787,7 +12796,7 @@
       "tag": "GPSVector3Ds",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1504,
+      "line": 1507,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -12796,7 +12805,7 @@
       "tag": "GPSColors",
       "type": "List<Vector3D>",
       "file": "ActionReferenceProfile.cs",
-      "line": 1506,
+      "line": 1509,
       "parser": "TagVector3DListCheck",
       "repeatable": true
     },
@@ -12805,7 +12814,7 @@
       "tag": "GPSColorVariables",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1507,
+      "line": 1510,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12814,7 +12823,7 @@
       "tag": "AddGPSPlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1508,
+      "line": 1511,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12823,7 +12832,7 @@
       "tag": "AddGPSPlayerOverridePositionInPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1509,
+      "line": 1512,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddGPSPlayerOverridePositionInPlayerCondition"
@@ -12833,7 +12842,7 @@
       "tag": "ProcessStaticEncountersAtLocation",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1513,
+      "line": 1516,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ProcessStaticEncountersAtLocation"
@@ -12843,7 +12852,7 @@
       "tag": "ProcessStaticEncountersLocation",
       "type": "Vector3D ({X:0 Y:0 Z:0})",
       "file": "ActionReferenceProfile.cs",
-      "line": 1514,
+      "line": 1517,
       "parser": "TagVector3DCheck",
       "repeatable": false,
       "field": "ProcessStaticEncountersLocation"
@@ -12853,7 +12862,7 @@
       "tag": "ProcessStaticEncountersLocationVariable",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1515,
+      "line": 1518,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "ProcessStaticEncountersLocationVariable"
@@ -12863,7 +12872,7 @@
       "tag": "PlayDialogueCue",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1518,
+      "line": 1521,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayDialogueCue"
@@ -12873,7 +12882,7 @@
       "tag": "DialogueCueId",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1519,
+      "line": 1522,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "DialogueCueId"
@@ -12883,7 +12892,7 @@
       "tag": "PlayDialogueToSpecificPlayers",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1520,
+      "line": 1523,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayDialogueToSpecificPlayers"
@@ -12893,7 +12902,7 @@
       "tag": "PlayDialogueOverridePositionInPlayerCondition",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1521,
+      "line": 1524,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "PlayDialogueOverridePositionInPlayerCondition"
@@ -12903,7 +12912,7 @@
       "tag": "PlayDialoguePlayerConditionIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1522,
+      "line": 1525,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12912,7 +12921,7 @@
       "tag": "ResetCooldownTimeOfEvents",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1524,
+      "line": 1527,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ResetCooldownTimeOfEvents"
@@ -12922,7 +12931,7 @@
       "tag": "ResetEventCooldownIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1525,
+      "line": 1528,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12931,7 +12940,7 @@
       "tag": "ResetEventCooldownTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1526,
+      "line": 1529,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12940,7 +12949,7 @@
       "tag": "ToggleEvents",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1528,
+      "line": 1531,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ToggleEvents"
@@ -12950,7 +12959,7 @@
       "tag": "ToggleEventIds",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1530,
+      "line": 1533,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12959,7 +12968,7 @@
       "tag": "ToggleEventIdModes",
       "type": "TagBoolListCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1531,
+      "line": 1534,
       "parser": "TagBoolListCheck",
       "repeatable": true
     },
@@ -12968,7 +12977,7 @@
       "tag": "ToggleEventTags",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1533,
+      "line": 1536,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -12977,7 +12986,7 @@
       "tag": "ToggleEventTagModes",
       "type": "TagBoolListCheck",
       "file": "ActionReferenceProfile.cs",
-      "line": 1534,
+      "line": 1537,
       "parser": "TagBoolListCheck",
       "repeatable": true
     },
@@ -12986,7 +12995,7 @@
       "tag": "ResetThisStaticEncounter",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1536,
+      "line": 1539,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ResetThisStaticEncounter"
@@ -12996,7 +13005,7 @@
       "tag": "DisableAutopilot",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1538,
+      "line": 1541,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "DisableAutopilot"
@@ -13006,7 +13015,7 @@
       "tag": "EnableAutopilot",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1539,
+      "line": 1542,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "EnableAutopilot"
@@ -13016,7 +13025,7 @@
       "tag": "ChangeBlocksShareModeAll",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1541,
+      "line": 1544,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "ChangeBlocksShareModeAll"
@@ -13026,7 +13035,7 @@
       "tag": "BlockNamesShareModeAll",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1542,
+      "line": 1545,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -13035,7 +13044,7 @@
       "tag": "SaveLocationToSandboxVariable",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1544,
+      "line": 1547,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "SaveLocationToSandboxVariable"
@@ -13045,7 +13054,7 @@
       "tag": "LocationSandboxVariableName",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1545,
+      "line": 1548,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "LocationSandboxVariableName"
@@ -13055,7 +13064,7 @@
       "tag": "AddInstanceEventGroup",
       "type": "bool (true/false)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1546,
+      "line": 1549,
       "parser": "TagBoolCheck",
       "repeatable": false,
       "field": "AddInstanceEventGroup"
@@ -13065,7 +13074,7 @@
       "tag": "InstanceEventGroupId",
       "type": "string",
       "file": "ActionReferenceProfile.cs",
-      "line": 1547,
+      "line": 1550,
       "parser": "TagStringCheck",
       "repeatable": false,
       "field": "InstanceEventGroupId"
@@ -13075,7 +13084,7 @@
       "tag": "InstanceEventGroupReplaceKeys",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1548,
+      "line": 1551,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
@@ -13084,7 +13093,7 @@
       "tag": "InstanceEventGroupReplaceValues",
       "type": "List<string> (comma-separated)",
       "file": "ActionReferenceProfile.cs",
-      "line": 1549,
+      "line": 1552,
       "parser": "TagStringListCheck",
       "repeatable": true
     },
