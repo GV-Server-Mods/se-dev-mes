@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-19T19:15:35.430148+00:00",
+    "generated_at": "2026-12-20T01:03:34.894397+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "c9ac983e77cade5a",
+    "source_hash": "0ebecd6f7176d6aa",
     "git_commit": {
-      "sha": "2fb93d04fdc06cf226b96084ea7ed75846d0151e",
+      "sha": "352b8deb2d7e361d55afbbd99c0db0c22238eb88",
       "date": "2026-12-19",
-      "subject": "BotSpawnBlockNameOverrides:string"
+      "subject": "Additional safeties for variable processing"
     },
     "total_tags": 1919,
     "total_profiles": 41
