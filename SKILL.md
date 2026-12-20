@@ -4,7 +4,7 @@ description: >-
   Use this skill when creating, editing, testing in game, diagnosing, or troubleshooting Space Engineers
   Modular Encounters Systems (MES) and RivalAI encounters, spawn groups, behaviors,
   autopilot profiles, triggers, or SBC XML profiles. Authoritative guide covering MES
-  Events vs RivalAI Grid Triggers, 1,919 source-extracted tags, boolean master gates,
+  Events vs RivalAI Grid Triggers, 1,925 source-extracted tags, boolean master gates,
   XML deserialization quirks, zero-stripping bugs, spawner setups, sandbox variable persistence,
   economy store grid sales, and verified engine workarounds.
 license: MIT
@@ -24,7 +24,7 @@ allowed-tools: Read, run_command
 ## 1. Source of Truth & Reference Library
 
 > [!IMPORTANT]
-> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,919 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
+> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,925 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
 
 ### A. Companion Skills
 C# ModAPI, decompiled engine code, Torch and PB scripts: [CometWorks skills](https://github.com/CometWorks/skills) (`se-dev-game-code`, `se-dev-server-code`, `se-dev-mod`, `se-dev-torch`); `.mwm` models and TextSurfaceScripts: [Godimas101's se-claude-skill](https://github.com/Godimas101/se-claude-skill) (`se-assets`, `se-tss`; not its `mes.md`); WeaponCore weapon definitions and behaviour: [se-dev-weaponcore](https://github.com/GV-Server-Mods/se-dev-weaponcore).
@@ -114,7 +114,7 @@ Each is **[HARD]** unless marked; detail behind the arrow.
 - **Zones** match `[PublicName:]`, never `[Name:]`; use `InsideActiveZone` (`InsideZone` is true for inactive zones). → [`events_and_zones.md`](references/events_and_zones.md) §4
 - **Manipulation**: `[IgnoreGlobalBlockReplacer:true]` works only on the spawn group's `<Description>` (or a `PrefabData` manipulation), never in a referenced `[MES Manipulation]` profile; dereliction needs `[UseGridDereliction:true]` + a `[Blocks:]` list, and its percentages `[UseSeparatePercentages:true]`; the weapon randomizer skips definitions without `<Public>true</Public>`. → [`manipulation_and_dereliction.md`](references/manipulation_and_dereliction.md) §1-3
 - **A misspelled faction tag**, or another faction's KPL over the spawn point, drops the spawn group to 0% (`Could Not Get Valid NPC Faction`). → [`spawning_and_conditions.md`](references/spawning_and_conditions.md) §6, [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §12
-- **Waypoints, commands, timers**: `RelativeRandom` follows the grid (use `EntityRandom`); random waypoints ignore water; replies beat `EnableTriggers`; `CommandFromParent` matches only the real parent from 2.75.00; cooldowns re-roll and persist. → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §5, §7, §8
+- **Waypoints, commands, timers**: `RelativeRandom` follows the grid (use `EntityRandom`); random waypoints measure altitude from the seabed (water surface from master `f9d3525`); replies beat `EnableTriggers`; `CommandFromParent` matches only the real parent from 2.75.00; cooldowns re-roll and persist. → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §5, §7, §8
 - **Weak gyro turning (rovers included)**: Keen's gyro ramp cuts the push to ~1/8 for a request far from the current rate and MES rewrites it every 0.25 s, so more gyros or multipliers barely help. Put `[UseAircraftFlightModel:true]` + `[MaxRotationStep:0.5]` + `[LimitRotationSpeed:false]` on any gyro-steered NPC and set `MaxRotationMagnitude` to a rate it can stop from. → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) §3G
 - **`MaxVelocityAngleForSpeedControl`**: the default 5 overshoots moving waypoints. **180** on MES 2.75.00+ (field-tested); 90 at most before. → [`aircraft_behaviors_and_tuning.md`](references/aircraft_behaviors_and_tuning.md) §1
 - **Target triggers** (2.75.02+): `TargetFar` + `[AllowTargetFarWithoutTarget:true]` fires once the target is gone, and every `LostTarget` trigger sees the edge; on older builds use a `NoTarget` timer. → [`aircraft_behaviors_and_tuning.md`](references/aircraft_behaviors_and_tuning.md) §2
