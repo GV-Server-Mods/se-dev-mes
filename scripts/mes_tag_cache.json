@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-20T16:07:00.198537+00:00",
+    "generated_at": "2026-12-21T01:03:48.534728+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "13a300cc881c61a6",
+    "source_hash": "351626555c190213",
     "git_commit": {
-      "sha": "f9d352583d327b7edb811aa9deedd8f3de9d4585",
+      "sha": "3d2041779aac59371e594f30f5102c2c448ab105",
       "date": "2026-12-20",
-      "subject": "Merge pull request #399 from VillanorSE/fix/random-waypoint-water"
+      "subject": "Merge pull request #506 from GV-Server-Mods/static-spawn-failed-prefab"
     },
     "total_tags": 1925,
     "total_profiles": 41
