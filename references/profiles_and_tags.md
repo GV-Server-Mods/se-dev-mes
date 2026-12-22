@@ -191,7 +191,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - `[ClearExistingContainerTypes:bool]`.
   - `[AssignContainerTypesToAllCargo:<ContainerTypeId>]`.
   - `[UseContainerTypeAssignment:true]` -> `[ContainerTypeAssignBlockName:<TerminalName>]`, `[ContainerTypeAssignSubtypeId:<ContainerTypeId>]` (counts must match 1:1), or `[ContainerTypeAssignmentReference:BlockName|ContainerTypeId,...]`.
-  - `[RecolorGrid:bool]` + `[RecolorOld:<Vector3D>]`/`[RecolorNew:<Vector3D>]`, `[AssignGridSkin:<string>]`, `[SkinRandomBlocks:bool]`.
+  - `[RecolorGrid:bool]` + `[RecolorOld:<Vector3D>]`/`[RecolorNew:<Vector3D>]`, `[RecolorHuesFrom:<double list>]`/`[RecolorHuesTo:<double list>]` (master `6eab7a4`, hue only, 0-1; `manipulation_and_dereliction.md` §1), `[AssignGridSkin:<string>]`, `[SkinRandomBlocks:bool]`.
   - `[ConfigureSpecialNpcThrusters:bool]` + `[RestrictNpcIonThrust:]`/`[RestrictNpcAtmoThrust:]`/`[RestrictNpcHydroThrust:]`.
 
 ### L. Loot Profiles
