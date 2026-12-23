@@ -102,6 +102,7 @@ se-dev-mes/
     ├── test_tag_recipes.py                 # Builds and audits every recipe in tag_recipes.md
     ├── test_persistent_spelling.py         # Checks the audits follow both persistent-condition spellings
     ├── test_ignore_global_replacer.py      # Checks Pass 4d warns on [IgnoreGlobalBlockReplacer:true] in referenced manipulations
+    ├── test_missing_prefab.py              # Checks the reference audit reports spawn groups naming a prefab that does not exist
     ├── wc_shootmode.py                     # Audits/sets WeaponCore shoot mode and Neutrals override in prefabs
     ├── save_relations.py                   # Prints faction/identity reputations from a world save
     ├── Format-MesSbc.ps1                   # Safe XML formatter protecting <Description> & comments
@@ -199,6 +200,7 @@ Validates that every referenced trigger, action, condition, spawner, spawn group
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/audit_mes_references.ps1 -Path ".\Content\Data" -WarnOrphans -SkipPrefabs
 ```
+Run it once without `-SkipPrefabs` after adding or renaming prefabs: one missing name cuts the rest of its spawn group.
 
 ### 8. Prefab & Binary Cache Auditor (`audit_prefabs.ps1`)
 Audits `Data/Prefabs/*.sbc` for silent spawn failure modes:

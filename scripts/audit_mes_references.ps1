@@ -264,6 +264,9 @@ $profileBlocks = @{}
 $spawnGroupInfo = @{}
 # Prefab SubtypeId -> its Remote Control blocks (@{ Subtype; Name; HasBehavior }), for Pass 4c.
 $prefabRemotes = @{}
+# Prefab SubtypeIds alone, ordinal like the game's own lookup: $definitions ignores case and
+# also holds spawn groups, which often share their prefab's name.
+$prefabNames = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
 
 function Register-TagReference($names, $file, $refType, $pool, $tokenResolves) {
     if ($null -eq $names) { return }
@@ -366,6 +369,7 @@ foreach ($file in $sbcFiles) {
                 $subId = $gm.Groups[2].Value
             } else { continue }
             Register-Definition $subId $file (Get-LineNumberAtIndex $content $gm.Index) "PrefabDefinition"
+            [void]$prefabNames.Add($subId.Trim())
             $gridStarts.Add(@($subId.Trim(), $gm.Index))
         }
         # Each prefab's grids follow its Id, up to the next prefab's Id. The behavior header in
@@ -747,6 +751,16 @@ foreach ($ref in $references) {
 
     # Stock vanilla SE prefab (spawn group <Prefab SubtypeId> references only).
     if ($ref.RefType -eq "SpawnGroupPrefab" -and $vanillaPrefabs.Contains($refName)) { continue }
+
+    # MySpawnGroupDefinition.Init returns at the first prefab it cannot find.
+    if ($ref.RefType -eq "SpawnGroupPrefab") {
+        if ($prefabNames.Contains($refName)) { continue }
+        $otherCase = @($prefabNames) + @($vanillaPrefabs) | Where-Object { $_ -eq $refName } | Select-Object -First 1
+        $hint = if ($otherCase) { " The prefab is named '$otherCase' (case matters)." } else { "" }
+        Write-Host "[ERROR] Missing Reference (SpawnGroupPrefab): '$refName' referenced in $($ref.File.Name) is not a prefab in the scanned files or vanilla.$hint The game stops reading the spawn group there: this prefab, every prefab after it and all its <Voxels> are dropped." -ForegroundColor Red
+        $errors++
+        continue
+    }
 
     if (-not $definitionsLower.ContainsKey($refLower)) {
         if ($ref.Severity -eq "Warn") {

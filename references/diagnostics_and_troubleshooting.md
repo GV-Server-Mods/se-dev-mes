@@ -265,7 +265,7 @@ When troubleshooting encounter loading or execution failures, search `SpaceEngin
       </Id>
     ...
   ```
-- **Symptom**: Spawning silently fails, or `SpaceEngineers.log` reports `Prefab [MyPatrolDrone] was not found in PrefabManager` or `NullReferenceException` in `SpawnProcess`.
+- **Symptom**: The spawn group loses that prefab, every prefab after it and its voxels, and `SpaceEngineers.log` says `Spawn group initialization: Could not get prefab MyPatrolDrone` while the world loads ([`spawning_and_conditions.md`](spawning_and_conditions.md) §2). Nothing is logged at spawn time.
 - **Fix**: Verify that the `<SubtypeId>` inside `Data/Prefabs/<FileName>.sbc` matches the `SubtypeId` in your `SpawnGroupDefinition` verbatim.
 
 ### 7. The `.sbcB5` Stale Binary Cache Trap
@@ -391,6 +391,7 @@ When troubleshooting encounter loading or execution failures, search `SpaceEngin
 - **[SOFT, seen once, cause unknown]** Every spawn logged `Spawn Successful` and passed `/MES.GESAP`, but no grid appeared anywhere, planetary installations included, and the cleanup log was empty. A full game restart fixed it.
 - `Spawn Successful` only means MES handed the prefab to the game's background spawner. `/MES.IGLSD.PostSpawn` should show whether the grids were created (not verified in that case).
 - **[HARD] One cause, up to 2.77.02: every MES prefab slot is held.** MES has 30 prefab slots, and a slot is freed only when its spawned grid is set up as an NPC, so a slot whose grid never appeared stays held until a restart. Once all 30 are held, every request logs `Prefab Null` then `Spawn Successful` under `/MES.IGLSD.Spawning`, and statics are saved as spawned (`spawning_and_conditions.md`, the static-encounter rules). From master `3d20417` (PR #506) those requests fail instead.
+- **[HARD] Another cause, on every build: the spawn group's first prefab does not exist** (§4.6), so the group has nothing to spawn and still counts as spawned. Search the log's world-load part for `Could not get prefab`.
 
 ### 19. NPC stops dead after a reload (`NPC Owned: False`, every heartbeat 0)
 - **Cause [HARD]**: MES runs a behavior only while `Owner.NpcOwned` is true (`CoreBehavior.cs:318`). `OwnerSystem.CheckIfNpcOwned` sets it false when the remote control's owner has no faction, the wrong required faction tag, or a faction with a named human member (MES `49b3380`). It runs only at behavior setup and when the remote control changes owner, so a player who joins an NPC faction mid-session leaves that faction's running NPCs alone; after the next reload every one of them stops.
