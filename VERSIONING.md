@@ -57,6 +57,7 @@ Whenever a release is cut, follow these steps sequentially:
    git clone --shared --no-checkout <MES clone> "$env:TEMP\mes-at"
    git -C "$env:TEMP\mes-at" checkout --detach <commit>
    powershell -ExecutionPolicy Bypass -File scripts/Update-MesSkill.ps1 -MesPath "$env:TEMP\mes-at"
+   Remove-Item -Recurse -Force "$env:TEMP\mes-at"
    ```
 
 2. **Commit Changes**:
