@@ -103,7 +103,7 @@ Add a debug message to the profiles under test, so the chat shows each step as i
    | Targets, weapons | `/MES.BehaviorDebug.TargetAcquisition.true`, `.TargetEvaluation.true`, `.Weapon.true` |
    | Despawn or cleanup | `/MES.BehaviorDebug.Despawn.true`, `/MES.SpawnDebug.CleanUp.true` |
 
-2. Reproduce once, then copy each buffer you turned on: `/MES.IGLSD.<Type>` (spawn) and `/MES.IGLBD.<Type>` (behavior). The `<Type>` is required, and each type has its own buffer.
+2. Reproduce once, then copy each buffer you turned on: `/MES.IGLSD.<Type>` (spawn) and `/MES.IGLBD.<Type>` (behavior). The `<Type>` is required, and each type has its own buffer. On a dedicated server these two commands copy nothing; use the game log (next step), turned on before you reproduce.
 3. For long or intermittent problems, also send everything to the game log with `/MES.SpawnDebug.GameLog.true` / `/MES.BehaviorDebug.GameLog.true`, and point the agent at `%AppData%\SpaceEngineers\SpaceEngineers*.log` (dedicated server: the instance's `SpaceEngineersDedicated*.log`). Search it for the signatures in `diagnostics_and_troubleshooting.md` §4 and for `MOD SKIPPED`, `Exception`, `Could not parse tag`.
 4. Turn every debug type off again (`.false`) after the test.
 5. **Targeting logs don't name the grid doing the rating.** Each `Evaluating Target: X using profile P` line names the target and the profile; work out the rater from `P` (a faction copy of a profile, or an `-Override` profile for a forced target).

@@ -131,6 +131,8 @@ MES can dump internal diagnostic logs directly to your Windows clipboard for fas
 
 **[HARD]** Up to 2.77.00 a dedicated server also runs the reply step of these commands and sets its own Windows clipboard (`ChatManager.ProcessReturnChat`); MES #488 reports a server going down after `/MES.GESAP`. From 2.77.01 (`1dafa65`, PR #498) a dedicated server skips the clipboard; clients and listen-server hosts still get the text.
 
+**[HARD] `/MES.IGLSD` and `/MES.IGLBD` copy nothing on a dedicated server** (up to master `6eab7a4`), although the notice says `Logging Info Sent To Clipboard.` `GetLogging` returns false when it has text, so the server never sends the reply (`ChatMessage.cs:1376`, `ChatManager.ProcessServerChat`), and its fallback line for the server log is dropped too: `SpawnLogger.Write` has no case for the `GameLog` type it is given (`ChatMessage.cs:1374`). There, turn on `/MES.SpawnDebug.GameLog.true` or `/MES.BehaviorDebug.GameLog.true` before reproducing, and read the server's `SpaceEngineersDedicated*.log`. Single player and a listen-server host get the clipboard text; the other `/MES.Info.*` commands reach the admin's clipboard on a dedicated server as well.
+
 **[HARD] The `<Type>` is required** on `GetLogging` (`LoggerTools.GetLogging` needs 5 parts): a bare `/MES.IGLBD` or `/MES.IGLSD` only returns `Command Missing Parameters.` Each debug type has its own buffer, so copy each type you enabled (`.Trigger`, `.Condition`, `.Action`, …).
 
 ### D. Spawning & Encounter Force-Spawn Commands
@@ -171,7 +173,7 @@ When a modder reports that an encounter is not spawning, triggers aren't firing,
 >
 > Give the user the exact commands for whatever they are testing, including the spawn command and where to stand.
 
-Log workflow, once the visual checks and debug messages don't explain it:
+Log workflow, once the visual checks and debug messages don't explain it (on a dedicated server use Step 3 from the start: the copy commands in Steps 1 and 2 return nothing there, §2C):
 
 1. **Step 1: Spawner Failures** (Encounter won't spawn or wrong ship appears):
    - Instruct the user to run:
