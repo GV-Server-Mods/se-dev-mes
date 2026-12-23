@@ -141,3 +141,21 @@ Each line: what to do, then what to check. Start every run with the spawn comman
 - **Persistence**: save, reload, and repeat the checks above. Counters, KPLs, `ParentId` and trigger state must survive; NPC thrusters must still work (`diagnostics_and_troubleshooting.md` §15).
 - **Despawn and cleanup**: trigger the despawn path the encounter uses (`[DespawnTypeFromSpawner:]`, `behaviors_and_autopilot.md` §9); check every subgrid is gone (wheels, rotors). Up to MES 2.75.02 a ship with 12 or more grids loses only its first 11 (MES #412, fixed in 2.75.03, `diagnostics_and_troubleshooting.md` §4.17).
 - **Storage on a spawned grid or block** [HARD]: the game saves only the mod storage keys that a loaded mod registers in its `EntityComponents.sbc`, and logs `Not saving ModStorageComponent GUID: <guid>, not claimed` for the rest (SE `MyModStorageComponent`). To check that a prefab's storage survives the spawn, add a marker under a key MES registers but reads only on planets, `MesTemporaryPlanetKey` `8823361C-E6A4-4BD6-8F1D-3C935D9D4AA7` (`StorageTools.cs`), to the prefab grid's storage; spawn it, save, and search the save's `SANDBOX_0_0_0_.sbs` for the key.
+
+---
+
+## 8. Automated tests with setk
+
+[SETestKit](https://github.com/Gauge/SETestKit) (`setk`) runs scenarios in the game's own engine without a player, so use it first for a behavior, trigger or waypoint you would otherwise ask a tester to watch. Its commands and config keys: `setk guide`. The MES parts, checked at MES `6eab7a4`:
+
+- **Read MES's state from inside [SOFT: ran in setk].** Make an MES checkout the mod under test, deployed under another folder name so the MES your game loads stays untouched, and put your profiles in an extra mod. Test command classes compile into that MES copy, so they can read `BehaviorManager.Behaviors` (each `CoreBehavior`: `IsAIReady()`, `Trigger`, `RemoteControl`).
+- **Attach a behavior to a grid the test built [SOFT: ran in setk]:** write `[RivalAI Behavior]`, `[BehaviorName:]` and `[Triggers:]` into the Remote Control's CustomData, then call `BehaviorManager.RegisterBehaviorFromRemoteControl(remote)`.
+- **Reset sandbox variables at the start of every scenario [SOFT]:** counters and booleans carried over from one scenario to the next.
+- **Read `/MES.IGGB` from a separate test mod [HARD]**, no reflection needed:
+  1. Get the MES API dictionary (mod message `1521905890`); `"ChatCommand"` is an `Action<string, MatrixD, long, ulong>`: command, camera matrix, identity ID, Steam ID (`API/LocalAPI.cs`).
+  2. Register a secure message handler on network ID `42007`. The game allows several per ID, so MES keeps its own.
+  3. Call it with `/MES.IGGB` and a camera matrix at the grid's centre: the report covers the first NPC grid the camera line crosses.
+  4. The reply is a `SyncContainer` (`int Mode` tag 1, `byte[] Data` tag 2). For Mode 3, `Data` is a `ChatMessage` whose `ClipboardPayload` (`string`, tag 6) is the whole report. Two small ProtoContract classes with those tags read it.
+  5. Useful lines: `GPS:Position:x:y:z:`, `GPS:Current Waypoint:x:y:z:` and `Offset Waypoint:` (parse with `Vector3D.TryParse`).
+
+  Each call also overwrites the clipboard and shows a notice, so poll a few times a second at most.

@@ -46,7 +46,7 @@ Detail lives in `references/`. Keep this file a lean router: harnesses silently 
 | [economy_and_stores.md](references/economy_and_stores.md) | Store grid sales (MES store items + `[MES Store]`), purchase spawn placement, icons, automated store refresh. |
 | [third_party_integrations.md](references/third_party_integrations.md) | WeaponCore (800m clamp, range desync, lead prediction, NPC handicaps, flares, weapon setup matrix), Defense Shields, AiEnabled, Water Mod. |
 | [diagnostics_and_troubleshooting.md](references/diagnostics_and_troubleshooting.md) | In-game admin commands, log error signatures, sim-speed optimization, anti-clang mitigations. |
-| [testing_and_debugging.md](references/testing_and_debugging.md) | Writing in-game test procedures: spawning test NPCs by spawn type, visual checks, debug messages, log triage, instrumenting local MES. |
+| [testing_and_debugging.md](references/testing_and_debugging.md) | Writing in-game test procedures: spawning test NPCs by spawn type, visual checks, debug messages, log triage, instrumenting local MES, automated tests with setk. |
 | [sbc_xml_editing_guide.md](references/sbc_xml_editing_guide.md) | IDE setup (`*.sbc -> xml`), `<Description>` protection, encoding rules, safe formatting. |
 
 ### C. Production-Tested Examples
