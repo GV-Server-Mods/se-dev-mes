@@ -156,13 +156,11 @@ Code-checked against MES `13bcb1d` and WeaponCore workshop `3154371364`. Three f
 
 MES interfaces with DarkStar's Defense Shields API:
 
-- **Shield Modulation**: NPC grids can automatically modulate shield frequency to resist incoming kinetic or energy damage based on combat triggers.
+- **[HARD] What MES does with shields** (`NPCShieldManager.cs`, `PrefabManipulation.cs`, `6eab7a4`): it can add an NPC shield to a spawning grid by swapping two armor blocks for a shield controller and emitter, then charges it. The Defense Shields mod must be loaded, the grid must not be static, and the shield provider must be on: `EnableGlobalNPCShieldProvider` in the Grids config or the NPC Shield Provider mod. `[AddDefenseShieldBlocks:true]` in a `[MES Manipulation]` profile does nothing while the provider is off; `[ShieldProviderChance:]` is that tag's chance, and `[IgnoreShieldProviderMod:true]` opts out of the global one. No action or trigger changes a shield afterwards: MES calls the Defense Shields API to find, hit and charge shields, but no call sets modulation, overcharge or lockdown, so an NPC shield runs on Defense Shields' own logic and controller settings.
 - **[HARD] MES does not count shield hits as player damage** (up to master `6eab7a4`). Its check of the shield's last attackers loops on `i > _lastAttackers.Count`, so it never runs (`GridDamageWatcher.cs:97`, same loop in `WeaponRandomizedGrids.cs:83`). While players hit only the shield, until a block on the NPC takes player damage:
   - `[ActivateTargetLockAfterPlayerDamage:true]` (`[RivalAI Target]`) keeps the NPC from locking a target;
   - a weapon-randomized grid keeps its weapons at 800 m, unless `SetWeaponsToMaxRange` has run or the `RandomizedWeaponsUseFullRange` setting is on.
 - **[HARD] No trigger type reports a shield going down.** `[Type:Damage]` fires on block damage only: a WeaponCore hit the shield absorbs goes to the shield mod's API (`SessionDamageMgr.cs:321`, WeaponCore `6e01748`), never to the game's damage system, so the trigger stays quiet until shots reach the hull. Vanilla weapons against a shield are untested **[SOFT]**.
-- **Shield Bypass & Hardening**:
-  - Specific action profiles can force shield generators to overcharge or enter emergency lockdown when boarding threats are detected.
 
 ---
 
