@@ -57,6 +57,14 @@ MES reads the file with `MyAPIGateway.Utilities.SerializeFromXML<StoreItemsConta
 - **[HARD] Store limits are shared.** `StoreProfile._storeLimits` is `static`: every `[MES Store]` profile uses the `<ItemLimits>` of the last-loaded profile whose file has them, whichever file it reads itself. Only the first `<ItemLimits>` entry is used.
 - A `StoreItemId` used twice (including the `<ItemType>/<subtype>` ids MES makes for `<ItemSubtypeIds>` entries) is stocked from every match: its draw chance multiplies, items merge into one listing with the amounts added, and a prefab is listed twice.
 
+#### What a player's buy does [HARD]
+Read in the game's `MyStoreBlock.cs` (`BuyFromPlayer`, `BuyGasInternal`, `BuyPrefabInternal`, `GetConnectedGridInventories`):
+- **One unit of `Hydrogen` or `Oxygen` is 1,000 L**, so the price and the amount are per 1,000 L.
+- **The gas goes into the buyer's suit or one tank** for that gas, on a grid where the buyer or a faction member is a big owner. Any other block with an inventory fails with `WrongInventory`.
+- **A tank takes the whole amount or nothing**: more than its free space fails with `NotEnoughSpaceInTank`, and nothing is filled or charged. A full suit fails the same way, but a suit with any room is filled and the buyer pays for the whole amount, so whatever does not fit is lost.
+- **Which tanks the store screen offers**: the suit, plus the blocks with an inventory on docked grids. Only a connector on the store block's own grid counts (not one on its subgrids), connected and with Trade mode on. The docked grid and its subgrids must belong to the buyer or their faction, and each block needs Show In Inventory on. A store grid with no such connector offers the suit only.
+- **A prefab is charged once its grid has spawned**, so the store answers after the spawn; a failed spawn costs nothing.
+
 ### Part 2: MES Store Profile (`[MES Store]`)
 ```xml
 <EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
