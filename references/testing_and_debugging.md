@@ -144,13 +144,15 @@ Each line: what to do, then what to check. Start every run with the spawn comman
 
 ---
 
-## 8. Automated tests with setk
+## 8. Automated tests
 
-[SETestKit](https://github.com/Gauge/SETestKit) (`setk`) runs scenarios in the game's own engine without a player, so use it first for a behavior, trigger or waypoint you would otherwise ask a tester to watch. Its commands and config keys: `setk guide`. The MES parts, checked at MES `6eab7a4`:
+An automated test tool runs scenarios in the game's own engine without a player: check a behavior, trigger or waypoint there before asking a tester to watch it in game.
+One example is [SETestKit](https://github.com/Gauge/SETestKit) (`setk`). Its commands and config keys are in `setk guide`, its own how-to written for agents.
+The rest of this section is only the MES side, which works with any such tool. Checked at MES `6eab7a4`:
 
-- **Read MES's state from inside [SOFT: ran in setk].** Make an MES checkout the mod under test, deployed under another folder name so the MES your game loads stays untouched, and put your profiles in an extra mod. Test command classes compile into that MES copy, so they can read `BehaviorManager.Behaviors` (each `CoreBehavior`: `IsAIReady()`, `Trigger`, `RemoteControl`).
+- **Read MES's state from inside [SOFT: ran in setk].** Make an MES checkout the mod under test, deployed under another folder name so the MES your game loads stays untouched, and put your profiles in an extra mod. Test code compiled into that MES copy can read `BehaviorManager.Behaviors` (each `CoreBehavior`: `IsAIReady()`, `Trigger`, `RemoteControl`).
 - **Attach a behavior to a grid the test built [SOFT: ran in setk]:** write `[RivalAI Behavior]`, `[BehaviorName:]` and `[Triggers:]` into the Remote Control's CustomData, then call `BehaviorManager.RegisterBehaviorFromRemoteControl(remote)`.
-- **Reset sandbox variables at the start of every scenario [SOFT]:** counters and booleans carried over from one scenario to the next.
+- **Reset sandbox variables at the start of every scenario [SOFT: ran in setk]:** counters and booleans carried over from one scenario to the next.
 - **Read `/MES.IGGB` from a separate test mod [HARD]**, no reflection needed:
   1. Get the MES API dictionary (mod message `1521905890`); `"ChatCommand"` is an `Action<string, MatrixD, long, ulong>`: command, camera matrix, identity ID, Steam ID (`API/LocalAPI.cs`).
   2. Register a secure message handler on network ID `42007`. The game allows several per ID, so MES keeps its own.
