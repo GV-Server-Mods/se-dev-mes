@@ -157,8 +157,10 @@ Code-checked against MES `13bcb1d` and WeaponCore workshop `3154371364`. Three f
 MES interfaces with DarkStar's Defense Shields API:
 
 - **Shield Modulation**: NPC grids can automatically modulate shield frequency to resist incoming kinetic or energy damage based on combat triggers.
-- **Overheat & Downed Shield Triggers**:
-  - Use `[Type:Damage]` triggers to monitor shield collapse and execute defensive actions (e.g. popping decoy pods, activating jump drives, or triggering smoke screens).
+- **[HARD] MES does not count shield hits as player damage** (up to master `6eab7a4`). Its check of the shield's last attackers loops on `i > _lastAttackers.Count`, so it never runs (`GridDamageWatcher.cs:97`, same loop in `WeaponRandomizedGrids.cs:83`). While players hit only the shield, until a block on the NPC takes player damage:
+  - `[ActivateTargetLockAfterPlayerDamage:true]` (`[RivalAI Target]`) keeps the NPC from locking a target;
+  - a weapon-randomized grid keeps its weapons at 800 m, unless `SetWeaponsToMaxRange` has run or the `RandomizedWeaponsUseFullRange` setting is on.
+- **[HARD] No trigger type reports a shield going down.** `[Type:Damage]` fires on block damage only: a WeaponCore hit the shield absorbs goes to the shield mod's API (`SessionDamageMgr.cs:321`, WeaponCore `6e01748`), never to the game's damage system, so the trigger stays quiet until shots reach the hull. Vanilla weapons against a shield are untested **[SOFT]**.
 - **Shield Bypass & Hardening**:
   - Specific action profiles can force shield generators to overcharge or enter emergency lockdown when boarding threats are detected.
 
