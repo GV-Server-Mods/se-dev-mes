@@ -52,6 +52,13 @@ Whenever a release is cut, follow these steps sequentially:
    ```
    *Do not proceed if any errors or warnings are flagged.*
 
+   To build the cache at another MES commit without moving your MES clone, check that commit out in a throwaway shared clone and pass its path. A `git archive` export has no `.git`, so the cache would record no commit and `check_mes_sync.py` could not list newer ones.
+   ```powershell
+   git clone --shared --no-checkout <MES clone> "$env:TEMP\mes-at"
+   git -C "$env:TEMP\mes-at" checkout --detach <commit>
+   powershell -ExecutionPolicy Bypass -File scripts/Update-MesSkill.ps1 -MesPath "$env:TEMP\mes-at"
+   ```
+
 2. **Commit Changes**:
    Stage and commit modified files using conventional commit messages:
    ```bash
