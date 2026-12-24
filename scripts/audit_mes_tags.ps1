@@ -39,6 +39,8 @@
     17. [RivalAI Chat] [MinTime:] above [MaxTime:] (default 1): MES silently lowers MinTime to MaxTime.
     18. [RivalAI Chat] paired lists shorter than [ChatMessages:]: too few [BroadcastChatType:] drops
         every line; too few [ChatAudio:]/[ChatAvatar:]/[ChatVolumeMultiplier:] ignores that list.
+    19. [SendDamagerEntityId:true] in a [RivalAI Command]: MES never sends the attacker with it (warned, not counted
+        as an issue).
     Line checks skip XML comments, so commented-out tags are not reported.
 .PARAMETER Path
     Path to search for .sbc files. Defaults to current directory.
@@ -171,6 +173,11 @@ foreach ($file in $files) {
         if ($line -match '\[CutVoxels:true\]') {
             Write-Host "[WARN] $($file.Name):$lineNum - [CutVoxels:true] does not exist on MES Spawn Conditions. Use [CutVoxelsAtAirtightCells:true] + [CutVoxelSize:double]." -ForegroundColor Yellow
             $issuesFound++
+        }
+
+        # Check 19: [SendDamagerEntityId:true] never carries the attacker (inverted check in CommandHelper.cs; nothing reads the value)
+        if ($line -match '\[SendDamagerEntityId:\s*true\s*\]') {
+            Write-Host "[WARN] $($file.Name):$lineNum - [SendDamagerEntityId:true] never sends the attacker (up to MES master 6eab7a4). Use [SendTargetEntityId:true], or [BroadcastDamagerTarget:true] + [BroadcastSendCode:] in a damage trigger's action." -ForegroundColor Yellow
         }
 
         # Check 5: Tokens in [Actions:] profile names (statically resolved at load)
