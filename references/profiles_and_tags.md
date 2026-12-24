@@ -201,7 +201,7 @@ Every profile must be defined inside an `<EntityComponent xsi:type="MyObjectBuil
   - `[ContainerBlockTypes:<TypeId/SubtypeId>]`.
   - `[MinBlocks:<int>]`, `[MaxBlocks:<int>]`.
   - `[AppendNameToBlock:bool]`, `[AppendedName:<string>]` (Note: suffix often fails to apply in MES due to engine bug).
-  - `[AddDatapads:bool]`, `[DatapadFileSource:<SubtypeId>]`, `[DatapadCount:<int>]`.
+  - `[AddDatapads:bool]`, `[DatapadFileSource:<SubtypeId>]`, `[DatapadCount:<int>]`. A datapad needs a block with a saved inventory: `manipulation_and_dereliction.md` §6D.
 
 ### M. Faction Icon Profiles
 - **Header**: `[MES Faction Icon]`

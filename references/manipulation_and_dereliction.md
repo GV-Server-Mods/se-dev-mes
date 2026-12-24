@@ -104,6 +104,21 @@ Dereliction transforms clean prefabs into battle-damaged, smoking, sparking ruin
 > In the Space Engineers engine, when `BuildPercentage == IntegrityPercentage`, a block renders as an **unfinished construction skeleton** rather than a damaged/smoking block!
 > Furthermore, `MinIntegrityPercentage`, `MaxIntegrityPercentage`, `MinBuildPercentage`, and `MaxBuildPercentage` are completely ignored unless `[UseSeparatePercentages:true]` is explicitly declared.
 
+### Power blocks that spawn dead
+**[HARD]** A block stops working once its integrity is at or below its critical share, which its `<Components>` and `<CriticalComponent>` set (`MyCubeBlockDefinition.cs:642-671`, `MyComponentStack.cs:137`). Vanilla values, worked out from the block definitions:
+
+| Block | Stops working at |
+| :--- | :--- |
+| Battery, large grid / small grid / small-grid Small Battery | 49 % / 41 % / 59 % |
+| Small Reactor, both grid sizes | 75-76 % |
+| Large Reactor, small grid / large grid | 77 % / 86 % |
+| Hydrogen Engine, small grid / large grid | 73 % / 83 % |
+| Remote Control | 84-85 % |
+
+- Integrity rolled at 40-70 % kills every reactor it hits and some batteries. A lower build value counts too: MES cuts integrity down to it (`DerelictionProfile.cs:184-188`).
+- **With no power, or a dead Remote Control, the NPC's behavior never runs**: no trigger fires and no despawn timer counts, a zone's force-despawn included (`IsAIReady`, `CoreBehavior.cs:318-320`; `BehaviorManager.cs:551-577`). With `[IgnoreCleanupRules:true]` on the spawn group MES cleanup skips the grid too (`Cleaning.cs:257`), so it stays.
+- A separate dereliction profile for power blocks, with both minimums above these values, leaves them damaged but working.
+
 ### Prefab blocks saved under the wrong TypeId
 > [!WARNING]
 > **[HARD] Manipulation sees the prefab's TypeId; the spawned grid gets the defined one.** A prefab block whose TypeId/SubtypeId pair has no definition (typically a weapon mod that moved a turret from `LargeMissileTurret` to `ConveyorSorter` for WeaponCore, while old prefabs keep the old type) passes through every MES manipulation unchanged: the weapon randomizer skips it, and a dereliction or replacer profile listing the defined type never matches it. Then, as the grid is built, the game's `MyCubeGrid.UpgradeCubeBlock` → `FindDefinitionUpgrade` swaps in the definition with the same subtype through `MyObjectBuilder_CubeBlock.Upgrade`, which keeps integrity, build, owner, position and color but drops every terminal field: `CustomName`, enabled state and settings.
@@ -248,6 +263,7 @@ Manipulation profiles modify prefab inventories at spawn:
 - `[ContainerTypes:<SubtypeId>]`: Assigns loot tables to matching container blocks.
 - `[MinBlocks:<int>]` / `[MaxBlocks:<int>]`: Limits the number of containers receiving loot.
 - `[AppendNameToBlock:true]` + `[AppendedName:<string>]`: Appends a suffix to the block custom name for HUD/terminal visibility.
+- **[HARD] A datapad is lost when the picked block has no saved inventory.** `[AddDatapads:true]` picks random blocks from `[ContainerBlockTypes:]` and adds the pad only to an inventory already saved in the prefab's block (`PrefabInventory.cs:204-228`). Without one nothing is added, yet the log says "Adding Datapad To Block Inventory" and the pad counts towards `[DatapadCount:]`. Cargo containers that a block replacer makes out of blocks without an inventory (conveyors, armor) have none but still get picked. Either list only block types that carry an inventory in the prefab (beds, cockpits), or put the loot in its own manipulation profile, listed on the spawn group before the one with the replacer: profiles run in the listed order, and inside one profile the replacer runs before the loot (`PrefabManipulation.cs:81-93`, `:359`, `:650`). `[ClearGridInventories:true]` in a later profile empties the pads again, so move it into that first one.
 
 > [!WARNING]
 > **[KNOWN BUG] Terminal Name Suffix Failure**: In current MES builds, `[AppendNameToBlock:true]` often fails to update the block's custom name in the terminal. The loot is correctly inserted into the inventory, but the visual name suffix (e.g. ` [Loot]`) is not always applied to the block. This is a known engine/MES bug to be aware of when testing.
