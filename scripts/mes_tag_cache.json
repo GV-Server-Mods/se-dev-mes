@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-22T16:07:45.326138+00:00",
+    "generated_at": "2026-12-25T01:04:59.123176+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
     "source_hash": "44a2eefb09541dd4",
     "git_commit": {
-      "sha": "6eab7a4a73b03efaef753d385ad3b70de1fe410b",
-      "date": "2026-12-22",
-      "subject": "Manipulations RecolorHuesFrom & RecolorHuesTo"
+      "sha": "1e1090694669cdabbf4057c490a89a7129ad645a",
+      "date": "2026-12-24",
+      "subject": "Update Mission-Profile.md"
     },
     "total_tags": 1927,
     "total_profiles": 41
