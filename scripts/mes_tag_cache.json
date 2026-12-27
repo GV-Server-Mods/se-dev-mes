@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2026-12-25T01:04:59.123176+00:00",
+    "generated_at": "2026-12-27T17:07:08.725870+00:00",
     "mes_path": "C:\\Users\\blayl\\AppData\\Roaming\\SpaceEngineers\\Mods\\Modular-Encounters-Systems\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "44a2eefb09541dd4",
+    "source_hash": "6fca21a528a1b67f",
     "git_commit": {
-      "sha": "1e1090694669cdabbf4057c490a89a7129ad645a",
-      "date": "2026-12-24",
-      "subject": "Update Mission-Profile.md"
+      "sha": "7217f33fa57b8fc3bbaa095e1eb5da7f687b5eba",
+      "date": "2026-12-27",
+      "subject": "Fix for ZoneDebugVisualizer's broken spheres"
     },
     "total_tags": 1927,
     "total_profiles": 41
