@@ -262,11 +262,11 @@ Manipulation profiles modify prefab inventories at spawn:
 
 - `[ContainerTypes:<SubtypeId>]`: Assigns loot tables to matching container blocks.
 - `[MinBlocks:<int>]` / `[MaxBlocks:<int>]`: Limits the number of containers receiving loot.
-- `[AppendNameToBlock:true]` + `[AppendedName:<string>]`: Appends a suffix to the block custom name for HUD/terminal visibility.
+- `[AppendNameToBlock:true]` + `[AppendedName:<string>]`: Appends a suffix to the block custom name for HUD/terminal visibility. Works only on blocks named in the prefab (below).
 - **[HARD] A datapad is lost when the picked block has no saved inventory.** `[AddDatapads:true]` picks random blocks from `[ContainerBlockTypes:]` and adds the pad only to an inventory already saved in the prefab's block (`PrefabInventory.cs:204-228`). Without one nothing is added, yet the log says "Adding Datapad To Block Inventory" and the pad counts towards `[DatapadCount:]`. Cargo containers that a block replacer makes out of blocks without an inventory (conveyors, armor) have none but still get picked. Either list only block types that carry an inventory in the prefab (beds, cockpits), or put the loot in its own manipulation profile, listed on the spawn group before the one with the replacer: profiles run in the listed order, and inside one profile the replacer runs before the loot (`PrefabManipulation.cs:81-93`, `:359`, `:650`). `[ClearGridInventories:true]` in a later profile empties the pads again, so move it into that first one.
 
 > [!WARNING]
-> **[KNOWN BUG] Terminal Name Suffix Failure**: In current MES builds, `[AppendNameToBlock:true]` often fails to update the block's custom name in the terminal. The loot is correctly inserted into the inventory, but the visual name suffix (e.g. ` [Loot]`) is not always applied to the block. This is a known engine/MES bug to be aware of when testing.
+> **[HARD] The name suffix needs a named block.** MES adds `[AppendedName:]` only when the prefab saves a `<CustomName>` for the block and that name lacks the suffix (`PrefabInventory.cs:134-136`). A block nobody renamed has no saved name, so it gets its loot and no suffix. Name each loot container in the prefab. `[MatchBlocksContainingName:]` skips unnamed blocks too (`:56`, `:78`).
 
 ### E. Runtime Dynamic Loot Swapping (`[RivalAI Action]`)
 RivalAI can dynamically swap container loot tables via triggers during combat or encounter progression:
