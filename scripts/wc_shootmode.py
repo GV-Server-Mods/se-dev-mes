@@ -179,20 +179,24 @@ def set_mode(blob, mode):
     return build(fields) if changed else None
 
 
+# Overrides switches WeaponCore loads as true when the save leaves them out (ProtoWeapon.cs:597-625).
+ABSENT_MEANS = {field: 1 for field in (9, 10, 11, 14, 31, 32, 33, 35, 37)}
+
+
 def get_flag(blob, field):
-    """Return (value, error) of a varint field in the Overrides message; an absent field reads as 0."""
+    """Return (value, error) of a varint field in the Overrides message; an absent field reads as its WeaponCore default."""
     paths = find_overrides(blob)
     if len(paths) != 1:
         return None, "layout not recognised (%d candidate messages)" % len(paths)
     out = []
-    _descend(parse(blob), paths[0], lambda inner: out.append(next((x[2] for x in inner if x[0] == field and x[1] == 0), 0)))
+    _descend(parse(blob), paths[0], lambda inner: out.append(next((x[2] for x in inner if x[0] == field and x[1] == 0), ABSENT_MEANS.get(field, 0))))
     return out[0], None
 
 
 def set_flag(blob, field, value):
     """Return the new blob, or None if the field already has that value. Raises ValueError if the layout is unknown.
 
-    WeaponCore writes every Overrides field explicitly, so an absent field is added in field order."""
+    WeaponCore leaves out a field that equals its declared default; a changed one is added in field order."""
     paths = find_overrides(blob)
     if len(paths) != 1:
         raise ValueError("layout not recognised (%d candidate messages)" % len(paths))
@@ -201,7 +205,7 @@ def set_flag(blob, field, value):
 
     def edit(inner):
         cur = next((x for x in inner if x[0] == field and x[1] == 0), None)
-        if (cur[2] if cur is not None else 0) == value:
+        if (cur[2] if cur is not None else ABSENT_MEANS.get(field, 0)) == value:
             return False
         if cur is not None:
             cur[2] = value

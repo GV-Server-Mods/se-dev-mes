@@ -103,6 +103,7 @@ se-dev-mes/
     ├── test_persistent_spelling.py         # Checks the audits follow both persistent-condition spellings
     ├── test_ignore_global_replacer.py      # Checks Pass 4d warns on [IgnoreGlobalBlockReplacer:true] in referenced manipulations
     ├── test_send_damager.py                # Checks the tag audit warns on [SendDamagerEntityId:true]
+    ├── test_wc_shootmode.py                # Checks wc_shootmode.py reads left-out WeaponCore switches as their defaults
     ├── test_missing_prefab.py              # Checks the reference audit reports spawn groups naming a prefab that does not exist
     ├── wc_shootmode.py                     # Audits/sets WeaponCore shoot mode and Neutrals override in prefabs
     ├── save_relations.py                   # Prints faction/identity reputations from a world save
