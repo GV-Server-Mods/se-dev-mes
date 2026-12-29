@@ -524,6 +524,17 @@ Setting artificial horizon leveling tags on combat craft causes total loss of pi
      ```
    - Reserve `LevelWithGravity` strictly for naval vessels (`Nautical`, `NauticalRoutes`), hovertanks, or broadside blimps with 100% turreted armament that never need to pitch.
 
+5. **An idle grid is not levelled at all, so an idle ship can capsize**:
+   - `ProcessRotationParallel` runs the gyro sum, levelling included, only with `RotateToWaypoint`, `RotateToTarget` or `Ram` in the mode (`RotationSystem.cs:359-369`). A `Nautical` ship with no target gets `LevelWithGravity` alone (`Nautical.cs:65`, `:87`), so MES requests no rotation and switches gyro override off (`GyroscopeProfile.cs:128-135`). `[LevelWithGravityWhenIdle:true]` and `[FlyLevelWithGravity:true]` add only that same flag, in every behavior, so neither keeps an idle grid upright.
+   - **Keep it upright with the flight model's return to level (§3F), which does run while idle** [SOFT: read in source, not yet seen in game]. On every autopilot profile the ship uses:
+     ```xml
+     [UseAircraftFlightModel:true]
+     [ReturnToLevelMultiplier:0.5]
+     [ReturnToLevelSpeedCutOff:0]
+     ```
+     The cut-off must be 0: the default of 10 m/s turns it off on a stopped ship. It corrects roll only, from 3° up to 150° of lean, and leaves steering and thrust alone while the ship has a waypoint or target to turn to.
+   - **Broadside ships**: roll is measured about `RotationDirection`, so a ship left on `Left` or `Right` corrects its pitch, not its roll. Set it back to `Forward` when the target is lost (`[Type:BehaviorTriggerD]` on `Nautical`, with `[ChangeRotationDirection:true]` + `[RotationDirection:Forward]`).
+
 ---
 
 ## 7. Waypoint Profiles & the CargoShip Waypoint Queue
