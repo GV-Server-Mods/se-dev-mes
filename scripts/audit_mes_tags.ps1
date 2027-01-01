@@ -165,8 +165,8 @@ foreach ($file in $files) {
 
         # Check 2: WaypointNear / WaypointFar crash hazard
         if ($line -match '\[Type:Waypoint(Near|Far)\]') {
-            Write-Host "[ERROR] $($file.Name):$lineNum - Type:WaypointNear/Far reads CargoShipWaypoints[0] unchecked; on a non-CargoShip grid (or one out of waypoints) the exception stops every MES NPC's main AI pass (up to MES 2.77.02; fixed on master 0b56d13, not released yet). Use BehaviorTriggerA (Patrol arrival) or Type:Position + [GlobalPosition:]; TargetNear/Far measure target distance, not waypoints." -ForegroundColor Red
-            $issuesFound++
+            # A warning, not a failure, since MES 2.78.00: on a CargoShip behavior with waypoints left the type is valid.
+            Write-Host "[WARN] $($file.Name):$lineNum - Type:WaypointNear/Far measures only the next CargoShip waypoint, so it never fires on other behaviors; up to MES 2.77.02 a grid with no waypoint stops every MES NPC's main AI pass. Off a CargoShip use BehaviorTriggerA (Patrol arrival) or Type:Position + [GlobalPosition:]; TargetNear/Far measure target distance, not waypoints." -ForegroundColor Yellow
         }
 
         # Check 4: CutVoxels on Spawn Conditions

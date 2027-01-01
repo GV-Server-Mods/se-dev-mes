@@ -2,7 +2,7 @@
 
 NPCs that travel a network of hand-placed **nodes** joined by **routes**, with two-way traffic lanes and a queue at each node. Read this before writing `Nodes.xml` / `Routes.xml` or any `*NodeId` / `*RouteNavigation*` tag.
 
-**[HARD] On MES master only (PR #514, merge `e5007c3`, 2026-12-31), not released yet.** Up to 2.77.02 none of these tags or commands exist, and a behavior named `RouteNavigation` matches no subclass. Everything below is read in source at master `75c6846`, not tested in game. Code: `Behavior/RouteNavigation.cs`, `Behavior/Subsystems/AutoPilot/RouteNavigation/` and `RouteNavigationSystem.cs`.
+**[HARD] Needs MES 2.78.00 or later** (PR #514). Up to 2.77.02 none of these tags or commands exist, and a behavior named `RouteNavigation` matches no subclass. Everything below is read in the 2.78.00 source, not tested in game. Code: `Behavior/RouteNavigation.cs`, `Behavior/Subsystems/AutoPilot/RouteNavigation/` and `RouteNavigationSystem.cs`.
 
 It steers with gyros and thrusters through the normal autopilot, so it does not drive a wheeled rover. `NauticalRoutes` ([`third_party_integrations.md`](third_party_integrations.md) §4) is a separate, older system with its own route files.
 
@@ -63,4 +63,4 @@ The code also sets `BehaviorTriggerH` when the NPC leaves a node for the next ro
   The undo needs the gate too.
 - **The network** (`[RivalAI Action]` and `[MES Event Action]`): pick with `[AffectNodes:]` (IDs) and/or `[AffectNodesByTags:]` (any one tag matches), then `[ChangeNodeActive:true]` + `[NodeActive:]`, and/or `[ChangeNodeTags:true]` + `[ClearNodeTags:]`, `[AddNodeTags:]`, `[RemoveNodeTags:]`. Routes have the same set with `Route` in place of `Node`. Both `NodeActive` and `RouteActive` default to **false**, so the gate alone closes it.
 - **`[RivalAI Condition]`**: `[NodeToCheck:]` with `[CheckNodeActive:true]` + `[NodeActive:]`, or `[CheckNodeTags:true]` + `[NodeRequiredTags:]`/`[NodeExcludedTags:]`; the same with `Route`. A node or route that does not exist fails the condition.
-- **Text variables** in the node and route ID tags: `{RouteNav.ClosestNodeId}`, `{RouteNav.RandomNodeId}` (never the spawn, current or next destination node), `{RouteNav.DestinationNodeId}`, `{RouteNav.NextDestinationNodeId}`. They need NPC data with a live behavior, so they never resolve in Events. `IdsReplacer.cs` does not know the `{RouteNav.` marker, so a chat line or name holding only these prints them literally.
+- **Text variables** in the node and route ID tags: `{RouteNav.ClosestNodeId}`, `{RouteNav.RandomNodeId}` (never the spawn, current or next destination node), `{RouteNav.DestinationNodeId}`, `{RouteNav.NextDestinationNodeId}`. They need an NPC whose behavior is running, so they never resolve in Events or in the spawn conditions' `[SpawnNodeId:]`, which is read while the grid spawns. That tag does take `{NPC.Faction}`, `{Pattern.X}`, `{SandboxVariable.X}` and the other types (`profiles_and_tags.md` §5).
