@@ -24,7 +24,7 @@ To eliminate the guesswork and silent failures that plague Space Engineers moddi
 
 ## What `se-dev-mes` Gives You
 
-1. **1,927 C# Verified Tags (Not Guesswork)**:
+1. **1,991 C# Verified Tags (Not Guesswork)**:
    - Full tag database across all 41 MES & RivalAI profile schemas, parsed line-by-line from source code.
    - Every rule is classified as **`[HARD]`** (code-verified against Keen/MES binaries) or **`[SOFT]`** (field-tested operational heuristic) so you know exactly how much to trust it.
 2. **Safe XML Tooling (Eliminating `MOD_CRITICAL_ERROR`)**:
@@ -47,7 +47,7 @@ To eliminate the guesswork and silent failures that plague Space Engineers moddi
 |---|---|---|
 | **AI Router** | [`SKILL.md`](SKILL.md) | Progressive disclosure router, golden rules, and high-density mental models for AI assistants |
 | **Audit Runner** | [`run-mes-audit.ps1`](run-mes-audit.ps1) | Single pre-flight command to audit SBCs, tags, references, prefabs, or WeaponCore modes |
-| **Tag Engine** | [`scripts/mes_tag_cache.json`](scripts/mes_tag_cache.json)<br>[`scripts/query_mes_tags.py`](scripts/query_mes_tags.py)<br>[`scripts/check_mes_sync.py`](scripts/check_mes_sync.py) | 1,927 C# verified tags across 41 profile schemas, instant CLI tag inspector, and automated upstream staleness detector |
+| **Tag Engine** | [`scripts/mes_tag_cache.json`](scripts/mes_tag_cache.json)<br>[`scripts/query_mes_tags.py`](scripts/query_mes_tags.py)<br>[`scripts/check_mes_sync.py`](scripts/check_mes_sync.py) | 1,991 C# verified tags across 41 profile schemas, instant CLI tag inspector, and automated upstream staleness detector |
 | **Scaffolding & XML** | [`scripts/New-MesProfile.ps1`](scripts/New-MesProfile.ps1)<br>[`scripts/Format-MesSbc.ps1`](scripts/Format-MesSbc.ps1)<br>[`scripts/Add-MesProfileSnippet.ps1`](scripts/Add-MesProfileSnippet.ps1) | 9 boilerplate encounter patterns, safe `[//]` XML comment formatter, and snippet injector |
 | **Linter Suite** | [`scripts/audit_sbc.ps1`](scripts/audit_sbc.ps1)<br>[`scripts/audit_mes_tags.ps1`](scripts/audit_mes_tags.ps1)<br>[`scripts/audit_prefabs.ps1`](scripts/audit_prefabs.ps1)<br>[`scripts/wc_shootmode.py`](scripts/wc_shootmode.py) | Catches Keen deserializer traps, missing master gates, zero-stripping bugs, unchecked `WaypointNear` crashes, and stale `.sbcB5` binary caches |
 | **Domain Guides** | [`references/`](references/) *(11 guides)* | Code-verified documentation: spawning, aircraft 90° speed-control braking, store sales, dereliction, and admin diagnostics |
@@ -69,11 +69,12 @@ se-dev-mes/
 ├── evals/                                  # 1.11.0 Benchmark test suite
 │   ├── evals.json                          # 14 challenge scenarios & 55 quantitative assertions
 │   └── files/GVK-Raid-Profiles.sbc         # Intentionally broken SBC fixture for deserializer audits
-├── references/                             # 14 deep-dive reference guides (loaded on demand)
+├── references/                             # 15 deep-dive reference guides (loaded on demand)
 │   ├── tag_recipes.md                      # Audited tag groups per feature (start here for new profiles)
 │   ├── profiles_and_tags.md                # 41 profile schemas, registration phases, tag types
 │   ├── spawning_and_conditions.md          # Spawners, environment gates, threat scoring
-│   ├── behaviors_and_autopilot.md          # 11 behavior subclasses, Role vs. CombatType, DespawnMES
+│   ├── behaviors_and_autopilot.md          # Behavior subclasses, Role vs. CombatType, DespawnMES
+│   ├── route_navigation.md                 # RouteNavigation behavior: node and route files, tags, commands
 │   ├── dialogue_and_chat.md                # Dialogue banks, shared chat profiles, chatter triggers, chat sounds
 │   ├── aircraft_behaviors_and_tuning.md    # Attack runs, fixed-gun gates, 90° speed-control braking
 │   ├── manipulation_and_dereliction.md     # Block replacement, weapon randomizer, <Public> rules
@@ -91,7 +92,7 @@ se-dev-mes/
 │   ├── automated_economy_store.sbc         # Mike Dude GVK automated store inventory refresh loop
 │   └── merchant_safezone_station.sbc       # TOC safezone station ([CreateSafeZone:true]) + merchant
 └── scripts/                                # Automation, diagnostics, and scaffolding suite
-    ├── mes_tag_cache.json                  # Offline database of 1,927 tags across 41 profile schemas
+    ├── mes_tag_cache.json                  # Offline database of 1,991 tags across 41 profile schemas
     ├── query_mes_tags.py                   # Tag inspector CLI (search local MES source or cache)
     ├── check_mes_sync.py                   # Automated staleness & version drift detector
     ├── audit_sbc.ps1                       # SBC XML deserialization auditor
@@ -276,7 +277,7 @@ To measure how effectively `se-dev-mes` prevents silent failure modes, the proje
 - **Aircraft Speed Control & Reverse Braking**: `MaxVelocityAngleForSpeedControl` defaults to 5° (bypassing speed control and overshooting moving waypoints). Before MES 2.75.00, values above 90° made reverse thrusters engage blindly while drifting away, accelerating away from the waypoint; 2.75.00 brakes on forward speed, so use 180° there (speed control always on); 90° on older builds.
 - **WeaponCore AI Shoot Mode**: Fixed guns saved in "Auto (AI Controlled)" ignore MES fire commands. They must be set to "Mouse Control" in prefabs (audited via `wc_shootmode.py`).
 - **WeaponRandomizer `<Public>true</Public>` Gate**: MES skips non-public block definitions. Author custom weapons with `<Public>true</Public>` and let Block Restrictions restrict them from players dynamically.
-- **`WaypointNear` / `WaypointFar` Unchecked Index**: Reads `CargoShipWaypoints[0]` without a count check; on grids without cargo waypoints, this exception halts the main AI loop of **every MES NPC on the server**.
+- **`WaypointNear` / `WaypointFar` Unchecked Index**: Reads `CargoShipWaypoints[0]` without a count check; on grids without cargo waypoints, this exception halts the main AI loop of **every MES NPC on the server** (every release up to 2.77.02; fixed on MES master).
 - **Zone Lookups**: `[ZoneName:]` / `[ZoneNames:]` match a zone's `[PublicName:]`, never its `[Name:]`. `[Type:InsideZone]` evaluates `true` even when deactivated (use `InsideActiveZone`).
 - **Economy Store Grids**: MES stores sell prefabs from an MES store-items file (`<ItemType>Prefab</ItemType>`, quantity 1); `FactionTypes_Economy.sbc` `GridsForSale` is only read by Keen procedural stations.
 

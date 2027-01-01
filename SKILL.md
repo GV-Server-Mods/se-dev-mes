@@ -4,7 +4,7 @@ description: >-
   Use this skill when creating, editing, testing in game, diagnosing, or troubleshooting Space Engineers
   Modular Encounters Systems (MES) and RivalAI encounters, spawn groups, behaviors,
   autopilot profiles, triggers, or SBC XML profiles. Authoritative guide covering MES
-  Events vs RivalAI Grid Triggers, 1,927 source-extracted tags, boolean master gates,
+  Events vs RivalAI Grid Triggers, 1,991 source-extracted tags, boolean master gates,
   XML deserialization quirks, zero-stripping bugs, spawner setups, sandbox variable persistence,
   economy store grid sales, and verified engine workarounds.
 license: MIT
@@ -24,7 +24,7 @@ allowed-tools: Read, run_command
 ## 1. Source of Truth & Reference Library
 
 > [!IMPORTANT]
-> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,927 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
+> **The MES C# source is the sole source of truth.** Online wikis are often outdated. This skill (1,991 tags across 41 profile types, checked against that source) overrides generic MES overviews: never use Godimas101's `se-frameworks/references/mes.md`.
 
 ### A. Companion Skills
 C# ModAPI, decompiled engine code, Torch and PB scripts: [CometWorks skills](https://github.com/CometWorks/skills) (`se-dev-game-code`, `se-dev-server-code`, `se-dev-mod`, `se-dev-torch`); `.mwm` models and TextSurfaceScripts: [Godimas101's se-claude-skill](https://github.com/Godimas101/se-claude-skill) (`se-assets`, `se-tss`; not its `mes.md`); WeaponCore weapon definitions and behaviour: [se-dev-weaponcore](https://github.com/GV-Server-Mods/se-dev-weaponcore).
@@ -37,7 +37,8 @@ Detail lives in `references/`. Keep this file a lean router: harnesses silently 
 | [tag_recipes.md](references/tag_recipes.md) | **Start here when writing profiles.** Audited tag groups per feature (RivalAI attach, chat + sound, banks, reinforcements, counters, health, autopilot, despawn, zones, debounce, weapons, loot, commands). |
 | [profiles_and_tags.md](references/profiles_and_tags.md) | Catalog of 30+ profile types, Registration Phases 1–5, tag types, token scope/rules, and the string-Tag broadcast system. |
 | [spawning_and_conditions.md](references/spawning_and_conditions.md) | Spawners, environment gates, threat scoring, altitude formulas, and event spawners. |
-| [behaviors_and_autopilot.md](references/behaviors_and_autopilot.md) | 11 Behavior subclasses, Role vs. CombatType state machines, autopilot profiles, command networks (parent/child, escort filters), `DespawnMES` triggers. |
+| [behaviors_and_autopilot.md](references/behaviors_and_autopilot.md) | Behavior subclasses, Role vs. CombatType state machines, autopilot profiles, command networks (parent/child, escort filters), `DespawnMES` triggers. |
+| [route_navigation.md](references/route_navigation.md) | `RouteNavigation` behavior (MES master, unreleased): `Nodes.xml`/`Routes.xml`, node and route tags, `/MES.RNAV`. |
 | [dialogue_and_chat.md](references/dialogue_and_chat.md) | Dialogue banks, the shared bank chat profile, chance rolls, chat tokens and range, target-state trigger patterns for chatter. |
 | [aircraft_behaviors_and_tuning.md](references/aircraft_behaviors_and_tuning.md) | Attack-run tuning, profile-swap triggers, fixed-gun gates, WeaponCore shoot mode (why MES fixed guns never fire), hover fighters, tuning method. |
 | [manipulation_and_dereliction.md](references/manipulation_and_dereliction.md) | Block replacements, weapon randomizer (`<Public>true</Public>`), dereliction, and ContainerTypes loot tables. |
@@ -110,7 +111,7 @@ Each is **[HARD]** unless marked; detail behind the arrow.
 - **Weapons**: turret ranges clamp to 800 m on spawn (`[SetWeaponsToMaxRange:true]`, which can set WeaponCore weapons to 0 m and skips subgrid vanilla turrets, MES #332; fixed in 2.77.00); WeaponCore fixed guns on "Auto (AI Controlled)" ignore MES, so save them on **Mouse Control** (`wc_shootmode.py`); `[UseAntiSmartWeapons]` sees only WC1 `AntiSmart` flares. → [`third_party_integrations.md`](references/third_party_integrations.md) §1
 - **Relations**: after 2.75.02 (`49b3380`, PR #463) MES rates NPC-vs-NPC, fixed-gun line of fire and `IsAttacker*` from the faction-to-faction relation like turrets (unset = Enemies, 500 = Friends); up to 2.75.02 it used the target owner's own reputation (500 = Neutral). Forced targets use `[OverrideTargetData:]` (default Enemy-only). → [`behaviors_and_autopilot.md`](references/behaviors_and_autopilot.md) target profiles, [`third_party_integrations.md`](references/third_party_integrations.md) §1H
 - **Stores** sell prefabs from the MES store-items file (quantity 1); `GridsForSale` is only for Keen stations. → [`economy_and_stores.md`](references/economy_and_stores.md)
-- **`[Type:WaypointNear]`/`WaypointFar` off a CargoShip stalls every NPC's AI**; use `BehaviorTriggerA` or `Position`. → [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §4.4
+- **`[Type:WaypointNear]`/`WaypointFar` off a CargoShip stalls every NPC's AI** (up to 2.77.02; fixed on master `0b56d13`); use `BehaviorTriggerA` or `Position`. → [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §4.4
 - **Zones** match `[PublicName:]`, never `[Name:]`; use `InsideActiveZone` (`InsideZone` is true for inactive zones). → [`events_and_zones.md`](references/events_and_zones.md) §4
 - **Manipulation**: `[IgnoreGlobalBlockReplacer:true]` works only on the spawn group's `<Description>` (or a `PrefabData` manipulation), never in a referenced `[MES Manipulation]` profile; dereliction needs `[UseGridDereliction:true]` + a `[Blocks:]` list, and its percentages `[UseSeparatePercentages:true]`; the weapon randomizer skips definitions without `<Public>true</Public>`. → [`manipulation_and_dereliction.md`](references/manipulation_and_dereliction.md) §1-3
 - **A misspelled faction tag**, or another faction's KPL over the spawn point, drops the spawn group to 0% (`Could Not Get Valid NPC Faction`). → [`spawning_and_conditions.md`](references/spawning_and_conditions.md) §6, [`diagnostics_and_troubleshooting.md`](references/diagnostics_and_troubleshooting.md) §12

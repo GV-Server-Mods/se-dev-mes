@@ -1,6 +1,6 @@
 # AI Behaviors, Autopilot & Combat Systems
 
-Architectural guide to RivalAI behavior trees, the 11 behavior subclasses, Enenra's Role vs. CombatType state machine, autopilot configurations, and squad command networks.
+Architectural guide to RivalAI behavior trees, the behavior subclasses, Enenra's Role vs. CombatType state machine, autopilot configurations, and squad command networks.
 
 ---
 
@@ -22,6 +22,7 @@ Every RivalAI behavior profile (`[RivalAI Behavior]`) assigns a `[BehaviorName:<
 | **`Nautical`** | Water Mod naval vessel; water pathing on deep water only, holds position with no target ([`third_party_integrations.md`](third_party_integrations.md) §4). | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
 | **`NauticalRoutes`**| Water Mod vessel looping route files (`[Routes:]` in the remote's CustomData; [`third_party_integrations.md`](third_party_integrations.md) §4). | Planet (Water Mod) | `RAI-Generic-Autopilot-Nautical` |
 | **`Patrol`** | Loops through a series of patrol waypoints; breaks off to engage on threat. | Space / Planet | `RAI-Generic-Autopilot-Patrol` |
+| **`RouteNavigation`** | Master `e5007c3`, not released yet: travels a network of nodes and routes from a mod's XML files ([`route_navigation.md`](route_navigation.md)). | Space / Planet | `RAI-Generic-Autopilot-RouteNavigation` |
 | **`Scout`** | Reconnaissance craft; patrols waypoints, performs radar scans, calls reinforcements. | Space / Planet | `RAI-Generic-Autopilot-Scout` |
 | **`Sniper`** | Extreme long-range artillery; maintains 2km–5km standoff distance with fixed weapons. | Space / Planet | `RAI-Generic-Autopilot-Sniper` |
 | **`Strike`** | Heavy attack craft; approaches high, initiates high-speed diving run, breaks off. | Space / Planet | `RAI-Generic-Autopilot-Strike` |

@@ -165,7 +165,7 @@ foreach ($file in $files) {
 
         # Check 2: WaypointNear / WaypointFar crash hazard
         if ($line -match '\[Type:Waypoint(Near|Far)\]') {
-            Write-Host "[ERROR] $($file.Name):$lineNum - Type:WaypointNear/Far reads CargoShipWaypoints[0] unchecked; on a non-CargoShip grid (or one out of waypoints) the exception stops every MES NPC's main AI pass. Use BehaviorTriggerA (Patrol arrival) or Type:Position + [GlobalPosition:]; TargetNear/Far measure target distance, not waypoints." -ForegroundColor Red
+            Write-Host "[ERROR] $($file.Name):$lineNum - Type:WaypointNear/Far reads CargoShipWaypoints[0] unchecked; on a non-CargoShip grid (or one out of waypoints) the exception stops every MES NPC's main AI pass (up to MES 2.77.02; fixed on master 0b56d13, not released yet). Use BehaviorTriggerA (Patrol arrival) or Type:Position + [GlobalPosition:]; TargetNear/Far measure target distance, not waypoints." -ForegroundColor Red
             $issuesFound++
         }
 

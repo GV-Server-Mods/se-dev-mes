@@ -250,6 +250,7 @@ When troubleshooting encounter loading or execution failures, search `SpaceEngin
   - A fixed spot: `[Type:Position]` + `[GlobalPosition:{X:… Y:… Z:…}]` + `[TargetDistance:]` (distance from the Remote Control).
   - Not `[Type:TargetNear]`/`[Type:TargetFar]`: those measure distance to the current **target**, not a waypoint.
   - `WaypointNear`/`Far` are safe only on `CargoShip` behaviors while waypoints remain.
+- **Status [HARD]**: every release up to 2.77.02 has it. **Fixed on master `0b56d13`, not released yet**: with no waypoint both types are simply not met (`TriggerChecks.TryGetWaypointDistance`), and `WaypointFar` now obeys `[UseElseActions:]` and `[UseFailCondition:]` like other types. They still measure only the next `CargoShip` waypoint, so they stay useless on other behaviors, and `[UseFailCondition:true]` on them fires whenever there is no waypoint.
 
 ### 5. `System.IndexOutOfRangeException: Index was outside the bounds of the array... ChangeBlocksShareModeAll`
 - **Cause**: The inner block loop indexed `AllTerminalBlocks[i]` (the grid index) instead of `[j]`, so the action threw or hit the wrong blocks.
