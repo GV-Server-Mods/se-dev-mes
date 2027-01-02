@@ -310,7 +310,7 @@ When troubleshooting encounter loading or execution failures, search `SpaceEngin
   1. `MaxVelocityAngleForSpeedControl:180` on 2.75.00+ (at most 90 on older builds); see [aircraft_behaviors_and_tuning.md](aircraft_behaviors_and_tuning.md) section 1.
   2. Add reverse thrusters so it can brake; see [behaviors_and_autopilot.md](behaviors_and_autopilot.md) §6A for what each direction does. On builds before 2.75.00, give it all six directions.
   3. For atmospheric aircraft with forward-only thrust, switch behavior subclass to `FighterPlane` (which uses velocity-aligned climbing breakaway without braking).
-  3. For thrust-driven rovers, see [behaviors_and_autopilot.md §6.C](file:///c:/Users/blayl/source/repos/se-dev-mes/references/behaviors_and_autopilot.md#c-thrust-driven-rovers--ground-vehicles-best-practices--pitfalls-hard--soft) for the complete rover setup (`[UseSurfaceHoverThrustMode:true]`, `[FlyLevelWithGravity:false]`, and matching `[IdealPlanetAltitude]` to Remote Control height).
+  3. For thrust-driven rovers, see [behaviors_and_autopilot.md §6.C](behaviors_and_autopilot.md#c-thrust-driven-rovers--ground-vehicles-best-practices--pitfalls-hard--soft) for the complete rover setup (`[UseSurfaceHoverThrustMode:true]`, `[FlyLevelWithGravity:false]`, and matching `[IdealPlanetAltitude]` to Remote Control height).
 
 ### 11. Rover NPC Stalls on Hills, Lifts Wheels, or Backflips Into Sky
 - **Cause**:
@@ -318,7 +318,7 @@ When troubleshooting encounter loading or execution failures, search `SpaceEngin
   2. **Wheel Lifting**: `[FlyLevelWithGravity:true]` forces chassis perpendicular to planetary gravity rather than terrain slope, lifting downhill/uphill wheels off the ground.
   3. **Backflipping on Turns**: with the waypoint behind, yaw and pitch both ask for the full rate, and a pitch multiplier anywhere near yaw makes the rover flip toward it instead of turning.
   4. **Sky Evasion** **[SOFT]**: terrain never triggers velocity evasion in gravity; a grid, safe zone, shield or player in the path does, and its evade point can be straight up (`behaviors_and_autopilot.md` §3A, §6C item 2).
-- **Fix**: Apply the golden rover autopilot profile from [behaviors_and_autopilot.md §6.C](file:///c:/Users/blayl/source/repos/se-dev-mes/references/behaviors_and_autopilot.md#c-thrust-driven-rovers--ground-vehicles-best-practices--pitfalls-hard--soft):
+- **Fix**: Apply the golden rover autopilot profile from [behaviors_and_autopilot.md §6.C](behaviors_and_autopilot.md#c-thrust-driven-rovers--ground-vehicles-best-practices--pitfalls-hard--soft):
   ```xml
   [UseSurfaceHoverThrustMode:true]
   [FlyLevelWithGravity:false]

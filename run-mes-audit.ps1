@@ -8,7 +8,7 @@ param(
     [string]$Path  = ".\Content\Data"
 )
 
-$SkillRoot = "C:\Users\blayl\.gemini\config\skills\se-dev-mes"
+$SkillRoot = "$env:USERPROFILE\.gemini\config\skills\se-dev-mes"
 $AbsPath   = Resolve-Path $Path -ErrorAction Stop
 
 switch ($Audit) {
