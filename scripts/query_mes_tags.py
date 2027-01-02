@@ -405,11 +405,11 @@ def build_cache(mes_path):
                 with open(os.path.join(root, f), 'r', encoding='utf-8', errors='ignore') as fp:
                     trigger_types |= set(re.findall(r'\bType == "([A-Za-z]+)"', fp.read()))
 
+    # The cache is published, so it must not record mes_path (it holds the Windows user name).
     cache_data = {
         'values': {'RivalAI Trigger.Type': sorted(trigger_types)},
         'metadata': {
             'generated_at': datetime.now(timezone.utc).isoformat(),
-            'mes_path': mes_path,
             'source_hash': compute_dir_hash(mes_path),
             'git_commit': get_git_commit(mes_path),
             'total_tags': len(all_tags),

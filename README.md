@@ -106,6 +106,7 @@ se-dev-mes/
     ├── test_send_damager.py                # Checks the tag audit warns on [SendDamagerEntityId:true]
     ├── test_wc_shootmode.py                # Checks wc_shootmode.py reads left-out WeaponCore switches as their defaults
     ├── test_missing_prefab.py              # Checks the reference audit reports spawn groups naming a prefab that does not exist
+    ├── test_tag_cache_paths.py             # Checks the published tag cache records no local folder path
     ├── wc_shootmode.py                     # Audits/sets WeaponCore shoot mode and Neutrals override in prefabs
     ├── save_relations.py                   # Prints faction/identity reputations from a world save
     ├── Format-MesSbc.ps1                   # Safe XML formatter protecting <Description> & comments
