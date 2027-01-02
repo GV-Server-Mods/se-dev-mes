@@ -56,13 +56,13 @@
     ]
   },
   "metadata": {
-    "generated_at": "2027-01-02T16:05:30.540506+00:00",
-    "mes_path": "C:\\Users\\blayl\\AppData\\Local\\Temp\\mes-at\\Data\\Scripts\\ModularEncountersSystems",
-    "source_hash": "61ded438c51dfe8f",
+    "generated_at": "2027-01-02T19:09:17.025131+00:00",
+    "mes_path": "C:\\Users\\blayl\\AppData\\Local\\Temp\\mes-master-7f43dce8\\Data\\Scripts\\ModularEncountersSystems",
+    "source_hash": "e9f027220f0951e5",
     "git_commit": {
-      "sha": "ee6a749f64f96357629ee92c3cea2699e395d236",
+      "sha": "514e90f21d84ea55ed0b653c3e48ff2f8d434246",
       "date": "2027-01-02",
-      "subject": "Listener removed too early in some cases and AllowUniqueCommandCodeSenderOnly:true was broken"
+      "subject": "Fix for issuing a faction from the action / event action - previously did nothing"
     },
     "total_tags": 2010,
     "total_profiles": 41
