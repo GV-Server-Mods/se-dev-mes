@@ -57,6 +57,8 @@ MES includes an automated weapon replacement pipeline that dynamically upgrades 
 - `[WeaponRandomizerWhitelist:...]` / `[WeaponRandomizerBlacklist:...]`: Which weapons may be installed as replacements.
 - `[RandomWeaponChance:<int>]`, `[RandomWeaponSizeVariance:<int>]`, `[NonRandomWeaponNames:]` / `[NonRandomWeaponIds:]`.
 - **[HARD] What it replaces**: only prefab blocks whose builder is a `MyObjectBuilder_UserControllableGun` (vanilla turrets and fixed guns, `WeaponRandomizer.cs:363`), and only when their exact TypeId/SubtypeId has a definition (322-335). A WeaponCore weapon built on `ConveyorSorter` stays as placed: it can be installed as a replacement but is never replaced, so it needs no `[NonRandomWeaponNames:]` entry.
+- **[HARD] No weapon fits**: up to 2.78.00 the old weapon is removed before a replacement is found, so a mount that no allowed weapon fits (size, mass, occupied cells) spawns empty. From master `9a509c6` (not released yet) the old weapon stays.
+- **[HARD] Flare launchers**: from master `fc61a74` (not released yet) the four vanilla ones (`LargeFlareLauncher`, `SmallFlareLauncher` and their `Inset` versions) are neither replaced nor picked at random, only by name through `[NonRandomWeaponNames:]`. The match is on the exact SubtypeId, so a modded copy such as `LargeFlareLauncher_NPC` is still randomized.
 
 ### The `<Public>true</Public>` Requirement & Block Restrictions:
 > [!CAUTION]
@@ -261,6 +263,7 @@ Manipulation profiles modify prefab inventories at spawn:
 ```
 
 - `[ContainerTypes:<SubtypeId>]`: Assigns loot tables to matching container blocks.
+- MES's own weapon rack profile is `Loot-WeaponRacks` up to 2.78.00; master `7c82ed5` (not released yet) also accepts `MES-Loot-WeaponRacks`.
 - `[MinBlocks:<int>]` / `[MaxBlocks:<int>]`: Limits the number of containers receiving loot.
 - `[AppendNameToBlock:true]` + `[AppendedName:<string>]`: Appends a suffix to the block custom name for HUD/terminal visibility. Works only on blocks named in the prefab (below).
 - **[HARD] A datapad is lost when the picked block has no saved inventory.** `[AddDatapads:true]` picks random blocks from `[ContainerBlockTypes:]` and adds the pad only to an inventory already saved in the prefab's block (`PrefabInventory.cs:204-228`). Without one nothing is added, yet the log says "Adding Datapad To Block Inventory" and the pad counts towards `[DatapadCount:]`. Cargo containers that a block replacer makes out of blocks without an inventory (conveyors, armor) have none but still get picked. Either list only block types that carry an inventory in the prefab (beds, cockpits), or put the loot in its own manipulation profile, listed on the spawn group before the one with the replacer: profiles run in the listed order, and inside one profile the replacer runs before the loot (`PrefabManipulation.cs:81-93`, `:359`, `:650`). `[ClearGridInventories:true]` in a later profile empties the pads again, so move it into that first one.

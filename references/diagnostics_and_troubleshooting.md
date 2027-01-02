@@ -450,6 +450,11 @@ Applies to any mod (an encounter pack, a prefab mod) whose Workshop item another
 - **With the fix, an empty server keeps NPCs that wait on the player-distance timer**: with no active player the timer counts but never despawns (`DespawnSystem.cs:188-198`), so they go at once when a player joins out of range. MES cleanup by distance also needs a player; `Retreat` with no player despawns at once.
 - **With the fix, a player who returns under a new identity (theirs was deleted while they were away, with no restart) stays invisible to these checks** until they reconnect or the server restarts: `PlayerConnect` compares the new identity with the old one, and `RefreshAllPlayers` swaps in the new player without setting `Online` (`PlayerEntity.cs:340`, `PlayerManager.cs:158-169`). Read in source, not reproduced.
 
+### 28. NPC vanilla turrets or guns hold ammo but never fire (up to MES 2.78.00, MES #470)
+- **Symptom**: a vanilla (not WeaponCore) weapon on an NPC sits idle with a full inventory, or stops after its first load.
+- **[HARD] Cause**: the game lets each weapon pick its ammo in the terminal, and weapons changed which magazines they accept. MES refilled without looking at the selected ammo, and a weapon holding only magazines it can't use did not count as empty, so it was never refilled.
+- **Fixed on master `5633e7e` and `77409e5`, not released yet**: refills follow the selected ammo, and magazines the weapon no longer accepts are removed from NPC weapons first. WeaponCore weapons take a separate path and are not affected (`InventoryHelper.cs:48`). Up to 2.78.00, re-save the prefab with ammo the weapon accepts.
+
 ---
 
 ## 5. Sim-Speed Health & Anti-Clang Physics Mitigations
